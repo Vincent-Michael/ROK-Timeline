@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_final.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -89,6 +89,38 @@ jobs:
       - name: Deploy Pages
         if: steps.check.outputs.deploy == 'true'
         id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages
+      - name: Wait before deployment retry
+        if: steps.check.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - name: Deploy Pages (retry 1)
+        if: steps.check.outputs.deploy == 'true' && steps.deployment.outcome == 'failure'
+        id: deployment_retry
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+      - name: Wait before final deployment retry
+        if: steps.check.outputs.deploy == 'true' && steps.deployment_retry.outcome == 'failure'
+        run: sleep 45
+      - name: Deploy Pages (retry 2)
+        if: steps.check.outputs.deploy == 'true' && steps.deployment_retry.outcome == 'failure'
+        id: deployment_final
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
+      - name: Confirm deployment succeeded
+        if: steps.check.outputs.deploy == 'true'
+        env:
+          FIRST: ${{ steps.deployment.outcome }}
+          RETRY: ${{ steps.deployment_retry.outcome }}
+          FINAL: ${{ steps.deployment_final.outcome }}
+        run: |
+          if [[ "$FIRST" != "success" && "$RETRY" != "success" && "$FINAL" != "success" ]]; then
+            echo "::error::Pages deployment did not succeed after three attempts."
+            exit 1
+          fi
+          echo "Pages deployment succeeded."
