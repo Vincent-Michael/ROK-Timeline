@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
 permissions:
   contents: read
   pages: write
@@ -19,19 +21,40 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check published version
+        id: check
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(git rev-parse HEAD)"
+          echo "sha=$current" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            published="$(curl -fsSL --connect-timeout 10 --max-time 25 -H 'Cache-Control: no-cache' "https://vincent-michael.github.io/ROK-Timeline/version.txt?sha=$current" || true)"
+            if [[ "$published" == "$current" ]]; then
+              echo "Latest commit is already published."
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
       - name: Configure Pages
+        if: steps.check.outputs.deploy == 'true'
         uses: actions/configure-pages@v5
       - name: Prepare site
+        if: steps.check.outputs.deploy == 'true'
         run: |
           mkdir -p _site
           cp ./*.html _site/
           touch _site/.nojekyll
+          git rev-parse HEAD > _site/version.txt
           test -s _site/index.html
           test -s _site/march-of-the-legions.html
       - name: Upload Pages artifact
+        if: steps.check.outputs.deploy == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Deploy Pages
+        if: steps.check.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
