@@ -7,6 +7,7 @@ on:
     - cron: '7,22,37,52 * * * *'
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 concurrency:
@@ -54,7 +55,35 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
+          name: github-pages
+          retention-days: 3
+      - name: Wait for Pages artifact metadata
+        if: steps.check.outputs.deploy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..18}; do
+            if artifacts=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages"); then
+              count=$(jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' <<< "$artifacts")
+              if [[ "$count" == 1 ]]; then
+                echo "Pages artifact metadata is available."
+                exit 0
+              fi
+              if [[ "$count" -gt 1 ]]; then
+                echo "::error::Multiple github-pages artifacts found; start a fresh workflow run."
+                exit 1
+              fi
+            fi
+            echo "Waiting for artifact metadata ($attempt/18)..."
+            sleep 5
+          done
+          echo "::error::Pages artifact metadata did not become available within 90 seconds."
+          exit 1
       - name: Deploy Pages
         if: steps.check.outputs.deploy == 'true'
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages
