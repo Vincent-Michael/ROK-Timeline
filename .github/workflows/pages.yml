@@ -48,6 +48,11 @@ jobs:
           cp ./*.html _site/
           touch _site/.nojekyll
           git rev-parse HEAD > _site/version.txt
+          build_label="Build #${GITHUB_RUN_NUMBER} · $(git rev-parse --short=8 HEAD)"
+          for page in _site/index.html _site/march-of-the-legions.html; do
+            sed -i "s/Build: development/$build_label/g" "$page"
+            grep -Fq "$build_label" "$page"
+          done
           test -s _site/index.html
           test -s _site/march-of-the-legions.html
       - name: Upload Pages artifact
