@@ -27,7 +27,7 @@ header{position:relative;isolation:isolate}header:before{content:'';position:abs
 @media print{.print-registration:not([hidden]){display:grid!important;grid-template-columns:1fr 1fr;align-items:start;gap:12px;padding:8px 10px;margin:6px 0 10px;border:1px solid #999;background:#f2f5fa;color:#17243a;break-inside:avoid}.export-date-block{display:grid;gap:2px}.export-pre-label{margin-top:5px}.export-pre-line,.export-start-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}.export-pre-line b{font-size:11pt}.export-pre-block{grid-column:1/-1;border-top:1px solid #cbd6e5;padding-top:5px}.export-pre-group{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:4px}.export-pre-stage{display:grid;gap:2px;border:1px solid #cbd6e5;padding:5px 7px;min-width:0}.export-pre-stage b{font-size:10pt}.export-pre-stage small{font-size:8pt;white-space:normal}.export-group-label{grid-column:1/-1;font-weight:700;margin-top:2px}.export-date-block small{font-size:8pt;color:#444}.print-registration span{font-size:10pt;font-weight:700;letter-spacing:.5px}.print-registration strong{font-size:17pt}.timeline-header .screen-registration,.timeline-header .screen-settings{display:none!important}.timeline-header .print-setting{display:block!important;font-size:8pt;line-height:1.35}.timeline-header .kvk-name{display:block;font-size:12pt;line-height:1.2;margin-bottom:4px}.timeline-header .variant{font-size:10pt;line-height:1.2;margin-bottom:5px}.timeline-header{padding:7px!important}thead th:first-child{vertical-align:middle}}
 .share-body{padding:18px;display:grid;gap:12px}.share-body input{width:100%;font-size:13px}.share-body #shareStatus{font-size:13px;min-height:1.4em}.share-body .primary{min-height:42px}
 .timeline-open{display:block;color:inherit;text-decoration:none;border:1px solid transparent;border-radius:6px;padding:3px 5px;margin:-4px -6px}.timeline-open:hover{border-color:var(--gold);background:var(--bg)}.timeline-open-label{display:block;margin-top:6px;color:var(--gold);font-size:12px;font-weight:650}.timeline-open:hover .kvk-name{text-decoration:underline}@media print{.timeline-open{display:block;padding:0;margin:0;border:0;text-decoration:none}.timeline-open-label{display:none!important}}
-</style></head><body><header><div class="inside"><div><a class="no-print" href="./index.html">← Select KvK</a><div class="eyebrow">RISE OF KINGDOMS · TIMELINE CALCULATOR</div><h1>Compare Timelines</h1><small>Compare up to five KvK timelines · All times UTC</small><span class="version" id="siteVersion" data-site-version="1.3.37" title="Build: development">RoK Timeline v1.3.37 · Build: development</span></div><div><small>Made by Vinc69cmAløT#1689</small> <button class="no-print" id="theme" type="button">☀ Light mode</button></div></div></header><main><section class="panel no-print" id="registrationPanel" aria-labelledby="registrationHeading"><div class="heading shared-registration"><div><h2 id="registrationHeading">Registration Dates</h2><span class="muted">One registration date for all timelines · UTC</span></div><div id="registrationSlots" class="shared-registration-control"></div></div></section><section class="panel no-print"><div class="heading"><div><h2>Select timelines</h2><span class="muted" id="selectionCount"></span></div><div class="actions"><button id="reset">Reset</button><button class="primary" id="add">+ Add timeline</button></div></div><div id="slots" class="slots"></div><div id="error" class="error" role="alert"></div><div id="shareNotice" class="muted" role="status" hidden></div></section><section class="panel"><div class="toolbar no-print"><div><strong>Key dates · UTC</strong></div><div><button data-export id="png">PNG</button><button data-export id="pdf">PDF / Print</button><button data-export id="csv">CSV</button><button data-export id="share" type="button" class="primary">Share Timeline</button></div></div><div class="heading"><h2>Timeline comparison</h2><span class="muted" id="rowCount"></span></div><div id="printRegistration" class="print-registration" hidden></div><div id="output" class="tablewrap"></div></section><footer>Made by Vinc69cmAløT#1689 · In-game verification required · All dates &amp; times UTC</footer></main><dialog id="selectionDialog" class="selection-dialog no-print" aria-labelledby="pickerTitle"><div class="picker-head"><div><h2 id="pickerTitle"></h2><p id="pickerSubtitle" class="picker-subtitle"></p></div><button id="pickerClose" type="button" class="picker-close">Close</button></div><div id="pickerOptions" class="picker-options"></div></dialog><dialog id="shareDialog" class="selection-dialog no-print" aria-labelledby="shareTitle"><div class="picker-head"><div><h2 id="shareTitle">Share Timeline</h2><p class="picker-subtitle">Registration, maps, modes and chapter durations</p></div><button id="shareClose" type="button">Close</button></div><div class="share-body"><label class="control"><span>Share link</span><input id="shareLink" type="text" readonly spellcheck="false"></label><button class="primary" id="shareCopy" type="button">Copy link</button><div id="shareStatus" role="status" class="muted"></div></div></dialog><script>
+</style></head><body><header><div class="inside"><div><a class="no-print" href="./index.html">← Select KvK</a><div class="eyebrow">RISE OF KINGDOMS · TIMELINE CALCULATOR</div><h1>Compare Timelines</h1><small>Compare up to five KvK timelines · All times UTC</small><span class="version" id="siteVersion" data-site-version="1.3.38" title="Build: development">RoK Timeline v1.3.38 · Build: development</span></div><div><small>Made by Vinc69cmAløT#1689</small> <button class="no-print" id="theme" type="button">☀ Light mode</button></div></div></header><main><section class="panel no-print" id="registrationPanel" aria-labelledby="registrationHeading"><div class="heading shared-registration"><div><h2 id="registrationHeading">Registration Dates</h2><span class="muted">One registration date for all timelines · UTC</span></div><div id="registrationSlots" class="shared-registration-control"></div></div></section><section class="panel no-print"><div class="heading"><div><h2>Select timelines</h2><span class="muted" id="selectionCount"></span></div><div class="actions"><button id="reset">Reset</button><button class="primary" id="add">+ Add timeline</button></div></div><div id="slots" class="slots"></div><div id="error" class="error" role="alert"></div><div id="shareNotice" class="muted" role="status" hidden></div></section><section class="panel"><div class="toolbar no-print"><div><strong>Key dates · UTC</strong></div><div><button data-export id="png">PNG</button><button data-export id="allCalendars" type="button">All Calendars · PNG</button><button data-export id="pdf">PDF / Print</button><button data-export id="csv">CSV</button><button data-export id="share" type="button" class="primary">Share Timeline</button></div></div><div class="heading"><h2>Timeline comparison</h2><span class="muted" id="rowCount"></span></div><div id="printRegistration" class="print-registration" hidden></div><div id="output" class="tablewrap"></div></section><footer>Made by Vinc69cmAløT#1689 · In-game verification required · All dates &amp; times UTC</footer></main><dialog id="selectionDialog" class="selection-dialog no-print" aria-labelledby="pickerTitle"><div class="picker-head"><div><h2 id="pickerTitle"></h2><p id="pickerSubtitle" class="picker-subtitle"></p></div><button id="pickerClose" type="button" class="picker-close">Close</button></div><div id="pickerOptions" class="picker-options"></div></dialog><dialog id="shareDialog" class="selection-dialog no-print" aria-labelledby="shareTitle"><div class="picker-head"><div><h2 id="shareTitle">Share Timeline</h2><p class="picker-subtitle">Registration, maps, modes and chapter durations</p></div><button id="shareClose" type="button">Close</button></div><div class="share-body"><label class="control"><span>Share link</span><input id="shareLink" type="text" readonly spellcheck="false"></label><button class="primary" id="shareCopy" type="button">Copy link</button><div id="shareStatus" role="status" class="muted"></div></div></dialog><script>
 /* ENGINES:START */
 const ENGINES={march:(()=>{return function(baseMs,regMs,firstSeconds,mode){const fields={start:{value:new Date(baseMs).toISOString().slice(0,19)},registration:{value:new Date(regMs).toISOString().slice(0,10)},firstHours:{value:String(firstSeconds/3600)},mode:{value:mode},reference:{checked:true},chapterMarks:{checked:true}};const document={getElementById:id=>fields[id]};
 
@@ -208,6 +208,141 @@ rows.forEach((r,j)=>{const y=headerH+j*rowH;rect(margin,y,firstW,rowH,panel);tex
 text("Made by Vinc69cmAløT#1689 · In-game verification required",margin,height-22,width-margin*2,"14px Arial",muted);
 canvas.toBlob(blob=>{if(blob)download(blob,"RoK_Timeline_Compare_"+current[0].slot.reg+".png")},"image/png")
 };
+
+/* Full comparison calendar: same portrait/landscape renderer as individual timelines. */
+const calendarExport=(()=>{
+const day=ms=>Math.floor(ms/D)*D,monday=ms=>day(ms)-((new Date(ms).getUTCDay()+6)%7)*D;
+function pngWrap(ctx,value,maxWidth){const lines=[];for(const paragraph of String(value??'').split('\n')){let line='';for(const word of paragraph.split(/\s+/)){const trial=line?line+' '+word:word;if(line&&ctx.measureText(trial).width>maxWidth){lines.push(line);line=''}if(ctx.measureText(word).width>maxWidth){let part='';for(const ch of word){if(part&&ctx.measureText(part+ch).width>maxWidth){lines.push(part);part=''}part+=ch}line=part}else line=line?line+' '+word:word}lines.push(line)}return lines}
+function pngPlan(ctx,data,orientation){
+ const landscape=orientation==='landscape',cal=data.calendar,margin=24,gap=16,weekGap=6;
+ const panelW=cal?(landscape?1420:1240):Math.max(landscape?1180:1000,data.headers.length*(landscape?195:180));
+ const dayW=(panelW-6*weekGap)/7,cw=panelW/Math.max(1,data.headers.length);
+ const grouped=new Map();for(const e of data.events){if(!Number.isFinite(e.ms))continue;const d=day(e.ms);if(!grouped.has(d))grouped.set(d,[]);grouped.get(d).push(e)}
+ ctx.font='bold 14px Arial';
+ const units=cal?data.weeks.map(w=>{const days=Array.from({length:7},(_,i)=>{const ms=w+i*D,events=(grouped.get(ms)||[]).map(e=>{const lines=pngWrap(ctx,e.name,dayW-20);return {e,lines,height:lines.length*17+25}});return {ms,events}});return {w,days,height:36+Math.max(112,...days.map(d=>40+d.events.reduce((sum,e)=>sum+e.height+4,0)))}}):[];
+ ctx.font='14px Arial';const rows=cal?[]:data.rows.map(r=>{const cells=r.map(v=>pngWrap(ctx,v,cw-18));return {cells,height:Math.max(38,...cells.map(l=>l.length*18+18))}});
+ ctx.font='bold 14px Arial';const headerLines=data.headers.map(v=>pngWrap(ctx,v,cw-18)),tableHead=Math.max(36,...headerLines.map(l=>l.length*18+14));
+ const n=cal?units.length:rows.length;
+ function candidate(cols){
+  const width=Math.max(landscape?1600:0,cols*panelW+(cols-1)*gap+2*margin),metricCols=landscape?Math.min(6,Math.max(4,Math.floor((width-48)/280))):3;
+  const metricH=Math.ceil(data.metrics.length/metricCols)*86+8,top=112+metricH,panels=[];
+  let bottom=top;
+  if(cal){for(let i=0;i<units.length;i+=cols){const batch=units.slice(i,i+cols);batch.forEach((unit,j)=>panels.push({x:margin+j*(panelW+gap),y:bottom,unit}));bottom+=Math.max(...batch.map(u=>u.height))+gap}}
+  else {const chunk=Math.max(1,Math.ceil(rows.length/cols));for(let j=0;j<cols;j++){const part=rows.slice(j*chunk,(j+1)*chunk);if(j&&part.length===0)break;panels.push({x:margin+j*(panelW+gap),y:top,rows:part,offset:j*chunk});bottom=Math.max(bottom,top+tableHead+part.reduce((a,b)=>a+b.height+2,0)+gap)}}
+  const naturalH=bottom+50;return {width,height:naturalH,top,metricCols,panels,bottom,cols};
+ }
+ let plan=candidate(landscape?Math.min(2,Math.max(1,cal?n:Math.ceil(n/12))):1);
+ if(landscape){while(plan.height>plan.width*0.9&&plan.cols<Math.min(4,Math.max(1,n)))plan=candidate(plan.cols+1);plan.width=Math.max(plan.width,Math.ceil(plan.height*1.08))}
+ else plan.height=Math.max(plan.height,Math.ceil(plan.width*1.12));
+ return {...plan,panelW,dayW,cw,headerLines,tableHead,margin,gap,weekGap,landscape,cal};
+}
+
+/* Landscape: readable weekly agenda cards, balanced table columns, compact overview. */
+function landscapePlan(ctx,data){
+ const margin=28,gap=20,cal=data.calendar;
+ const panelW=cal?720:Math.max(1080,data.headers.length*185);
+ const metrics=data.metrics,groups=new Map();
+ for(const e of data.events){if(!Number.isFinite(e.ms))continue;const d=day(e.ms);if(!groups.has(d))groups.set(d,[]);groups.get(d).push(e)}
+ const dateW=110,timeW=105,eventW=panelW-dateW-timeW-44;
+ ctx.font='bold 15px Arial';
+ const units=cal?data.weeks.map((w,index)=>{
+  const days=Array.from({length:7},(_,i)=>{const ms=w+i*D,events=(groups.get(ms)||[]).map(e=>{const lines=pngWrap(ctx,e.name,eventW);return {e,lines,height:Math.max(24,lines.length*18+6)}});return {ms,events,height:Math.max(35,events.reduce((a,e)=>a+e.height+3,0)+10)}});
+  return {w,index,days,height:48+days.reduce((a,d)=>a+d.height,0)+10};
+ }):[];
+ const weights=data.headers.map(x=>/objective|target|description|unlock/i.test(x)?2.0:/duration|category|status/i.test(x)?0.8:/start|end|date|time/i.test(x)?1.05:1.55);
+ const sum=weights.reduce((a,b)=>a+b,0)||1, widths=weights.map(w=>panelW*w/sum);
+ ctx.font='bold 14px Arial';const headings=data.headers.map((v,i)=>pngWrap(ctx,v,widths[i]-20)),tableHead=Math.max(42,...headings.map(l=>l.length*18+16));
+ ctx.font='15px Arial';const rows=cal?[]:data.rows.map(r=>{const cells=r.map((v,i)=>pngWrap(ctx,v,(widths[i]||panelW)-20));return {cells,height:Math.max(39,...cells.map(l=>l.length*19+18))}});
+ function splitRows(cols){const parts=[];let offset=0,remaining=rows.reduce((a,r)=>a+r.height,0);for(let col=0;col<cols;col++){const target=remaining/(cols-col),start=offset;let height=0;while(offset<rows.length){const next=rows[offset].height;if(offset>start&&col<cols-1&&(height+next>target&&Math.abs(height-target)<Math.abs(height+next-target)))break;if(rows.length-offset<=cols-col-1&&offset>start&&col<cols-1)break;height+=next;offset++}parts.push({rows:rows.slice(start,offset),offset:start,height});remaining-=height}return parts}
+ const n=cal?units.length:rows.length;
+ function candidate(cols){
+  const contentW=cols*panelW+(cols-1)*gap,width=contentW+2*margin;
+  const metricCols=Math.max(1,Math.min(metrics.length||1,Math.floor(contentW/245)));
+  const metricRows=Math.ceil(metrics.length/metricCols),top=112+metricRows*64+22;
+  const panels=[];let bottom=top;
+  if(cal){for(let i=0;i<units.length;i+=cols){const batch=units.slice(i,i+cols),height=Math.max(...batch.map(u=>u.height));batch.forEach((unit,j)=>panels.push({x:margin+j*(panelW+gap),y:bottom,unit,height}));bottom+=height+gap}}
+  else {for(const [j,part] of splitRows(cols).entries()){if(j&&part.rows.length===0)continue;panels.push({x:margin+j*(panelW+gap),y:top,...part});bottom=Math.max(bottom,top+36+tableHead+part.height+12)}}
+  const naturalH=bottom+50,height=Math.max(naturalH,Math.ceil(width/2.1));return {width,height,naturalH,top,metricCols,panels,cols,bottom};
+ }
+ const min=cal&&n>1?2:1,max=Math.min(cal?5:4,Math.max(1,n)),candidates=[];
+ for(let cols=min;cols<=max;cols++){const p=candidate(cols);if(p.width<=16000&&p.height<=16000&&p.width*p.height<=64000000)candidates.push(p)}
+ const score=p=>Math.abs(Math.log((p.width/p.height)/1.65))+(p.width<=p.height?5:0)+Math.max(0,p.height-p.naturalH)/p.height*0.25;
+ candidates.sort((a,b)=>score(a)-score(b)||a.width*b.height-b.width*a.height);
+ if(!candidates.length)throw Error('Export is too large. Select fewer events.');
+ const plan=candidates[0];if(plan.width<=plan.height){plan.width=Math.ceil(plan.height*1.12)}
+ if(plan.width>16000||plan.width*plan.height>64000000)throw Error('Export is too large. Select fewer events.');
+ return {...plan,panelW,dateW,timeW,eventW,margin,gap,headings,tableHead,widths,cal};
+}
+function drawLandscapePng(data){
+ const c=document.createElement('canvas'),probe=c.getContext('2d');if(!probe)throw Error('Canvas is unavailable.');
+ const p=landscapePlan(probe,data);c.width=p.width;c.height=p.height;const ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme!=='light';
+ const pal=dark?{bg:'#101925',panel:'#172536',line:'#34465a',header:'#182e48',ink:'#edf3fb',muted:'#a8bad0',row:'#1b2b3e',alt:'#142333',accent:'#e4c487'}:{bg:'#eef2f8',panel:'#ffffff',line:'#d0dbe8',header:'#244570',ink:'#17283f',muted:'#536780',row:'#f7f9fc',alt:'#ffffff',accent:'#ad843e'};
+ const colors=dark?{pass:['#462932','#ffb8bf'],civitas:['#203c60','#b8d5ff'],ruins:['#203e34','#b4edc4'],altar:['#382c55','#d9c6ff'],holy:['#482d43','#ffc1e1'],strategy:['#493521','#ffdaa4'],karuak:['#493c1d','#ffe19a'],reg:['#213d50','#b5e3fc'],pre:['#293952','#c2d5f9'],other:['#2b3443','#d4ddeb'],bundle:['#422b54','#edc4ff'],chapter:['#2b3443','#d4ddeb'],runtime:['#1e4441','#a6f2e4']}:{pass:['#fce5e5','#992b33'],civitas:['#dce8ff','#214d9e'],ruins:['#dcefdc','#24623b'],altar:['#e8e2fa','#6042a2'],holy:['#f6e4ed','#853b60'],strategy:['#ffead0','#8b4e17'],karuak:['#fff0bd','#79570f'],reg:['#dcebf7','#245778'],pre:['#e3eaf7','#364f80'],other:['#f2f4f8','#4f5c70'],bundle:['#e8defc','#713d9c'],chapter:['#e9e9ee','#4b4d62'],runtime:['#dcf4ef','#12695d']};
+ const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
+ const text=(v,x,y,col,font,max)=>{ctx.fillStyle=col;ctx.font=font;max?ctx.fillText(String(v),x,y,max):ctx.fillText(String(v),x,y)};
+ const fit=(v,x,y,col,size,max,bold=false)=>{while(size>11){ctx.font=(bold?'bold ':'')+size+'px Arial';if(ctx.measureText(String(v)).width<=max)break;size--}text(v,x,y,col,(bold?'bold ':'')+size+'px Arial',max)};
+ const date=ms=>new Date(ms).toISOString().slice(5,10).replace('-','/');
+ const full=ms=>new Date(ms).toISOString().slice(0,10);
+ rect(0,0,c.width,c.height,pal.bg);rect(0,0,c.width,92,pal.header);rect(0,90,c.width,2,pal.accent);
+ fit(data.title,28,34,'#fff',28,c.width-56,true);fit(data.subtitle,28,61,'#dbe6f8',15,c.width-56);text('PLANNING ESTIMATES  /  ALL TIMES UTC',28,80,'#c1d1e8','bold 11px Arial');
+ const contentW=p.cols*p.panelW+(p.cols-1)*p.gap,metricW=(contentW-(p.metricCols-1)*10)/p.metricCols;
+ data.metrics.forEach((m,i)=>{const x=p.margin+(i%p.metricCols)*(metricW+10),y=108+Math.floor(i/p.metricCols)*64;rect(x,y,metricW,56,pal.line);rect(x+1,y+1,metricW-2,54,pal.panel);rect(x+1,y+1,3,54,pal.accent);fit(m.label,x+12,y+19,pal.muted,12,metricW-24);fit(m.value,x+12,y+40,pal.ink,17,metricW-24,true)});
+ for(const panel of p.panels){const {x,y}=panel;
+  if(p.cal){const u=panel.unit;rect(x,y,p.panelW,panel.height,pal.line);rect(x+1,y+1,p.panelW-2,panel.height-2,pal.panel);rect(x+1,y+1,p.panelW-2,42,pal.header);text('WEEK '+String(u.index+1).padStart(2,'0'),x+14,y+26,'#fff','bold 16px Arial');text(full(u.w)+' — '+full(u.w+6*D),x+118,y+26,'#dbe6f8','15px Arial');
+   let yy=y+48;
+   for(const [i,d] of u.days.entries()){rect(x+8,yy,p.panelW-16,d.height-1,i%2?pal.alt:pal.row);text(['MON','TUE','WED','THU','FRI','SAT','SUN'][new Date(d.ms).getUTCDay()===0?6:new Date(d.ms).getUTCDay()-1],x+17,yy+15,pal.muted,'bold 11px Arial');text(date(d.ms),x+17,yy+30,pal.ink,'bold 15px Arial');rect(x+p.dateW-1,yy+5,1,d.height-11,pal.line);
+    let ey=yy+5;for(const item of d.events){const co=colors[item.e.cat]||colors.other;const ex=x+p.dateW+9;rect(ex,ey,p.panelW-p.dateW-20,item.height,co[0]);rect(ex,ey,3,item.height,co[1]);fit(data.clock(item.e),ex+8,ey+17,co[1],12,p.timeW-13,true);item.lines.forEach((l,k)=>text(l,ex+p.timeW,ey+17+k*18,co[1],'bold 15px Arial'));ey+=item.height+3}
+    if(!d.events.length)text('—',x+p.dateW+18,yy+23,pal.muted,'14px Arial');yy+=d.height;
+   }
+  }else{const height=36+p.tableHead+panel.height+12;rect(x,y,p.panelW,height,pal.line);rect(x+1,y+1,p.panelW-2,height-2,pal.panel);rect(x+1,y+1,p.panelW-2,33,pal.header);text(panel.rows.length?'ENTRIES '+(panel.offset+1)+'–'+(panel.offset+panel.rows.length)+' / '+data.rows.length:'NO MATCHING EVENTS',x+12,y+22,'#fff','bold 13px Arial');let xx=x,yy=y+36;rect(x,yy,p.panelW,p.tableHead,pal.row);p.headings.forEach((ls,i)=>{ls.forEach((l,k)=>text(l,xx+10,yy+19+k*18,pal.ink,'bold 14px Arial'));xx+=p.widths[i]});yy+=p.tableHead;
+   for(const [j,r] of panel.rows.entries()){rect(x+1,yy,p.panelW-2,r.height,(panel.offset+j)%2?pal.row:pal.alt);let cx=x;r.cells.forEach((ls,i)=>{if(i)rect(cx,yy+5,1,r.height-10,pal.line);ls.forEach((l,k)=>text(l,cx+10,yy+19+k*19,pal.ink,'15px Arial'));cx+=p.widths[i]});rect(x+1,yy+r.height-1,p.panelW-2,1,pal.line);yy+=r.height}
+  }
+ }
+ rect(p.margin,c.height-44,c.width-2*p.margin,1,pal.line);text(data.footer,p.margin,c.height-20,pal.muted,'13px Arial');return c;
+}
+
+function drawPng(data,orientation){
+ if(orientation==='landscape')return drawLandscapePng(data);
+ const c=document.createElement('canvas'),probe=c.getContext('2d');if(!probe)throw Error('Canvas is unavailable.');
+ const p=pngPlan(probe,data,orientation);if(p.width>16000||p.height>16000||p.width*p.height>64000000)throw Error('Export is too large. Select fewer events or a single week.');
+ c.width=p.width;c.height=p.height;const ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme!=='light';
+ const pal=dark?{bg:'#0e1520',header:'#14253d',weekday:'#243a58',weekdayInk:'#c9dcf9',day:'#111b29',date:'#51417c',dateInk:'#f5edff',row:'#172231',alternate:'#1c293b',ink:'#e7edf7',muted:'#a8b7cc',line:'#334256'}:{bg:'#edf1f7',header:'#213b70',weekday:'#d6e3f6',weekdayInk:'#274d83',day:'#f9fbfe',date:'#6451a1',dateInk:'#fff',row:'#fff',alternate:'#f7f9fd',ink:'#17243a',muted:'#607189',line:'#cbd5e1'};
+ const colors=dark?{pass:['#482a33','#ffb5bb'],civitas:['#203c60','#b8d5ff'],ruins:['#203e34','#b4edc4'],altar:['#382c55','#d9c6ff'],holy:['#482d43','#ffc1e1'],strategy:['#493521','#ffdaa4'],karuak:['#493c1d','#ffe19a'],reg:['#213d50','#b5e3fc'],pre:['#293952','#c2d5f9'],other:['#2b3443','#d4ddeb'],bundle:['#422b54','#edc4ff'],chapter:['#2b3443','#d4ddeb'],runtime:['#1e4441','#a6f2e4']}:{pass:['#fce5e5','#992b33'],civitas:['#dce8ff','#214d9e'],ruins:['#dcefdc','#24623b'],altar:['#e8e2fa','#6042a2'],holy:['#f6e4ed','#853b60'],strategy:['#ffead0','#8b4e17'],karuak:['#fff0bd','#79570f'],reg:['#dcebf7','#245778'],pre:['#e3eaf7','#364f80'],other:['#f2f4f8','#4f5c70'],bundle:['#e8defc','#713d9c'],chapter:['#e9e9ee','#4b4d62'],runtime:['#dcf4ef','#12695d']};
+ const rect=(x,y,w,h,color)=>{ctx.fillStyle=color;ctx.fillRect(x,y,w,h)};
+ const txt=(v,x,y,color,font,max)=>{ctx.fillStyle=color;ctx.font=font;max?ctx.fillText(String(v),x,y,max):ctx.fillText(String(v),x,y)};
+ const fit=(v,x,y,color,size,max,bold=false)=>{while(size>11){ctx.font=(bold?'bold ':'')+size+'px Arial';if(ctx.measureText(String(v)).width<=max)break;size--}txt(v,x,y,color,(bold?'bold ':'')+size+'px Arial',max)};
+ rect(0,0,c.width,c.height,pal.bg);rect(0,0,c.width,94,pal.header);
+ fit(data.title,24,33,'#fff',26,c.width-48,true);fit(data.subtitle,24,58,'#d9e3f7',15,c.width-48);txt('Planning estimates · All times UTC',24,79,'#d9e3f7','13px Arial');
+ const cardW=(c.width-48-(p.metricCols-1)*10)/p.metricCols;
+ data.metrics.forEach((m,i)=>{const x=24+(i%p.metricCols)*(cardW+10),y=112+Math.floor(i/p.metricCols)*86;rect(x,y,cardW,76,pal.line);rect(x+1,y+1,cardW-2,74,pal.row);fit(m.label,x+12,y+23,pal.muted,13,cardW-24);fit(m.value,x+12,y+51,dark?'#a7c7ff':'#234b93',20,cardW-24,true)});
+ for(const panel of p.panels){const {x,y}=panel;if(p.cal){const u=panel.unit;u.days.forEach((d,i)=>{const xx=x+i*(p.dayW+p.weekGap);rect(xx,y,p.dayW,29,pal.weekday);txt(['MON','TUE','WED','THU','FRI','SAT','SUN'][i],xx+9,y+20,pal.weekdayInk,'bold 13px Arial');const yy=y+36;rect(xx,yy,p.dayW,u.height-36,pal.day);rect(xx,yy,p.dayW,29,pal.date);txt(new Date(d.ms).toISOString().slice(0,10),xx+8,yy+20,pal.dateInk,'bold 14px Arial');let ey=yy+34;for(const item of d.events){const co=colors[item.e.cat]||colors.other;rect(xx+3,ey,p.dayW-6,item.height,co[0]);item.lines.forEach((line,k)=>txt(line,xx+9,ey+15+k*17,co[1],'bold 14px Arial'));txt(data.clock(item.e),xx+9,ey+item.height-5,co[1],'12px Arial');ey+=item.height+4}})}
+ else{rect(x,y,p.panelW,p.tableHead,pal.weekday);p.headerLines.forEach((ls,i)=>ls.forEach((line,k)=>txt(line,x+i*p.cw+9,y+18+k*18,pal.weekdayInk,'bold 14px Arial')));let yy=y+p.tableHead;panel.rows.forEach((row,j)=>{rect(x,yy,p.panelW,row.height,(panel.offset+j)%2?pal.alternate:pal.row);row.cells.forEach((ls,i)=>ls.forEach((line,k)=>txt(line,x+i*p.cw+9,yy+18+k*18,pal.ink,'14px Arial')));yy+=row.height+2})}}
+ txt(data.footer,24,c.height-22,pal.muted,'13px Arial');return c;
+}
+
+function dataFor(results){
+ if(!results.length)throw Error("Select at least one timeline.");
+ const grouped=new Map();
+ for(const x of results){
+  const events=x.events.flatMap(e=>x.v.family==="march"&&/^pre[0-2]$/.test(e.id)?[1,2].map(n=>({...e,name:e.name+" · Day "+n+"/2",ms:e.ms+(n-1)*D})): [e]).filter(e=>Number.isFinite(e.ms)&&e.status!=="faq");
+  if(!events.some(e=>e.ms===x.seasonEnd&&/^(KvK End|Lost Kingdom ends)$/i.test(e.name)))events.push({name:"KvK End",ms:x.seasonEnd,cat:"pre"});
+  for(const e of events){if(!Number.isFinite(e.ms))continue;const key=JSON.stringify([e.ms,e.name,e.cat,!!e.dateOnly]);let item=grouped.get(key);if(!item){item={...e,numbers:new Set()};grouped.set(key,item)}item.numbers.add(x.timelineNumber)}
+ }
+ const events=[...grouped.values()].map(({numbers,...e})=>({...e,name:"["+[...numbers].sort((a,b)=>a-b).join(",")+"] "+e.name})).sort((a,b)=>a.ms-b.ms||a.name.localeCompare(b.name));
+ const first=monday(Math.min(...events.map(e=>e.ms))),last=monday(Math.max(...events.map(e=>e.ms),...results.map(x=>x.seasonEnd),...results.flatMap(x=>x.chapters.map(c=>c.end).filter(Number.isFinite))));
+ const count=Math.round((last-first)/(7*D))+1;if(!Number.isInteger(count)||count<1||count>60)throw Error("Calendar date range is invalid.");
+ const weeks=Array.from({length:count},(_,i)=>first+i*7*D),reg=results[0].slot.reg;
+ return {calendar:true,weeks,events,headers:[],rows:[],metrics:results.map(x=>({label:"["+x.timelineNumber+"] "+x.v.story,value:x.v.label+" · LK "+new Date(x.base).toISOString().slice(0,10)})),title:"RoK Timeline · All Calendars",subtitle:"Registration: "+reg+" · [#] = KvK number · "+weeks.length+" weeks",clock:e=>e.dateOnly?"Date only":new Date(e.ms).toISOString().slice(11,19)+" UTC",footer:"Made by Vinc69cmAløT#1689 · In-game verification required · v"+$("siteVersion").dataset.siteVersion,filename:"RoK_All_Calendars_"+reg};
+}
+function partitions(data,orientation,probe){
+ const make=weeks=>({...data,weeks,events:data.events.filter(e=>e.ms>=weeks[0]&&e.ms<weeks.at(-1)+7*D)});
+ function split(weeks){const part=make(weeks);try{const p=orientation==="landscape"?landscapePlan(probe,part):pngPlan(probe,part,orientation);if(p.width<=16000&&p.height<=16000&&p.width*p.height<=64000000)return [part]}catch(e){if(!/too large/i.test(e.message))throw e}if(weeks.length===1)throw Error("One calendar week exceeds the PNG size limit.");const half=Math.ceil(weeks.length/2);return [...split(weeks.slice(0,half)),...split(weeks.slice(half))]}
+ return split(data.weeks).map((part,i,all)=>({...part,subtitle:data.subtitle+(all.length>1?" · Part "+(i+1)+"/"+all.length+" · "+new Date(part.weeks[0]).toISOString().slice(0,10)+" – "+new Date(part.weeks.at(-1)+6*D).toISOString().slice(0,10):""),filename:data.filename+(all.length>1?"_Part_"+(i+1):"")}));
+}
+return {dataFor,partitions,drawPng};
+})();
+function allCalendarsPicker(){if(!current.length)return;const dialog=$("selectionDialog"),body=$("pickerOptions");pickerOrigin="allCalendars";$("pickerTitle").textContent="All Calendars · PNG Export";$("pickerSubtitle").textContent="All selected KvK timelines · All weeks · UTC";body.className="picker-options";body.replaceChildren();let status=el("p","Choose PNG orientation. Matching events share their KvK numbers.","muted");status.setAttribute("role","status");body.append(status);for(const [orientation,name,desc] of [["portrait","Portrait","Weekly calendar · Monday to Sunday"],["landscape","Landscape","Weekly agenda cards · compact columns"]]){const button=el("button","","picker-option"),content=el("span");button.type="button";content.append(el("strong",name),el("small",desc));button.append(content);button.onclick=()=>{try{const data=calendarExport.dataFor(current),probe=el("canvas").getContext("2d");if(!probe)throw Error("Canvas is unavailable.");const parts=calendarExport.partitions(data,orientation,probe);body.replaceChildren();const info=el("p",parts.length===1?"Full calendar ready.":"Full calendar split into "+parts.length+" PNG images to preserve readability.","muted");info.setAttribute("role","status");body.append(info);for(const [i,part] of parts.entries()){const button=el("button",parts.length===1?"Download PNG":"Download PNG · Part "+(i+1)+" / "+parts.length,"primary");button.type="button";button.onclick=()=>{button.disabled=true;info.textContent="Rendering PNG…";try{const canvas=calendarExport.drawPng(part,orientation);canvas.toBlob(blob=>{canvas.width=canvas.height=1;button.disabled=false;if(blob){download(blob,part.filename+"_"+orientation+".png");info.textContent="PNG ready."}else info.textContent="PNG export failed."},"image/png")}catch(e){button.disabled=false;info.textContent=e.message||"PNG export failed."}};body.append(button)}const back=el("button","← Back");back.type="button";back.onclick=allCalendarsPicker;body.append(back);body.querySelector("button")?.focus()}catch(e){status.textContent=e.message||"Calendar export failed."}};body.append(button)}if(!dialog.open)dialog.showModal();body.querySelector("button")?.focus()}
+$("allCalendars").onclick=allCalendarsPicker;
 function themeButton(){const light=document.documentElement.dataset.theme==="light";$("theme").textContent=light?"☾ Dark mode":"☀ Light mode"}$("theme").onclick=()=>{document.documentElement.dataset.theme=document.documentElement.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("s22-calendar-theme",document.documentElement.dataset.theme)}catch{}themeButton()};themeButton();refresh();
 
 </script></body></html>
