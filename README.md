@@ -21,3 +21,7 @@ Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://
 ## King of All Britain
 
 Normal (S19), Pre-KvK in LK. 25 chapters from `kingdom_evolution_LostLandOld`, schema 319, with native rewards 35588–35612 and S19 English descriptions. Checked against [reference sheet](https://docs.google.com/spreadsheets/d/1BgMohXCqy5BQ2VA-c5ofdxQpi3wy9d2OeES6UhpMJEo/edit). First objective 20 forts. Original artwork paths: `assets/img_ServerBanner19.webp` and `assets/KVKChooseScriptBG19.webp` (original bytes verified and embedded in the HTML). See `data/king-of-all-britain-native.json` for provenance.
+
+## Siege of Orléans
+
+Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with reward groups 35352–35376. [Reference timeline](https://docs.google.com/spreadsheets/d/1aTNdG0tAmIHroyXAC-GLcHfuJrE1WiKQwU9SvK7U4oA/edit) checked for all 50 chapter boundaries. Banner `assets/img_ServerBanner12.webp`, selection card `assets/KVKChooseScriptBG10.webp` awaiting original file transfer. See `data/siege-of-orleans-native.json`.
