@@ -13,9 +13,19 @@
     "notes": [
       "Normal schema 411, map LostLand_Map_11_2_v2, chapter 11. Native Siege the Land fixed 48h (CloseType 2).",
       "Native chapter descriptions from decoded Kingdomwar localization; chapter 10 and 16 Coalition Recruiter unlocks additionally included.",
-      "28 reward groups decoded from rewards_Rewards; item 36 is a 1-Hour Speedup. Original art file paths reserved; images pending.",
+      "28 reward groups decoded from rewards_Rewards; item 36 is a 1-Hour Speedup. Original WebP artwork integrated, byte-for-byte verified against uploads and embedded in HTML.",
       "40h/86h cycles from reference; 1h/2h battle durations follow the shared planner convention."
-    ]
+    ],
+    "assetChecksums": {
+      "img_ServerBanner11.webp": {
+        "sha256": "0ea771f1392118060af477cb3088df50a5e28834fd294733698266ae15c0da64",
+        "bytes": 26128
+      },
+      "KVKChooseScriptBG11.webp": {
+        "sha256": "617a6298f931ecc86debeafd14ff0359d2489b53c6d8e924909d366e3b1eb7cc",
+        "bytes": 34996
+      }
+    }
   },
   "chapters": [
     {

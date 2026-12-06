@@ -32,4 +32,4 @@ Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with rewar
 
 ## Warriors Unbound
 
-Normal, schema 411 (`kingdom_evolution_LostLand`), 28 native chronicles and reward groups. All 56 chapter boundaries checked against [reference sheet](https://docs.google.com/spreadsheets/d/1X2TD4yxn8UMWpfKq4iDhSqh8GHG6UAIZE6piRIj3JLM/edit). Native Coalition Recruiter unlocks included. First Steps 20 forts; Siege the Land fixed at 48h. Required original artwork: `assets/img_ServerBanner11.webp`, `assets/KVKChooseScriptBG11.webp` (pending upload). See `data/warriors-unbound-native.json`.
+Normal, schema 411 (`kingdom_evolution_LostLand`), 28 native chronicles and reward groups. All 56 chapter boundaries checked against [reference sheet](https://docs.google.com/spreadsheets/d/1X2TD4yxn8UMWpfKq4iDhSqh8GHG6UAIZE6piRIj3JLM/edit). Native Coalition Recruiter unlocks included. First Steps 20 forts; Siege the Land fixed at 48h. Original artwork: `assets/img_ServerBanner11.webp`, `assets/KVKChooseScriptBG11.webp` (original bytes verified and embedded in HTML). See `data/warriors-unbound-native.json`.
