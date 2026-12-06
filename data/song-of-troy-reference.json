@@ -6,10 +6,10 @@
     "localization": "S22_Gesamtbericht_und_Suchoberflaeche.html (decoded Kingdomwar localization, English strings)",
     "nativeTitles": 13,
     "nativeDescriptions": 23,
-    "chapterSchedule": "Reference sheet, 25 records; exact numeric schema and raw reward groups not verified",
+    "chapterSchedule": "Reference sheet, 25 records; native schemas 320/420 and reward groups 35666–35690 verified against exceldata_1114.bin",
     "assets": {
-      "banner":"img_ServerBanner20.webp",
-      "card":"KVKChooseScriptBG20.webp"
+      "banner": "img_ServerBanner20.webp",
+      "card": "KVKChooseScriptBG20.webp"
     },
     "notes": [
       "Normal, Pre-KvK inside Lost Kingdom; 50 days; registration +11 days; 40h ruins and 86h altar recurrence.",
@@ -41,7 +41,8 @@
         "Crusader Camp": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35666
     },
     {
       "name": "Finding a Foothold",
@@ -67,7 +68,8 @@
         "RCF": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35667
     },
     {
       "name": "Shoring Up",
@@ -93,7 +95,8 @@
         "Olympian Arena": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35668
     },
     {
       "name": "Capturing Ruins",
@@ -112,7 +115,8 @@
         "Emblem of Nike": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35669
     },
     {
       "name": "Just Conquer It",
@@ -122,7 +126,8 @@
       "closeType": 0,
       "description": "Lady Nike surely favors us. We have secured the battlefield with victory after victory.",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100005",
-      "unlockMeta": {}
+      "unlockMeta": {},
+      "rewardId": 35670
     },
     {
       "name": "I Need a Hero",
@@ -148,7 +153,8 @@
         "Pass 4": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35671
     },
     {
       "name": "Into the Breach",
@@ -174,7 +180,8 @@
         "Hieron": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35672
     },
     {
       "name": "Beckoning Hierons",
@@ -193,7 +200,8 @@
         "Sanctuary": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35673
     },
     {
       "name": "Seeking Sanctuary",
@@ -219,7 +227,8 @@
         "Forts lvl 12": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35674
     },
     {
       "name": "Divine Intrigue",
@@ -252,7 +261,8 @@
         "Olympian Arena": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35675
     },
     {
       "name": "Into the Abyss",
@@ -278,7 +288,8 @@
         "Pass 6": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35676
     },
     {
       "name": "Reunion Rematch",
@@ -297,7 +308,8 @@
         "Altar of Darkness": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35677
     },
     {
       "name": "Beckoning Altars",
@@ -316,7 +328,8 @@
         "Circle": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35678
     },
     {
       "name": "Circles of Divinity",
@@ -335,7 +348,8 @@
         "Forts lvl 13": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35679
     },
     {
       "name": "Unfettered Expansion",
@@ -354,7 +368,8 @@
         "Patron Adjustment": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35680
     },
     {
       "name": "A Helping Hand",
@@ -380,7 +395,8 @@
         "Olympian Arena": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35681
     },
     {
       "name": "Setting the Board",
@@ -406,7 +422,8 @@
         "Pass 7": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35682
     },
     {
       "name": "Unneighborly",
@@ -416,7 +433,8 @@
       "closeType": 0,
       "description": "Spears and banners line up in rows. This coming war will drag all into its wake.",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100018",
-      "unlockMeta": {}
+      "unlockMeta": {},
+      "rewardId": 35683
     },
     {
       "name": "Struggle for Supremacy",
@@ -442,7 +460,8 @@
         "Pass 8": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35684
     },
     {
       "name": "The Scaean Gates",
@@ -468,7 +487,8 @@
         "Ziggurat": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35685
     },
     {
       "name": "The Fall of Troy",
@@ -478,7 +498,8 @@
       "closeType": 0,
       "description": "As the conflict of the gods reaches its crescendo, more and more of proud Troy falls to flame.",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100021",
-      "unlockMeta": {}
+      "unlockMeta": {},
+      "rewardId": 35686
     },
     {
       "name": "A New Chapter",
@@ -504,7 +525,8 @@
         "Pass 9": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35687
     },
     {
       "name": "The Last Dance",
@@ -530,7 +552,8 @@
         "Olympian Arena": {
           "source": "reference"
         }
-      }
+      },
+      "rewardId": 35688
     },
     {
       "name": "Blessed Rule",
@@ -540,7 +563,8 @@
       "closeType": 0,
       "description": "For the gods to forgive our bloodshed, we must complete a final labor —  return the holy lands to their rightful owners.",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100024",
-      "unlockMeta": {}
+      "unlockMeta": {},
+      "rewardId": 35689
     },
     {
       "name": "End of the Cycle",
@@ -550,7 +574,8 @@
       "closeType": 0,
       "description": "Witness the end of an epic — a battle of such scale that our descendants will think it was fiction.",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100025",
-      "unlockMeta": {}
+      "unlockMeta": {},
+      "rewardId": 35690
     }
   ],
   "eventDescriptions": {
@@ -578,6 +603,314 @@
     "notes": [
       "Normal, Pre-KvK inside Lost Kingdom; 50 days; registration +11 days; 40h ruins and 86h altar recurrence.",
       "Opening times checked against reference; battle windows use shared planner convention (1h ruins, 2h altars), not independently verified for S20."
+    ],
+    "nativeRewardGroups": 25,
+    "nativeRewardItems": 8
+  },
+  "rewardGroups": {
+    "35666": [
+      [
+        30,
+        1
+      ]
+    ],
+    "35667": [
+      [
+        30,
+        1
+      ],
+      [
+        48,
+        2
+      ]
+    ],
+    "35668": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35669": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        1
+      ],
+      [
+        48,
+        2
+      ]
+    ],
+    "35670": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        5
+      ]
+    ],
+    "35671": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        1
+      ]
+    ],
+    "35672": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        5
+      ]
+    ],
+    "35673": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35674": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        2
+      ]
+    ],
+    "35675": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        5
+      ]
+    ],
+    "35676": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        3
+      ]
+    ],
+    "35677": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35678": [
+      [
+        30,
+        1
+      ],
+      [
+        190,
+        3
+      ]
+    ],
+    "35679": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35680": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35681": [
+      [
+        30,
+        1
+      ],
+      [
+        48,
+        1
+      ]
+    ],
+    "35682": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35683": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35684": [
+      [
+        31,
+        1
+      ],
+      [
+        48,
+        3
+      ]
+    ],
+    "35685": [
+      [
+        31,
+        1
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    "35686": [
+      [
+        31,
+        2
+      ],
+      [
+        190,
+        5
+      ]
+    ],
+    "35687": [
+      [
+        31,
+        1
+      ],
+      [
+        48,
+        4
+      ]
+    ],
+    "35688": [
+      [
+        31,
+        1
+      ],
+      [
+        37,
+        5
+      ]
+    ],
+    "35689": [
+      [
+        31,
+        2
+      ],
+      [
+        48,
+        5
+      ]
+    ],
+    "35690": [
+      [
+        31,
+        2
+      ],
+      [
+        37,
+        5
+      ],
+      [
+        190,
+        3
+      ]
+    ]
+  },
+  "rewardItems": {
+    "30": [
+      "500 Gems",
+      "img_icon_item_19",
+      "img_icon_item_BGBlue",
+      "500"
+    ],
+    "31": [
+      "1,000 Gems",
+      "img_icon_item_19",
+      "img_icon_item_BGPurple",
+      "1,000"
+    ],
+    "37": [
+      "3-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGBlue",
+      "3h"
+    ],
+    "38": [
+      "8-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGPurple",
+      "8h"
+    ],
+    "40": [
+      "24-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGOrange",
+      "24h"
+    ],
+    "48": [
+      "Golden Key",
+      "img_icon_item_46",
+      "img_icon_item_BGOrange",
+      ""
+    ],
+    "190": [
+      "Crystal Key",
+      "img_icon_item_2040",
+      "img_icon_item_BGOrange",
+      ""
+    ],
+    "8014": [
+      "Equipment Material Choice Chest",
+      "img_icon_item_198",
+      "img_icon_item_BGPurple",
+      ""
     ]
   }
 }
