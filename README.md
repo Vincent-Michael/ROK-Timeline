@@ -9,3 +9,7 @@ A multi-story KvK timeline hub. `index.html` lists available and planned stories
 3. Include a link back to `./index.html`. The GitHub Pages workflow automatically copies root HTML files.
 
 Planned entries are intentionally not clickable until their individual data is integrated. Shared links from the former S22 homepage redirect to the S22 page with the original query parameters.
+
+## Compare Timelines
+
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from the three calculators by `node scripts/generate-compare.cjs` during deployment. March of the Legions uses Large Civitas Lv. 4 as the Pass 7 comparison milestone, with its original Lv. 7 Pass separately displayed. Export PNG, CSV or print/PDF.

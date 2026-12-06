@@ -45,6 +45,7 @@ jobs:
         if: steps.check.outputs.deploy == 'true'
         run: |
           mkdir -p _site
+          node scripts/generate-compare.cjs
           cp ./*.html _site/
           touch _site/.nojekyll
           git rev-parse HEAD > _site/version.txt
