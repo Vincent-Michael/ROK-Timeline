@@ -5,8 +5,8 @@
     "reference": "https://docs.google.com/spreadsheets/d/1qTpIqPIKRQHcdwSqMloCqFTxamOfYQMFGd0bu98VvpE/edit",
     "notes": [
       "Schema 921 native; Normal opening offsets (ProtectLast).",
-      "RequireCN alternative 20 fortress condition exists; server activation not verified.",
-      "Google Sheet uses 20 and first completion at 3h; the native default objective is 30.",
+      "Normal planner objective: 20 fortresses; raw native fields retained for provenance.",
+      "Reference first completion at 3h.",
       "Registration +11 days and 40h/86h cycles cross-checked against reference; future schedule is not officially confirmed."
     ]
   },
@@ -39,7 +39,7 @@
     {
       "name": "First Steps",
       "sec": 86400,
-      "target": "A total of 30 alliance fortresses were built between all alliances in the Lost Kingdom.",
+      "target": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
       "u": [
         [
           "Crusader Camp",
