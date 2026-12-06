@@ -260,7 +260,73 @@ function pngPlan(ctx,data,orientation){
  else plan.height=Math.max(plan.height,Math.ceil(plan.width*1.12));
  return {...plan,panelW,dayW,cw,headerLines,tableHead,margin,gap,weekGap,landscape,cal};
 }
+
+/* Landscape: readable weekly agenda cards, balanced table columns, compact overview. */
+function landscapePlan(ctx,data){
+ const margin=28,gap=20,cal=data.calendar;
+ const panelW=cal?720:Math.max(1080,data.headers.length*185);
+ const metrics=data.metrics,groups=new Map();
+ for(const e of data.events){if(!Number.isFinite(e.ms))continue;const d=day(e.ms);if(!groups.has(d))groups.set(d,[]);groups.get(d).push(e)}
+ const dateW=110,timeW=105,eventW=panelW-dateW-timeW-44;
+ ctx.font='bold 15px Arial';
+ const units=cal?data.weeks.map((w,index)=>{
+  const days=Array.from({length:7},(_,i)=>{const ms=w+i*D,events=(groups.get(ms)||[]).map(e=>{const lines=pngWrap(ctx,e.name,eventW);return {e,lines,height:Math.max(24,lines.length*18+6)}});return {ms,events,height:Math.max(35,events.reduce((a,e)=>a+e.height+3,0)+10)}});
+  return {w,index,days,height:48+days.reduce((a,d)=>a+d.height,0)+10};
+ }):[];
+ const weights=data.headers.map(x=>/objective|target|description|unlock/i.test(x)?2.0:/duration|category|status/i.test(x)?0.8:/start|end|date|time/i.test(x)?1.05:1.55);
+ const sum=weights.reduce((a,b)=>a+b,0)||1, widths=weights.map(w=>panelW*w/sum);
+ ctx.font='bold 14px Arial';const headings=data.headers.map((v,i)=>pngWrap(ctx,v,widths[i]-20)),tableHead=Math.max(42,...headings.map(l=>l.length*18+16));
+ ctx.font='15px Arial';const rows=cal?[]:data.rows.map(r=>{const cells=r.map((v,i)=>pngWrap(ctx,v,(widths[i]||panelW)-20));return {cells,height:Math.max(39,...cells.map(l=>l.length*19+18))}});
+ function splitRows(cols){const parts=[];let offset=0,remaining=rows.reduce((a,r)=>a+r.height,0);for(let col=0;col<cols;col++){const target=remaining/(cols-col),start=offset;let height=0;while(offset<rows.length){const next=rows[offset].height;if(offset>start&&col<cols-1&&(height+next>target&&Math.abs(height-target)<Math.abs(height+next-target)))break;if(rows.length-offset<=cols-col-1&&offset>start&&col<cols-1)break;height+=next;offset++}parts.push({rows:rows.slice(start,offset),offset:start,height});remaining-=height}return parts}
+ const n=cal?units.length:rows.length;
+ function candidate(cols){
+  const contentW=cols*panelW+(cols-1)*gap,width=contentW+2*margin;
+  const metricCols=Math.max(1,Math.min(metrics.length||1,Math.floor(contentW/245)));
+  const metricRows=Math.ceil(metrics.length/metricCols),top=112+metricRows*64+22;
+  const panels=[];let bottom=top;
+  if(cal){for(let i=0;i<units.length;i+=cols){const batch=units.slice(i,i+cols),height=Math.max(...batch.map(u=>u.height));batch.forEach((unit,j)=>panels.push({x:margin+j*(panelW+gap),y:bottom,unit,height}));bottom+=height+gap}}
+  else {for(const [j,part] of splitRows(cols).entries()){if(j&&part.rows.length===0)continue;panels.push({x:margin+j*(panelW+gap),y:top,...part});bottom=Math.max(bottom,top+36+tableHead+part.height+12)}}
+  const naturalH=bottom+50,height=Math.max(naturalH,Math.ceil(width/2.1));return {width,height,naturalH,top,metricCols,panels,cols,bottom};
+ }
+ const min=cal&&n>1?2:1,max=Math.min(cal?5:4,Math.max(1,n)),candidates=[];
+ for(let cols=min;cols<=max;cols++){const p=candidate(cols);if(p.width<=16000&&p.height<=16000&&p.width*p.height<=64000000)candidates.push(p)}
+ const score=p=>Math.abs(Math.log((p.width/p.height)/1.65))+(p.width<=p.height?5:0)+Math.max(0,p.height-p.naturalH)/p.height*0.25;
+ candidates.sort((a,b)=>score(a)-score(b)||a.width*b.height-b.width*a.height);
+ if(!candidates.length)throw Error('Export is too large. Select fewer events.');
+ const plan=candidates[0];if(plan.width<=plan.height){plan.width=Math.ceil(plan.height*1.12)}
+ if(plan.width>16000||plan.width*plan.height>64000000)throw Error('Export is too large. Select fewer events.');
+ return {...plan,panelW,dateW,timeW,eventW,margin,gap,headings,tableHead,widths,cal};
+}
+function drawLandscapePng(data){
+ const c=document.createElement('canvas'),probe=c.getContext('2d');if(!probe)throw Error('Canvas is unavailable.');
+ const p=landscapePlan(probe,data);c.width=p.width;c.height=p.height;const ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme!=='light';
+ const pal=dark?{bg:'#101925',panel:'#172536',line:'#34465a',header:'#182e48',ink:'#edf3fb',muted:'#a8bad0',row:'#1b2b3e',alt:'#142333',accent:'#e4c487'}:{bg:'#eef2f8',panel:'#ffffff',line:'#d0dbe8',header:'#244570',ink:'#17283f',muted:'#536780',row:'#f7f9fc',alt:'#ffffff',accent:'#ad843e'};
+ const colors=dark?{pass:['#462932','#ffb8bf'],civitas:['#203c60','#b8d5ff'],ruins:['#203e34','#b4edc4'],altar:['#382c55','#d9c6ff'],holy:['#482d43','#ffc1e1'],strategy:['#493521','#ffdaa4'],karuak:['#493c1d','#ffe19a'],reg:['#213d50','#b5e3fc'],pre:['#293952','#c2d5f9'],other:['#2b3443','#d4ddeb'],bundle:['#422b54','#edc4ff'],chapter:['#2b3443','#d4ddeb'],runtime:['#1e4441','#a6f2e4']}:{pass:['#fce5e5','#992b33'],civitas:['#dce8ff','#214d9e'],ruins:['#dcefdc','#24623b'],altar:['#e8e2fa','#6042a2'],holy:['#f6e4ed','#853b60'],strategy:['#ffead0','#8b4e17'],karuak:['#fff0bd','#79570f'],reg:['#dcebf7','#245778'],pre:['#e3eaf7','#364f80'],other:['#f2f4f8','#4f5c70'],bundle:['#e8defc','#713d9c'],chapter:['#e9e9ee','#4b4d62'],runtime:['#dcf4ef','#12695d']};
+ const rect=(x,y,w,h,col)=>{ctx.fillStyle=col;ctx.fillRect(x,y,w,h)};
+ const text=(v,x,y,col,font,max)=>{ctx.fillStyle=col;ctx.font=font;max?ctx.fillText(String(v),x,y,max):ctx.fillText(String(v),x,y)};
+ const fit=(v,x,y,col,size,max,bold=false)=>{while(size>11){ctx.font=(bold?'bold ':'')+size+'px Arial';if(ctx.measureText(String(v)).width<=max)break;size--}text(v,x,y,col,(bold?'bold ':'')+size+'px Arial',max)};
+ const date=ms=>new Date(ms).toISOString().slice(5,10).replace('-','/');
+ const full=ms=>new Date(ms).toISOString().slice(0,10);
+ rect(0,0,c.width,c.height,pal.bg);rect(0,0,c.width,92,pal.header);rect(0,90,c.width,2,pal.accent);
+ fit(data.title,28,34,'#fff',28,c.width-56,true);fit(data.subtitle,28,61,'#dbe6f8',15,c.width-56);text('PLANNING ESTIMATES  /  ALL TIMES UTC',28,80,'#c1d1e8','bold 11px Arial');
+ const contentW=p.cols*p.panelW+(p.cols-1)*p.gap,metricW=(contentW-(p.metricCols-1)*10)/p.metricCols;
+ data.metrics.forEach((m,i)=>{const x=p.margin+(i%p.metricCols)*(metricW+10),y=108+Math.floor(i/p.metricCols)*64;rect(x,y,metricW,56,pal.line);rect(x+1,y+1,metricW-2,54,pal.panel);rect(x+1,y+1,3,54,pal.accent);fit(m.label,x+12,y+19,pal.muted,12,metricW-24);fit(m.value,x+12,y+40,pal.ink,17,metricW-24,true)});
+ for(const panel of p.panels){const {x,y}=panel;
+  if(p.cal){const u=panel.unit;rect(x,y,p.panelW,panel.height,pal.line);rect(x+1,y+1,p.panelW-2,panel.height-2,pal.panel);rect(x+1,y+1,p.panelW-2,42,pal.header);text('WEEK '+String(u.index+1).padStart(2,'0'),x+14,y+26,'#fff','bold 16px Arial');text(full(u.w)+' — '+full(u.w+6*D),x+118,y+26,'#dbe6f8','15px Arial');
+   let yy=y+48;
+   for(const [i,d] of u.days.entries()){rect(x+8,yy,p.panelW-16,d.height-1,i%2?pal.alt:pal.row);text(['MON','TUE','WED','THU','FRI','SAT','SUN'][new Date(d.ms).getUTCDay()===0?6:new Date(d.ms).getUTCDay()-1],x+17,yy+15,pal.muted,'bold 11px Arial');text(date(d.ms),x+17,yy+30,pal.ink,'bold 15px Arial');rect(x+p.dateW-1,yy+5,1,d.height-11,pal.line);
+    let ey=yy+5;for(const item of d.events){const co=colors[item.e.cat]||colors.other;const ex=x+p.dateW+9;rect(ex,ey,p.panelW-p.dateW-20,item.height,co[0]);rect(ex,ey,3,item.height,co[1]);fit(data.clock(item.e),ex+8,ey+17,co[1],12,p.timeW-13,true);item.lines.forEach((l,k)=>text(l,ex+p.timeW,ey+17+k*18,co[1],'bold 15px Arial'));ey+=item.height+3}
+    if(!d.events.length)text('—',x+p.dateW+18,yy+23,pal.muted,'14px Arial');yy+=d.height;
+   }
+  }else{const height=36+p.tableHead+panel.height+12;rect(x,y,p.panelW,height,pal.line);rect(x+1,y+1,p.panelW-2,height-2,pal.panel);rect(x+1,y+1,p.panelW-2,33,pal.header);text(panel.rows.length?'ENTRIES '+(panel.offset+1)+'–'+(panel.offset+panel.rows.length)+' / '+data.rows.length:'NO MATCHING EVENTS',x+12,y+22,'#fff','bold 13px Arial');let xx=x,yy=y+36;rect(x,yy,p.panelW,p.tableHead,pal.row);p.headings.forEach((ls,i)=>{ls.forEach((l,k)=>text(l,xx+10,yy+19+k*18,pal.ink,'bold 14px Arial'));xx+=p.widths[i]});yy+=p.tableHead;
+   for(const [j,r] of panel.rows.entries()){rect(x+1,yy,p.panelW-2,r.height,(panel.offset+j)%2?pal.row:pal.alt);let cx=x;r.cells.forEach((ls,i)=>{if(i)rect(cx,yy+5,1,r.height-10,pal.line);ls.forEach((l,k)=>text(l,cx+10,yy+19+k*19,pal.ink,'15px Arial'));cx+=p.widths[i]});rect(x+1,yy+r.height-1,p.panelW-2,1,pal.line);yy+=r.height}
+  }
+ }
+ rect(p.margin,c.height-44,c.width-2*p.margin,1,pal.line);text(data.footer,p.margin,c.height-20,pal.muted,'13px Arial');return c;
+}
+
 function drawPng(data,orientation){
+ if(orientation==='landscape')return drawLandscapePng(data);
  const c=document.createElement('canvas'),probe=c.getContext('2d');if(!probe)throw Error('Canvas is unavailable.');
  const p=pngPlan(probe,data,orientation);if(p.width>16000||p.height>16000||p.width*p.height>64000000)throw Error('Export is too large. Select fewer events or a single week.');
  c.width=p.width;c.height=p.height;const ctx=c.getContext('2d'),dark=document.documentElement.dataset.theme!=='light';
@@ -278,7 +344,7 @@ function drawPng(data,orientation){
  txt(data.footer,24,c.height-22,pal.muted,'13px Arial');return c;
 }
 function pngExport(orientation){try{const data=pngData(),c=drawPng(data,orientation);c.toBlob(blob=>{if(blob)pngDownload(blob,data.filename+'_'+orientation+'.png');else pngFailure('PNG export failed. Select fewer events.')},'image/png')}catch(e){pngFailure(e.message||'PNG export failed.')}}
-function choosePngFormat(){const box=document.createElement('div');box.className='share-options';const label=document.createElement('p');label.textContent='Choose PNG orientation. Current view, filters and theme will be included.';box.append(label);for(const [orientation,name,desc] of [['landscape','Landscape','Wide layout · weeks and tables in multiple columns'],['portrait','Portrait','Vertical layout · weeks and table rows stacked']]){const b=document.createElement('button');b.type='button';b.className='png-format-button';const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('span');sub.textContent=desc;b.append(title,sub);b.onclick=()=>{$('modal').close();pngExport(orientation)};box.append(b)}pngDialog(box)}
+function choosePngFormat(){const box=document.createElement('div');box.className='share-options';const label=document.createElement('p');label.textContent='Choose PNG orientation. Current view, filters and theme will be included.';box.append(label);for(const [orientation,name,desc] of [['landscape','Landscape','Weekly agenda cards · compact, balanced columns'],['portrait','Portrait','Vertical layout · weeks and table rows stacked']]){const b=document.createElement('button');b.type='button';b.className='png-format-button';const title=document.createElement('strong');title.textContent=name;const sub=document.createElement('span');sub.textContent=desc;b.append(title,sub);b.onclick=()=>{$('modal').close();pngExport(orientation)};box.append(b)}pngDialog(box)}
 $('png').onclick=choosePngFormat;
 
 function timestamp(v){if(v===null||v===undefined||v==='')return NaN;let n=Number(v);if(!Number.isFinite(n))return NaN;if(n>=1e9&&n<1e10)n*=1000;return n>=Date.UTC(2020,0,1)&&n<Date.UTC(2100,0,1)?n:NaN}function parseRuntime(o){let a=o.Timeline??o.message?.Timeline;if(!Array.isArray(a))throw Error('Expected LostLandSyncInfoNtf JSON with Timeline array.');const names={0:'Unknown',1:'Duel',2:'Ancient Ruin',3:'Pass',4:'Court',5:'Holy City',6:'Settle',7:'Battle',8:'Siege City',9:'Immigrate'};return a.map((n,i)=>{let ms=timestamp(n.Time);if(!Number.isFinite(ms))throw Error('Invalid timestamp at node '+i);return ev('runtime'+i,(names[n.NodeType]??String(n.NodeType))+' · Index '+(n.Index??'?'),ms,'runtime','runtime','Supplied node · Param '+(n.Param??'?')+' · Reached '+(n.Reached??'unknown')+' · scope must be verified',n.MsId??null)})}$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const nodes=parseRuntime(JSON.parse(await $('file').files[0].text()));if(!settingsLocked){state.runtime=nodes;render();toast('Runtime nodes imported')}}catch(e){alert(e.message)}$('file').value=''};$('clearRuntime').onclick=()=>{state.runtime=[];render()};let storedSettings={};try{if(!VIEW_ONLY){storedSettings=JSON.parse(localStorage.getItem('s22-calendar-settings-v1')||'{}')||{};applySettings(storedSettings)}}catch{}
