@@ -1,0 +1,58 @@
+{
+  "patch": "1.1.14",
+  "source": "exceldata_1114.bin",
+  "sha256": "127cd0c054ef42aeafbe7cf1212367240b9af1e2890eb6242caab6dcdf31d9b4",
+  "table": "kvk_signup_season",
+  "field": "GroupNum",
+  "stories": {
+    "march-of-the-legions": {
+      "seasonId": 22,
+      "camps": 4
+    },
+    "heroic-anthem": {
+      "seasonId": 4,
+      "camps": 4
+    },
+    "tides-of-war": {
+      "seasonId": 14,
+      "camps": 4
+    },
+    "king-of-all-britain": {
+      "seasonId": 19,
+      "camps": 4
+    },
+    "song-of-troy": {
+      "seasonId": 20,
+      "camps": 4
+    },
+    "mighty-assembly": {
+      "seasonId": 21,
+      "camps": 4
+    },
+    "siege-of-orleans": {
+      "seasonId": 10,
+      "camps": 6
+    },
+    "warriors-unbound": {
+      "seasonId": 11,
+      "camps": 6
+    },
+    "storm-of-stratagems": {
+      "seasonId": 12,
+      "camps": 6
+    },
+    "keener-blades": {
+      "seasonId": 16,
+      "camps": 6
+    },
+    "strife-of-the-eight": {
+      "seasonId": 5,
+      "camps": 8
+    },
+    "king-of-the-nile": {
+      "seasonId": 9,
+      "camps": 2
+    }
+  },
+  "sort": "Confirmed dates first, then 4, 6, 8, 2 camps; original order retained within groups."
+}
