@@ -12,7 +12,7 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from all seven calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from all eight calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
 
 ## First chapter objective
 
@@ -29,3 +29,7 @@ Normal (S19), Pre-KvK in LK. 25 chapters from `kingdom_evolution_LostLandOld`, s
 ## Siege of Orléans
 
 Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with reward groups 35352–35376. [Reference timeline](https://docs.google.com/spreadsheets/d/1aTNdG0tAmIHroyXAC-GLcHfuJrE1WiKQwU9SvK7U4oA/edit) checked for all 50 chapter boundaries. Banner `assets/img_ServerBanner12.webp`, selection card `assets/KVKChooseScriptBG10.webp` (original bytes verified and embedded in the HTML). See `data/siege-of-orleans-native.json`.
+
+## Warriors Unbound
+
+Normal, schema 411 (`kingdom_evolution_LostLand`), 28 native chronicles and reward groups. All 56 chapter boundaries checked against [reference sheet](https://docs.google.com/spreadsheets/d/1X2TD4yxn8UMWpfKq4iDhSqh8GHG6UAIZE6piRIj3JLM/edit). Native Coalition Recruiter unlocks included. First Steps 20 forts; Siege the Land fixed at 48h. Required original artwork: `assets/img_ServerBanner11.webp`, `assets/KVKChooseScriptBG11.webp` (pending upload). See `data/warriors-unbound-native.json`.
