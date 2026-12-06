@@ -24,4 +24,4 @@ Normal (S19), Pre-KvK in LK. 25 chapters from `kingdom_evolution_LostLandOld`, s
 
 ## Siege of Orléans
 
-Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with reward groups 35352–35376. [Reference timeline](https://docs.google.com/spreadsheets/d/1aTNdG0tAmIHroyXAC-GLcHfuJrE1WiKQwU9SvK7U4oA/edit) checked for all 50 chapter boundaries. Banner `assets/img_ServerBanner12.webp`, selection card `assets/KVKChooseScriptBG10.webp` awaiting original file transfer. See `data/siege-of-orleans-native.json`.
+Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with reward groups 35352–35376. [Reference timeline](https://docs.google.com/spreadsheets/d/1aTNdG0tAmIHroyXAC-GLcHfuJrE1WiKQwU9SvK7U4oA/edit) checked for all 50 chapter boundaries. Banner `assets/img_ServerBanner12.webp`, selection card `assets/KVKChooseScriptBG10.webp` (original bytes verified and embedded in the HTML). See `data/siege-of-orleans-native.json`.
