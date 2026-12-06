@@ -12,11 +12,15 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from the five calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from all seven calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+
+## First chapter objective
+
+All playable story modes use 20 alliance fortresses as the planner's first chapter objective. Original native requirement fields are retained for provenance. No additional hint is shown in chapter details.
 
 ## Song of Troy
 
-Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; numeric schema and chapter rewards remain unverified. Original banner/card artwork is integrated from the supplied WebP files (`assets/img_ServerBanner20.webp`, `assets/KVKChooseScriptBG20.webp`); original bytes are preserved and embedded in the HTML for offline use. See `data/song-of-troy-reference.json` for provenance and validation.
+Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; native schemas 320/420 and 25 reward groups (35666–35690) are recorded as verified in the repository data; 23 of 25 native chapter descriptions are available. Original banner/card artwork is integrated from the supplied WebP files (`assets/img_ServerBanner20.webp`, `assets/KVKChooseScriptBG20.webp`); original bytes are preserved and embedded in the HTML for offline use. See `data/song-of-troy-reference.json` for provenance and validation.
 
 ## King of All Britain
 
