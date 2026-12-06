@@ -28,8 +28,25 @@
 .registration-arrow{color:var(--muted);font-size:14px}
 .registration-hint{color:var(--muted);font-size:10px;line-height:1.35;margin-top:3px}
 .open{text-decoration:none}.open:hover{filter:brightness(1.13)}
+
+/* Unified header geometry and version label across the entire project. */
+header.kvk-banner-header{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:clamp(170px,14.453125vw,240px);display:flex;align-items:center;padding:22px 28px;color:#fff;background:#142236;border-bottom:4px solid #bca26b}
+header.kvk-banner-header:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,17,31,.94) 0%,rgba(8,17,31,.80) 28%,rgba(8,17,31,.22) 53%,rgba(8,17,31,.52) 74%,rgba(8,17,31,.94) 100%);pointer-events:none}
+header.kvk-banner-header .inside{position:relative;width:100%;max-width:1428px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header.kvk-banner-header .inside>div:first-child{min-width:0;flex:1 1 420px}
+header.kvk-banner-header .kvk-back{display:inline-block;margin-bottom:8px;font-size:12px;font-weight:650;text-decoration:none}
+header.kvk-banner-header .eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:700}
+header.kvk-banner-header #pageTitle{font-size:clamp(24px,2.1vw,32px);font-weight:750;letter-spacing:-.7px;line-height:1.2;color:#fff;margin:5px 0 7px;text-shadow:0 2px 6px #050b16}
+header.kvk-banner-header .white-muted,header.kvk-banner-header .eyebrow,header.kvk-banner-header .build-version,header.kvk-banner-header .kvk-back{color:#f1f5ff!important;text-shadow:0 1px 4px #050b16}
+header.kvk-banner-header .white-muted,header.kvk-banner-header .build-version{font-size:13px}
+header.kvk-banner-header .build-version{display:inline-block;margin-top:6px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:normal}
+header.kvk-banner-header .theme-control{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header.kvk-banner-header .theme-control button{font-size:12px;min-width:110px;background:#263b57;color:#fff;border:1px solid #7893b3}
+header.kvk-banner-header.site-home{background:linear-gradient(115deg,#172e4b,#284970 65%,#142236)}
+@media(max-width:700px){header.kvk-banner-header{padding:18px 20px;min-height:210px}header.kvk-banner-header .inside{align-items:flex-start;gap:12px}header.kvk-banner-header .inside>div:first-child{flex-basis:100%}header.kvk-banner-header .theme-control{width:100%;justify-content:space-between}}
+@media print{header.kvk-banner-header{min-height:0;display:block;padding:8px 12px;background:#213b70}header.kvk-banner-header:before{display:none}header.kvk-banner-header #pageTitle{font-size:19px;text-shadow:none}header.kvk-banner-header .white-muted,header.kvk-banner-header .eyebrow{text-shadow:none;font-size:12px}header.kvk-banner-header .build-version{display:none!important}}
 </style></head>
-<body><header><div class="inside"><div><div class="eyebrow">RISE OF KINGDOMS</div><h1>RoK Timeline</h1><span class="build-version no-print" title="Build number and deployed Git commit">Build: development</span></div><button id="theme" type="button" aria-label="Toggle color theme">☀ Light mode</button></div></header>
+<body><header class="kvk-banner-header site-home"><div class="inside"><div><div class="kvk-back" aria-hidden="true">&nbsp;</div><div class="eyebrow">RISE OF KINGDOMS · TIMELINE CALCULATOR</div><h1 id="pageTitle">RoK Timeline</h1><div class="white-muted">Select KvK · Patch 1.1.14</div><span class="build-version no-print" id="siteVersion" data-site-version="1.2.0" title="Build: development">RoK Timeline v1.2.0 · Build: development</span></div><div class="theme-control"><div class="white-muted">Made by Vinc69cmAløT#1689<br>All dates &amp; times in UTC</div><button id="theme" class="no-print" type="button" aria-label="Toggle color theme">☀ Light mode</button></div></div></header>
 <main><h2>Select your KvK story</h2><p class="muted">Choose a story to open its own timeline calculator. All dates and times use UTC.</p>
 <p class="registration-note">Registration update: December 7 is reserved for March of the Legions Early Access. Regular registration has moved to December 14, 2026. The expected story selection is subject to the final in-game announcement.</p><div class="tools"><h3>Available timelines</h3><input class="search" id="search" type="search" placeholder="Search KvK stories…" aria-label="Search KvK stories"></div><div id="available" class="grid"></div>
 <section class="section"><div class="tools"><h3>More KvK stories</h3><span class="muted">Not yet available</span></div><div id="planned" class="grid"></div></section><p id="empty" class="empty" hidden>No matching KvK stories.</p>
