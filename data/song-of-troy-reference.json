@@ -6,10 +6,10 @@
     "localization": "S22_Gesamtbericht_und_Suchoberflaeche.html (decoded Kingdomwar localization, English strings)",
     "nativeTitles": 13,
     "nativeDescriptions": 23,
-    "chapterSchedule": "Reference sheet, 25 records; exact numeric schema, raw reward groups and story-specific assets not verified",
+    "chapterSchedule": "Reference sheet, 25 records; exact numeric schema and raw reward groups not verified",
     "assets": {
-      "bannerCandidate": "img_ServerBannerS20",
-      "cardCandidate": "KVKChooseScript_S20_BG"
+      "banner":"img_ServerBanner20.webp",
+      "card":"KVKChooseScriptBG20.webp"
     },
     "notes": [
       "Normal, Pre-KvK inside Lost Kingdom; 50 days; registration +11 days; 40h ruins and 86h altar recurrence.",

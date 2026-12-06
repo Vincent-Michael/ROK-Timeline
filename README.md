@@ -16,4 +16,4 @@ Open `compare.html` to compare up to five variants. The comparison engines are e
 
 ## Song of Troy
 
-Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; numeric schema and chapter rewards remain unverified. Original banner/card assets are pending (`img_ServerBannerS20`, `KVKChooseScript_S20_BG` are candidate asset names). See `data/song-of-troy-reference.json` for provenance and validation.
+Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; numeric schema and chapter rewards remain unverified. Original banner/card artwork is integrated from the supplied WebP files (`assets/img_ServerBanner20.webp`, `assets/KVKChooseScriptBG20.webp`); original bytes are preserved and embedded in the HTML for offline use. See `data/song-of-troy-reference.json` for provenance and validation.
