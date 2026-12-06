@@ -14,7 +14,8 @@
       "Normal schema 411, map LostLand_Map_11_2_v2, chapter 11. Native Siege the Land fixed 48h (CloseType 2).",
       "Native chapter descriptions from decoded Kingdomwar localization; chapter 10 and 16 Coalition Recruiter unlocks additionally included.",
       "28 reward groups decoded from rewards_Rewards; item 36 is a 1-Hour Speedup. Original WebP artwork integrated, byte-for-byte verified against uploads and embedded in HTML.",
-      "40h/86h cycles from reference; 1h/2h battle durations follow the shared planner convention."
+      "40h/86h cycles from reference; 1h/2h battle durations follow the shared planner convention.",
+      "v1.3.73: Schema 411 and English localization independently re-decoded. All 28 chapter titles, descriptions, durations, 28 reward groups (60 entries) and 10 item PIC/BG mappings match. Objective wording and full pass unlock descriptions aligned to native localization, with markup removed for text display."
     ],
     "assetChecksums": {
       "img_ServerBanner11.webp": {
@@ -60,7 +61,7 @@
     {
       "name": "Eye for an Eye",
       "sec": 172800,
-      "target": "Your coalition controlled 1 crusader camp at the end of the chapter.",
+      "target": "Your coalition controlled 1 crusader camps at the end of the chapter.",
       "u": [
         [
           "Artifacts",
@@ -139,7 +140,7 @@
     {
       "name": "Revenge",
       "sec": 172800,
-      "target": "Your coalition destroyed 100 lvl 11+ barbarian forts.",
+      "target": "Your coalition destroyed 100 Lvl 11+ barbarian forts.",
       "u": [
         [
           "1st MW",
@@ -168,7 +169,7 @@
     {
       "name": "Storm Clouds",
       "sec": 172800,
-      "target": "Your coalition controlled 1 lvl 4 pass at the end of the chapter.",
+      "target": "Your coalition controlled 1 Lvl 4 Pass(es) at the end of the chapter.",
       "u": [],
       "id": 401107,
       "rewardId": 35382,
@@ -203,7 +204,7 @@
     {
       "name": "Seeking Sanctuary",
       "sec": 172800,
-      "target": "Your coalition controlled 1 hieron at the end of the chapter.",
+      "target": "Your coalition controlled 1 hierons at the end of the chapter.",
       "u": [
         [
           "Forts lvl 12",
@@ -225,7 +226,7 @@
     {
       "name": "Strife and Conflict",
       "sec": 172800,
-      "target": "Your coalition destroyed 100 lvl 12+ barbarian forts.",
+      "target": "Your coalition destroyed 100 Lvl 12+ barbarian forts.",
       "u": [
         [
           "Coalition Recruiter",
@@ -260,7 +261,7 @@
     {
       "name": "Sharp Swords",
       "sec": 86400,
-      "target": "You own 1 artifact.",
+      "target": "You own 1 artifacts.",
       "u": [
         [
           "Karuak (Normal)",
@@ -296,7 +297,7 @@
     {
       "name": "Pushing Forward",
       "sec": 172800,
-      "target": "Your coalition controlled 1 lvl 5 pass at the end of the chapter.",
+      "target": "Your coalition controlled 1 Lvl 5 Pass(es) at the end of the chapter.",
       "u": [
         [
           "3rd MW",
@@ -325,7 +326,7 @@
     {
       "name": "Access Granted",
       "sec": 172800,
-      "target": "Your coalition controlled 1 lvl 6 pass at the end of the chapter.",
+      "target": "Your coalition controlled 1 Lvl 6 Pass(es) at the end of the chapter.",
       "u": [
         [
           "Altar of Darkness",
@@ -404,7 +405,7 @@
     {
       "name": "Pilgrimage",
       "sec": 172800,
-      "target": "Your coalition controlled 1 sanctuary at the end of the chapter.",
+      "target": "Your coalition controlled 1 Sanctuary(s) at the end of the chapter.",
       "u": [
         [
           "Circle",
@@ -426,7 +427,7 @@
     {
       "name": "Indomitable Contender",
       "sec": 172800,
-      "target": "Your coalition controlled 1 circle at the end of the chapter.",
+      "target": "Your coalition controlled 1 circles at the end of the chapter.",
       "u": [
         [
           "Karuak (Hard)",
@@ -455,7 +456,7 @@
     {
       "name": "Drums of War",
       "sec": 172800,
-      "target": "Your coalition destroyed 100 lvl 13+ barbarian forts.",
+      "target": "Your coalition destroyed 100 Lvl 13+ barbarian forts.",
       "u": [
         [
           "4th MW",
@@ -484,7 +485,7 @@
     {
       "name": "Arrows Nocked",
       "sec": 86400,
-      "target": "Your coalition controlled 1 lvl 7 pass at the end of the chapter.",
+      "target": "Your coalition controlled 1 Lvl 7 Pass(es) at the end of the chapter.",
       "u": [
         [
           "Forts lvl 14",
@@ -506,7 +507,7 @@
     {
       "name": "Brink of Annihilation",
       "sec": 172800,
-      "target": "Your coalition destroyed 100 lvl 14+ barbarian forts.",
+      "target": "Your coalition destroyed 100 Lvl 14+ barbarian forts.",
       "u": [
         [
           "Karuak (Nightmare)",
@@ -535,7 +536,7 @@
     {
       "name": "Siege",
       "sec": 172800,
-      "target": "Your coalition controlled 1 lvl 8 pass at the end of the chapter.",
+      "target": "Your coalition controlled 1 Lvl 8 Pass(es) at the end of the chapter.",
       "u": [],
       "id": 401123,
       "rewardId": 35398,
@@ -570,7 +571,7 @@
     {
       "name": "Unending Victory",
       "sec": 172800,
-      "target": "Your coalition destroyed 100 lvl 15+ barbarian forts.",
+      "target": "Your coalition destroyed 100 Lvl 15+ barbarian forts.",
       "u": [
         [
           "Battle of Peaks",
@@ -660,12 +661,12 @@
     "Forts lvl 13": "At the end of this chapter (whether or not the objective is achieved), Level 13 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,200,000 Tier 5 units and can only be attacked by rallied armies.",
     "Forts lvl 14": "At the end of this chapter (whether or not the objective is achieved), Level 14 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,300,000 Tier 5 units and can only be attacked by rallied armies.",
     "Forts lvl 15": "At the end of this chapter (whether or not the objective is achieved), Level 15 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,500,000 Tier 5 units and can only be attacked by rallied armies.",
-    "Pass 4": "At the end of this chapter (whether or not the objective is achieved), all Level 4 Passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected Passes can only be attacked by coalitions from the camp that the Pass belongs to.",
-    "Pass 5": "At the end of this chapter (whether or not the objective is achieved), all Level 5 Passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected Passes can only be attacked by coalitions from the camp that the Pass belongs to.",
-    "Pass 6": "At the end of this chapter (whether or not the objective is achieved), all Level 6 Passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected Passes can only be attacked by coalitions from the camp that the Pass belongs to.",
-    "Pass 7": "At the end of this chapter (whether or not the objective is achieved), all level 7 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by coalitions from any camp, and coalitions who successfully occupy a pass will be able to travel into the corresponding province. Coalition territory must still adjoin the pass before an attack can be launched.",
-    "Pass 8": "At the end of this chapter (whether or not the objective is achieved), all level 8 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by coalitions from any camp, and coalitions who successfully occupy a pass will be able to travel into the corresponding province. Coalition territory must still adjoin the pass before an attack can be launched.",
-    "Pass 6 Unsealed": "At the end of this chapter (whether or not the objective is achieved), all level 6 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by alliances from any kingdom, and kingdoms who successfully occupy a pass will be able to travel into the corresponding province.",
+    "Pass 4": "At the end of this chapter (whether or not the objective is achieved), all level 4 passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected passes can only be attacked by coalitions from the controlling camp. Governors from other camps cannot attack semi-protected passes, nor can they pass through to enter outer provinces corresponding to the controlling camp.",
+    "Pass 5": "At the end of this chapter (whether or not the objective is achieved), all level 5 passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected passes can only be attacked by coalitions from the controlling camp. Governors from other camps cannot attack semi-protected passes, nor can they pass through to enter outer provinces corresponding to the controlling camp.",
+    "Pass 6": "At the end of this chapter (whether or not the objective is achieved), all Level 6 Passes throughout the Lost Kingdom will enter a countdown, and will become semi-protected 12 hours later. Semi-protected Passes can only be attacked by coalitions from the camp that the Pass belongs to. Coalitions from other camps cannot attack the Pass or use it to enter its camp's province.",
+    "Pass 7": "At the end of this chapter (whether or not the objective is achieved), all level 7 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by coalitions from any camp, and coalitions who successfully occupy a pass will be able to travel into the corresponding province. (However, coalition territory must still adjoin the pass before an attack can be launched.)",
+    "Pass 8": "At the end of this chapter (whether or not the objective is achieved), all level 8 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by coalitions from any camp, and coalitions who successfully occupy a pass will be able to travel into the corresponding province. (However, coalition territory must still adjoin the pass before an attack can be launched.)",
+    "Pass 6 Unsealed": "At the end of this chapter (whether or not the objective is achieved), all level 6 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by alliances from any kingdom, and kingdoms who successfully occupy a pass will be able to travel into the corresponding province. (However, alliance territory must still adjoin the pass before an attack can be launched.)",
     "Mountain Warfare #1": "Mountain Warfare Bundle available",
     "Mountain Warfare #2": "Mountain Warfare Bundle available",
     "Mountain Warfare #3": "Mountain Warfare Bundle available",
@@ -1043,6 +1044,45 @@
     "rewardGroups": 28,
     "firstObjective": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
     "referenceStart": "2026-12-18T00:00:00Z",
-    "lastChapterEnd": "2027-02-05T03:00:00.000Z"
+    "lastChapterEnd": "2027-02-05T03:00:00.000Z",
+    "nativeAudit": {
+      "chapterIds": 28,
+      "chapterTitles": 28,
+      "chapterDescriptions": 28,
+      "chapterDurations": 28,
+      "chapterObjectives": 28,
+      "rewardGroups": 28,
+      "rewardEntries": 60,
+      "itemIconAndRarityMappings": 10,
+      "changedObjectiveChapters": [
+        2,
+        6,
+        7,
+        9,
+        10,
+        12,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25
+      ],
+      "changedUnlockDescriptions": [
+        "Pass 4",
+        "Pass 5",
+        "Pass 6",
+        "Pass 7",
+        "Pass 8",
+        "Pass 6 Unsealed"
+      ],
+      "sourceFiles": [
+        "exceldata_1114.bin",
+        "lc_kingdomwar_update.dat"
+      ]
+    }
   }
 }
