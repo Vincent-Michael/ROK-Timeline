@@ -20,7 +20,7 @@ All playable story modes use 20 alliance fortresses as the planner's first chapt
 
 ## Song of Troy
 
-Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; native schemas 320/420 and 25 reward groups (35666–35690) are recorded as verified in the repository data; 23 of 25 native chapter descriptions are available. Original banner/card artwork is integrated from the supplied WebP files (`assets/img_ServerBanner20.webp`, `assets/KVKChooseScriptBG20.webp`); original bytes are preserved and embedded in the HTML for offline use. See `data/song-of-troy-reference.json` for provenance and validation.
+Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; native schemas 320/420 and 25 reward groups (35666–35690) are recorded as verified in the repository data; all 25 native chapter IDs, descriptions, objectives and CloseType values are verified against current schema 320 (first objective uses the 20-fort planner convention). Original banner/card artwork is integrated from the supplied WebP files (`assets/img_ServerBanner20.webp`, `assets/KVKChooseScriptBG20.webp`); original bytes are preserved and embedded in the HTML for offline use. See `data/song-of-troy-reference.json` for provenance and validation.
 
 ## King of All Britain
 
@@ -57,3 +57,7 @@ Normal schema 309 (`LostLand_Map_9_2_v2`), 27 chapters, 25 distinct reward group
 Normal schema 215 (`LostLand_Map_5_v2`), 26 native chapters, 17 reward groups, 35 distinct group entries and 60 chapter reward entries. [Reference calendar](https://docs.google.com/spreadsheets/d/1E6NvFps9L_1UTrCQ_mSzUusTQozFkE-tXGEnYpQ8n14/edit) verified at 8 key milestones and 53 of 55 timed events; Hard and Nightmare now follow current native descriptions. First Steps 20 forts; Siege the Land 200 flags, adjustable 0–48h. Original artwork `assets/img_ServerBanner6.webp` and `assets/KVKChooseScriptBG5.webp`. See `data/strife-of-the-eight-native.json` for source distinctions and validation.
 
 Strife of the Eight v1.3.83: Karuak unlocks use current native chapter localization (1/9/20/23); legacy and residual code differences are documented in the native JSON.
+
+## v1.3.89 – Native data corrections
+
+Song of Troy (schema 320), Heroic Anthem (224/304 and fixed reference variant) and Siege of Orléans (310): native chapter metadata and objective text aligned; Heroic Anthem reward entries preserve native row order. Existing reference unlock and fixed-pass schedules retained. King of All Britain is unchanged.

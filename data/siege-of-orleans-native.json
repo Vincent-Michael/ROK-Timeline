@@ -13,7 +13,8 @@
     "notes": [
       "Normal; 25 native chapters; current schema 310 durations match reference. Siege the Land is fixed 48h (CloseType 2) in current native table and displayed reference timeline.",
       "Chapter 9 and Chapter 25 use native Hieron coalition objectives; reference chapter 9 and 25 wording differs. Native auxiliary 3/4-slot names used; reference refers to second/third auxiliary unlock.",
-      "40h/86h recurrence verified against reference; future schedule depends on server configuration."
+      "40h/86h recurrence verified against reference; future schedule depends on server configuration.",
+      "v1.3.89: exact native objective wording restored in chapters 2, 9 and 15. Timing unchanged."
     ]
   },
   "chapters": [
@@ -48,7 +49,7 @@
     {
       "name": "Eye for an Eye",
       "sec": 86400,
-      "target": "Your coalition controlled 1 crusader camp at the end of the chapter.",
+      "target": "Your coalition controlled 1 crusader camps at the end of the chapter.",
       "u": [
         [
           "Alliance Stadium",
@@ -191,7 +192,7 @@
     {
       "name": "Seeking Sanctuary",
       "sec": 172800,
-      "target": "Your coalition controlled 1 hieron at the end of the chapter.",
+      "target": "Your coalition controlled 1 hierons at the end of the chapter.",
       "u": [
         [
           "Karuak (Normal)",
@@ -331,7 +332,7 @@
     {
       "name": "Crossing Blades",
       "sec": 172800,
-      "target": "Your coalition controlled 1 circle at the end of the chapter.",
+      "target": "Your coalition controlled 1 circles at the end of the chapter.",
       "u": [
         [
           "Auxiliary Skill 4-Slot",
