@@ -47,6 +47,7 @@ jobs:
           mkdir -p _site
           node scripts/generate-compare.cjs
           cp ./*.html _site/
+          if [ -d assets ]; then cp -a assets _site/; fi
           touch _site/.nojekyll
           git rev-parse HEAD > _site/version.txt
           site_version="$(tr -d '\r\n' < VERSION)"
