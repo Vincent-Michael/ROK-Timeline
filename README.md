@@ -12,7 +12,7 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from all ten calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from all eleven calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
 
 ## First chapter objective
 
@@ -47,3 +47,7 @@ Normal schema 416 (`LostLand_Map_16_2_v2`): 29 native chapters, 29 reward groups
 ## Pending stories – original artwork
 
 Strife of the Eight: `assets/img_ServerBanner6.webp`, `assets/KVKChooseScriptBG5.webp`. King of the Nile: `assets/img_ServerBanner10.webp`, `assets/KVKChooseScriptBG9.webp`. Original WebP bytes verified using Git blob hashes and SHA-256 checksums. Both selection cards are embedded on the homepage. The timeline routes remain planned pending data and timing validation. See `data/pending-story-native-audit.json`.
+
+## King of the Nile
+
+Normal schema 309 (`LostLand_Map_9_2_v2`), 27 chapters, 25 distinct reward groups (55 unique group entries, 60 chapter reward entries), nine item mappings. [Reference timeline](https://docs.google.com/spreadsheets/d/1O2aN3tw19L8nJfVqZIDoY35rtesHn3gaYi_XOWqHuNA/edit) verified at 54 chapter boundaries, 32 dated unlocks, 26 Spring of Ra and eight Font of Ra openings. First Steps 20 forts, Siege the Land 200 flags adjustable 0–48h. Original artwork `assets/img_ServerBanner10.webp` and `assets/KVKChooseScriptBG9.webp` already integrated. Native discrepancies documented in `data/king-of-the-nile-native.json`.

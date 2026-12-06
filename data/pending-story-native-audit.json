@@ -54,8 +54,8 @@
       "siegeFlags": 200,
       "banner": "img_ServerBanner10.webp",
       "card": "KVKChooseScriptBG9.webp",
-      "reference": "https://docs.google.com/spreadsheets/d/1w50eePiDbrDj4j6EtRMVFNLXOanCSNIsp7v80xYUw3g/edit",
-      "referenceStatus": "Chapter names and fixed durations matched; variable First Steps and Siege durations are reference settings. Full unlock timing and recurrence still require validation.",
+      "reference": "https://docs.google.com/spreadsheets/d/1O2aN3tw19L8nJfVqZIDoY35rtesHn3gaYi_XOWqHuNA/edit",
+      "referenceStatus": "54/54 chapter boundaries and 32 dated chapter unlocks verified, 26 springs and 8 fonts verified.",
       "notes": [
         "Schema 409 is a separate server-merge variant and must not be substituted for schema 309.",
         "The reference omits some native unlock descriptions; verify effective unlock codes before publishing.",
@@ -73,8 +73,33 @@
           "gitBlob": "b345d1c3b43480a4547e5eee66d1d3462d2b60d6"
         }
       },
-      "artworkStatus": "Original uploaded artwork verified byte-for-byte; selection card embedded in homepage; server banner stored for the future timeline page."
+      "artworkStatus": "Original uploaded artwork verified byte-for-byte; selection card embedded in homepage; server banner stored for the future timeline page.",
+      "status": "integrated",
+      "validation": {
+        "chapterCount": 27,
+        "chapterBoundariesMatched": 54,
+        "distinctRewardGroups": 25,
+        "distinctRewardEntries": 55,
+        "chapterRewardEntries": 60,
+        "itemMappings": 9,
+        "referenceUnlocksMatched": 32,
+        "referenceCycleMatches": {
+          "springs": 26,
+          "fonts": 8
+        },
+        "referenceLK": "2026-07-31T00:00:00.000Z",
+        "referenceLastChapterEnd": "2026-09-16T03:30:00.000Z",
+        "seasonEnd": "2026-09-19T00:00:00.000Z",
+        "referenceDiscrepancies": [
+          "Chapter 9 Forts lvl 12 opens at chapter end as in the reference; the native ProtectLast field is 12h.",
+          "The reference omits two native Coalition Recruiter unlocks at chapter ends 12 and 16; these are included from native code 7.",
+          "Chapter 25 carries a Hell Karuak localization string, but Unlock=0 and Param1=0; no date scheduled.",
+          "The reference calendar occasionally says Fort of Ra; native name Font of Ra retained.",
+          "Pass 5 appears in the chapter/calendar reference but not Save the Dates; included.",
+          "Karuak (Normal) and (Hard) are reference-timed and supported by native descriptions but not a separate code 30 in those rows. Bundle times and Spring/Font recurrence verified against the reference; chapter unlock labels use native localization."
+        ]
+      }
     }
   ],
-  "releaseNote": "Native preflight and original artwork integrated into the homepage. Planned stories remain inactive until the timeline engine and reference validation are completed."
+  "releaseNote": "King of the Nile integrated; Strife of the Eight remains planned."
 }
