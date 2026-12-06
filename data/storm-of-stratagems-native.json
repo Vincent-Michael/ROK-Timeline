@@ -1,0 +1,1053 @@
+{
+  "source": {
+    "story": "Storm of Stratagems",
+    "schema": 412,
+    "nativeTable": "kingdom_evolution_LostLand",
+    "reference": "https://docs.google.com/spreadsheets/d/1lu2o8093wb8kjimYH9DL9i6LqVhaEfC-s4ydlfUFYw4/edit",
+    "exceldata_1114_sha256": "127cd0c054ef42aeafbe7cf1212367240b9af1e2890eb6242caab6dcdf31d9b4",
+    "localization_sha256": "7287afea1d726e833b95771150171a88e3583a45462fe5f04eb266282b8c495f",
+    "assets": {
+      "banner": "img_ServerBanner13.webp",
+      "card": "KVKChooseScriptBG12.webp"
+    },
+    "notes": [
+      "Normal schema 412, LostLand_Map_12_2_v2, chapter 12. First Steps native Require 30 with RequireCN override 20; planner 20. Siege the Land native Expire 24h, CloseType 1, requirement 200 flags; sheet accepts 48h but planner uses native 24h maximum.",
+      "English titles, descriptions and objectives decoded from kingdomwar.idx and kingdomwar_en.bin (XOR 0x78). Native names retained where reference differs. All 28 reward groups and 61 reward entries decoded directly; 9 item PIC/BG mappings verified.",
+      "Coalition Recruiter unlocked at chapters 7 and 11. Sheet bundle timings and 40h/86h cycles used; 1h/2h battle durations follow shared planner convention.",
+      "Original banner and selection image paths reserved; artwork pending."
+    ]
+  },
+  "chapters": [
+    {
+      "name": "First Steps",
+      "sec": 86400,
+      "target": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
+      "u": [
+        [
+          "Karuak (Easy)",
+          0
+        ],
+        [
+          "Crusader Camp",
+          12
+        ]
+      ],
+      "id": 401201,
+      "rewardId": 35430,
+      "description": "Stepping onto the battlefield, the trumpets of war continue to echo faintly.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100001_D",
+      "closeType": 1,
+      "rawRequire": 30,
+      "unlockMeta": {
+        "Karuak (Easy)": {
+          "source": "native"
+        },
+        "Crusader Camp": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Eye for an Eye",
+      "sec": 172800,
+      "target": "Your coalition controlled 2 crusader camps at the end of the chapter.",
+      "u": [
+        [
+          "RCF",
+          12
+        ]
+      ],
+      "id": 401202,
+      "rewardId": 35431,
+      "description": "That which was lost will soon be reclaimed...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100002_D",
+      "closeType": 2,
+      "rawRequire": 2,
+      "unlockMeta": {
+        "RCF": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Turf Wars",
+      "sec": 86400,
+      "target": "Your camp controlled its own Crusader Fortress at the end of the chapter.",
+      "u": [],
+      "id": 401203,
+      "rewardId": 35432,
+      "description": "The Lost Kingdom shall be ours once more!",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100003_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Hand in Hand",
+      "sec": 172800,
+      "target": "Complete at least 10 quests assigned by epic commanders.",
+      "u": [
+        [
+          "Ancient Ruins",
+          12
+        ]
+      ],
+      "id": 401204,
+      "rewardId": 35433,
+      "description": "We need not face our fates alone; Heroes stand together.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100009_D",
+      "closeType": 2,
+      "rawRequire": 10,
+      "unlockMeta": {
+        "Ancient Ruins": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Retribution",
+      "sec": 86400,
+      "target": "Your troops defeated 3 ruins stalkers.",
+      "u": [],
+      "id": 401205,
+      "rewardId": 35441,
+      "description": "Crime and punishment are exhibited here. We represent justice.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100004_D",
+      "closeType": 2,
+      "rawRequire": 3,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Revenge",
+      "sec": 172800,
+      "target": "Your coalition destroyed 100 Lvl 11+ barbarian forts.",
+      "u": [
+        [
+          "Strategist's / Provisioner's Folio",
+          0
+        ],
+        [
+          "1st MW",
+          0
+        ],
+        [
+          "Pass 4",
+          12
+        ]
+      ],
+      "id": 401206,
+      "rewardId": 35434,
+      "description": "This land belongs to us now...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100005_D",
+      "closeType": 2,
+      "rawRequire": 100,
+      "unlockMeta": {
+        "Strategist's / Provisioner's Folio": {
+          "source": "native"
+        },
+        "1st MW": {
+          "source": "reference"
+        },
+        "Pass 4": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Storm Clouds",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 Lvl 4 Pass(es) at the end of the chapter.",
+      "u": [
+        [
+          "Coalition Recruiter",
+          0
+        ]
+      ],
+      "id": 401207,
+      "rewardId": 35435,
+      "description": "Onward! We fight for our forefathers!",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100006_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Coalition Recruiter": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Wolves & Lambs",
+      "sec": 86400,
+      "target": "Killed or severely wounded 1,000,000 units of other camps.",
+      "u": [
+        [
+          "Hieron",
+          12
+        ]
+      ],
+      "id": 401208,
+      "rewardId": 35436,
+      "description": "Deeper, lurking battles have begun.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100020_D",
+      "closeType": 2,
+      "rawRequire": 1000000,
+      "unlockMeta": {
+        "Hieron": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Seeking Sanctuary",
+      "sec": 172800,
+      "target": "Your coalition controlled 2 hierons at the end of the chapter.",
+      "u": [
+        [
+          "Karuak (Normal)",
+          0
+        ],
+        [
+          "Pass 5",
+          12
+        ]
+      ],
+      "id": 401209,
+      "rewardId": 35437,
+      "description": "Capturing Sanctuaries will grant us places of respite and protection, and put us one step closer to our final goal.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_100007_D",
+      "closeType": 2,
+      "rawRequire": 2,
+      "unlockMeta": {
+        "Karuak (Normal)": {
+          "source": "native"
+        },
+        "Pass 5": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Pushing Forward",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 Lvl 5 Pass(es) at the end of the chapter.",
+      "u": [
+        [
+          "Sanctuary",
+          12
+        ]
+      ],
+      "id": 401210,
+      "rewardId": 35438,
+      "description": "Arrows cut swiftly through the blood-stained air...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100010_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Sanctuary": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Seize the Sanctuaries",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 Sanctuary(s) at the end of the chapter.",
+      "u": [
+        [
+          "Coalition Recruiter",
+          0
+        ],
+        [
+          "2nd MW",
+          0
+        ],
+        [
+          "Pass 6",
+          12
+        ]
+      ],
+      "id": 401211,
+      "rewardId": 35439,
+      "description": "A mysterious force holds sway over these lands...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100007_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Coalition Recruiter": {
+          "source": "native"
+        },
+        "2nd MW": {
+          "source": "reference"
+        },
+        "Pass 6": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Access Granted",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 Lvl 6 Pass(es) at the end of the chapter.",
+      "u": [
+        [
+          "Altar of Darkness",
+          12
+        ]
+      ],
+      "id": 401212,
+      "rewardId": 35440,
+      "description": "The Great Ziggurat and our final challenge lie ahead...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100012_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Altar of Darkness": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Sacrificial Offering",
+      "sec": 86400,
+      "target": "Your troops defeated 3 dark stalkers.",
+      "u": [
+        [
+          "Forts lvl 12",
+          0
+        ]
+      ],
+      "id": 401213,
+      "rewardId": 35447,
+      "description": "The mysterious power of the ruins drives us onward...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100013_D",
+      "closeType": 2,
+      "rawRequire": 3,
+      "unlockMeta": {
+        "Forts lvl 12": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Strife and Conflict",
+      "sec": 172800,
+      "target": "Your coalition destroyed 100 Lvl 12+ barbarian forts.",
+      "u": [],
+      "id": 401214,
+      "rewardId": 35442,
+      "description": "War has come once more to the Lost Kingdom...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100008_D",
+      "closeType": 2,
+      "rawRequire": 100,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Hall of Unity",
+      "sec": 172800,
+      "target": "Complete at least 10 quests assigned by legendary commanders.",
+      "u": [],
+      "id": 401215,
+      "rewardId": 35443,
+      "description": "Trust and an unbreakable bond allow us to move forward.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100015_D",
+      "closeType": 2,
+      "rawRequire": 10,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Siege the Land",
+      "sec": 86400,
+      "target": "A total of 200 Crusader Flags were built between all coalitions in the Lost Kingdom.",
+      "u": [
+        [
+          "Battlemaster's / Guardian's Folio",
+          0
+        ],
+        [
+          "3rd MW",
+          0
+        ],
+        [
+          "Pass 7",
+          12
+        ]
+      ],
+      "id": 401216,
+      "rewardId": 35444,
+      "description": "Civilization's progress stands on the broken bones of our ancestors...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100011_D",
+      "closeType": 1,
+      "rawRequire": 200,
+      "unlockMeta": {
+        "Battlemaster's / Guardian's Folio": {
+          "source": "native"
+        },
+        "3rd MW": {
+          "source": "reference"
+        },
+        "Pass 7": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Arrows Nocked",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 Lvl 7 Pass(es) at the end of the chapter.",
+      "u": [],
+      "id": 401217,
+      "rewardId": 35445,
+      "description": "We know one thing: this fight is unavoidable.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100019_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Stormy Seas",
+      "sec": 172800,
+      "target": "Killed or severely wounded 2,000,000 units of other camps.",
+      "u": [
+        [
+          "Forts lvl 13",
+          0
+        ]
+      ],
+      "id": 401218,
+      "rewardId": 35446,
+      "description": "The clash of steel on steel rings out endlessly, and the land itself trembles at our battle cry.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100030_D",
+      "closeType": 2,
+      "rawRequire": 2000000,
+      "unlockMeta": {
+        "Forts lvl 13": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Drums of War",
+      "sec": 172800,
+      "target": "Your coalition destroyed 100 Lvl 13+ barbarian forts.",
+      "u": [
+        [
+          "Circle",
+          12
+        ]
+      ],
+      "id": 401219,
+      "rewardId": 35448,
+      "description": "Bloodthirsty soldiers march to one final warsong...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100014_D",
+      "closeType": 2,
+      "rawRequire": 100,
+      "unlockMeta": {
+        "Circle": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Indomitable Contender",
+      "sec": 259200,
+      "target": "Your coalition controlled 1 circles at the end of the chapter.",
+      "u": [
+        [
+          "Forts lvl 14",
+          0
+        ]
+      ],
+      "id": 401220,
+      "rewardId": 35449,
+      "description": "Battle-weary warriors rest their swords and catch their breath...",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100016_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Forts lvl 14": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Brink of Annihilation",
+      "sec": 259200,
+      "target": "Your coalition destroyed 100 Lvl 14+ barbarian forts.",
+      "u": [
+        [
+          "Karuak (Hard)",
+          0
+        ],
+        [
+          "Pass 8",
+          12
+        ]
+      ],
+      "id": 401221,
+      "rewardId": 35450,
+      "description": "Only the strongest can survive the trials of the Lost Kingdom!",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100018_D",
+      "closeType": 2,
+      "rawRequire": 100,
+      "unlockMeta": {
+        "Karuak (Hard)": {
+          "source": "native"
+        },
+        "Pass 8": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Clarity in Hindsight",
+      "sec": 259200,
+      "target": "Your coalition controlled 1 Lvl 8 Pass(es) at the end of the chapter.",
+      "u": [
+        [
+          "4th MW",
+          0
+        ],
+        [
+          "Pass 9",
+          12
+        ],
+        [
+          "Pass 7 Unsealed",
+          12
+        ]
+      ],
+      "id": 401222,
+      "rewardId": 35451,
+      "description": "Deeper, lurking battles have begun.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100020_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "4th MW": {
+          "source": "reference"
+        },
+        "Pass 9": {
+          "source": "native"
+        },
+        "Pass 7 Unsealed": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "The Final Door",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 Lvl 9 Pass(es) at the end of the chapter.",
+      "u": [],
+      "id": 401223,
+      "rewardId": 35452,
+      "description": "We are about to open the door to the end.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100031_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Face-Off",
+      "sec": 172800,
+      "target": "Killed or severely wounded 3,000,000 units of other camps.",
+      "u": [
+        [
+          "Battle of Peaks",
+          0
+        ],
+        [
+          "Ziggurat",
+          12
+        ]
+      ],
+      "id": 401224,
+      "rewardId": 35453,
+      "description": "New Passes have opened, sending our forces in multiple directions. Onwards! We have Holy Sites to liberate.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100022_D",
+      "closeType": 2,
+      "rawRequire": 3000000,
+      "unlockMeta": {
+        "Battle of Peaks": {
+          "source": "reference"
+        },
+        "Ziggurat": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Holy Site Heroes",
+      "sec": 86400,
+      "target": "Your coalition controlled The Great Ziggurat at the end of the chapter.",
+      "u": [
+        [
+          "Karuak (Nightmare)",
+          0
+        ],
+        [
+          "Forts lvl 15",
+          0
+        ]
+      ],
+      "id": 401225,
+      "rewardId": 35454,
+      "description": "The name of the victor shall forever ring out across this battlefield, never to be forgotten by their opponent.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100024_D",
+      "closeType": 2,
+      "rawRequire": 1,
+      "unlockMeta": {
+        "Karuak (Nightmare)": {
+          "source": "native"
+        },
+        "Forts lvl 15": {
+          "source": "native"
+        }
+      }
+    },
+    {
+      "name": "Unending Victory",
+      "sec": 259200,
+      "target": "Your coalition destroyed 100 Lvl 15+ barbarian forts.",
+      "u": [],
+      "id": 401226,
+      "rewardId": 35455,
+      "description": "To stand victorious: this is everyone's hope.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100023_D",
+      "closeType": 2,
+      "rawRequire": 100,
+      "unlockMeta": {}
+    },
+    {
+      "name": "The Way Ahead",
+      "sec": 259200,
+      "target": "Your coalition controlled 4 Sanctuary(s) at the end of the chapter.",
+      "u": [],
+      "id": 401227,
+      "rewardId": 35456,
+      "description": "The final battle has begun.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100026_D",
+      "closeType": 2,
+      "rawRequire": 4,
+      "unlockMeta": {}
+    },
+    {
+      "name": "Ebullient",
+      "sec": 259200,
+      "target": "Your coalition controlled 4 hierons at the end of the chapter.",
+      "u": [],
+      "id": 401228,
+      "rewardId": 35457,
+      "description": "We will fight tooth and nail for the Holy Sites. The smoke may clear, but the glory we win will never fade.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100027_D",
+      "closeType": 2,
+      "rawRequire": 4,
+      "unlockMeta": {}
+    }
+  ],
+  "eventDescriptions": {
+    "Crusader Camp": "At the end of this chapter (whether or not the objective is achieved), all crusader camps throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin a crusader camp to attack it.",
+    "Crusader Fortress": "At the end of this chapter (whether or not the objective is achieved), all crusader fortresses throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin a crusader fortress to attack it.",
+    "Hieron": "At the end of this chapter (whether or not the objective is achieved), all hierons throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin a hieron to attack it.",
+    "Circle": "At the end of this chapter (whether or not the objective is achieved), all circles throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin a circle to attack it.",
+    "Sanctuary": "At the end of this chapter (whether or not the objective is achieved), all sanctuaries throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin a sanctuary to attack it.",
+    "Ziggurat": "At the end of this chapter (whether or not the objective is achieved), the Lost Kingdom's Great Ziggurat will be activated, and 12 hours later will be open for contending. Your coalition territory must adjoin the Great Ziggurat to attack it.",
+    "Coalition Recruiter": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp.",
+    "Ancient Ruins": "At the end of this chapter (whether or not the objective is achieved), all ancient ruins throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory does not need to adjoin a set of ancient ruins to attack it. Expel all barbarians and troops that do not belong to your coalition from the area, and your coalition will automatically take control of the ruins.",
+    "Altar of Darkness": "At the end of this chapter (whether or not the objective is achieved), all altars of darkness throughout the Lost Kingdom will be activated, and 12 hours later will be open for contending. Your coalition territory does not need to adjoin an altar of darkness to attack it. Expel all barbarians and troops that do not belong to your coalition from the area, and your coalition will automatically take control of the altar.",
+    "Forts lvl 12": "At the end of this chapter (whether or not the objective is achieved), Level 12 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,100,000 Tier 5 units and can only be attacked by rallied armies.",
+    "Forts lvl 13": "At the end of this chapter (whether or not the objective is achieved), Level 13 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,200,000 Tier 5 units and can only be attacked by rallied armies.",
+    "Forts lvl 14": "At the end of this chapter (whether or not the objective is achieved), Level 14 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,300,000 Tier 5 units and can only be attacked by rallied armies.",
+    "Forts lvl 15": "At the end of this chapter (whether or not the objective is achieved), Level 15 barbarian forts will be activated in the Lost Kingdom. They are garrisoned by 2,500,000 Tier 5 units and can only be attacked by rallied armies.",
+    "Karuak (Easy)": "At the end of this chapter (whether or not the objective is achieved), Easy difficulty will be unlocked for the Trial of Kau Karuak.",
+    "Karuak (Normal)": "At the end of this chapter (whether or not the objective is achieved), Normal difficulty will be unlocked for the Trial of Kau Karuak.",
+    "Karuak (Hard)": "At the end of this chapter (whether or not the objective is achieved), Hard difficulty will be unlocked for the Trial of Kau Karuak.",
+    "Karuak (Nightmare)": "At the end of this chapter (whether or not the objective is achieved), Nightmare difficulty will be unlocked for the Trial of Kau Karuak.",
+    "Mountain Warfare #1": "Mountain Warfare Bundle available",
+    "Mountain Warfare #2": "Mountain Warfare Bundle available",
+    "Mountain Warfare #3": "Mountain Warfare Bundle available",
+    "Mountain Warfare #4": "Mountain Warfare Bundle available",
+    "Battle of the Peaks": "Battle of the Peaks Bundle available",
+    "Pass 4": "At the end of this chapter (whether or not the objective is achieved), all level 4 passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected passes can only be attacked by coalitions from the controlling camp. Governors from other camps cannot attack semi-protected passes, nor can they pass through to enter outer provinces corresponding to the controlling camp.",
+    "Pass 5": "At the end of this chapter (whether or not the objective is achieved), all level 5 passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected passes can only be attacked by coalitions from the controlling camp. Governors from other camps cannot attack semi-protected passes, nor can they pass through to enter outer provinces corresponding to the controlling camp.",
+    "Pass 8": "At the end of this chapter (whether or not the objective is achieved), all level 8 passes throughout the Lost Kingdom will be activated, and 12 hours later will become unsealed. Unsealed passes can be attacked by coalitions from any camp, and coalitions who successfully occupy a pass will be able to travel into the corresponding province. (However, coalition territory must still adjoin the pass before an attack can be launched.)",
+    "Pass 6": "At the end of this chapter (whether or not the objective is achieved), all level 6 passes throughout the Lost Kingdom will be activated, and 12 hours later will become semi-protected. Semi-protected passes can only be attacked by coalitions from the controlling camp. Governors from other camps cannot attack semi-protected passes, nor can they pass through to enter outer provinces corresponding to the controlling camp.",
+    "Strategist's / Provisioner's Folio": "At the end of this chapter (whether or not the objective is achieved), the Strategist's Folio and Provisioner's Folio will be unlocked. You can use these Folios to try out new combinations of Stratagems!",
+    "Battlemaster's / Guardian's Folio": "At the end of this chapter (whether or not the objective is achieved), the Battlemaster's Folio and Guardian's Folio will be unlocked. You can use these Folios to try out new combinations of Stratagems!",
+    "Pass 7": "At the end of this chapter (whether or not the objective is achieved), all Level 7 Passes throughout the Lost Kingdom will enter a countdown, and will become semi-protected 12 hours later. Semi-protected Passes can only be attacked by Coalitions from the controlling Camp. Governors from other Camps cannot attack semi-protected Passes, nor can they pass through to enter outer Provinces corresponding to the controlling Camp.",
+    "Pass 7 Unsealed": "At the end of this chapter (whether or not the objective is achieved), all Level 9 and Level 7 Passes throughout the Lost Kingdom will enter a countdown, and will become unsealed 12 hours later. Unsealed Passes can be attacked by Coalitions from any Camp, and Coalitions who successfully occupy a Pass will be able to travel into the corresponding Province. (However, Coalition territory must still adjoin the Pass before an attack can be launched.)",
+    "Pass 9": "At the end of this chapter (whether or not the objective is achieved), all Level 9 and Level 7 Passes throughout the Lost Kingdom will enter a countdown, and will become unsealed 12 hours later. Unsealed Passes can be attacked by Coalitions from any Camp, and Coalitions who successfully occupy a Pass will be able to travel into the corresponding Province. (However, Coalition territory must still adjoin the Pass before an attack can be launched.)"
+  },
+  "rewardGroups": {
+    "35430": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35431": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        1
+      ]
+    ],
+    "35432": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35433": [
+      [
+        30,
+        1
+      ],
+      [
+        48,
+        1
+      ],
+      [
+        37,
+        3
+      ]
+    ],
+    "35434": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        1
+      ]
+    ],
+    "35435": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        1
+      ]
+    ],
+    "35436": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35437": [
+      [
+        31,
+        1
+      ],
+      [
+        190,
+        3
+      ]
+    ],
+    "35438": [
+      [
+        30,
+        1
+      ],
+      [
+        8014,
+        1
+      ]
+    ],
+    "35439": [
+      [
+        30,
+        1
+      ],
+      [
+        48,
+        2
+      ]
+    ],
+    "35440": [
+      [
+        31,
+        1
+      ],
+      [
+        190,
+        3
+      ]
+    ],
+    "35441": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35442": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35443": [
+      [
+        30,
+        3
+      ],
+      [
+        48,
+        3
+      ]
+    ],
+    "35444": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ]
+    ],
+    "35445": [
+      [
+        30,
+        1
+      ],
+      [
+        48,
+        1
+      ]
+    ],
+    "35446": [
+      [
+        30,
+        1
+      ],
+      [
+        37,
+        4
+      ]
+    ],
+    "35447": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        2
+      ],
+      [
+        48,
+        2
+      ]
+    ],
+    "35448": [
+      [
+        31,
+        1
+      ],
+      [
+        48,
+        3
+      ]
+    ],
+    "35449": [
+      [
+        30,
+        1
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    "35450": [
+      [
+        30,
+        1
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    "35451": [
+      [
+        31,
+        2
+      ],
+      [
+        48,
+        5
+      ]
+    ],
+    "35452": [
+      [
+        29,
+        4
+      ],
+      [
+        190,
+        3
+      ],
+      [
+        48,
+        3
+      ]
+    ],
+    "35453": [
+      [
+        30,
+        1
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    "35454": [
+      [
+        31,
+        2
+      ],
+      [
+        40,
+        1
+      ]
+    ],
+    "35455": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ]
+    ],
+    "35456": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ],
+      [
+        48,
+        3
+      ]
+    ],
+    "35457": [
+      [
+        30,
+        1
+      ],
+      [
+        38,
+        1
+      ],
+      [
+        190,
+        4
+      ]
+    ]
+  },
+  "rewardItems": {
+    "29": [
+      "200 Gems",
+      "img_icon_item_19",
+      "img_icon_item_BGBlue",
+      "200"
+    ],
+    "30": [
+      "500 Gems",
+      "img_icon_item_19",
+      "img_icon_item_BGBlue",
+      "500"
+    ],
+    "31": [
+      "1,000 Gems",
+      "img_icon_item_19",
+      "img_icon_item_BGPurple",
+      "1,000"
+    ],
+    "37": [
+      "3-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGBlue",
+      "3h"
+    ],
+    "38": [
+      "8-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGPurple",
+      "8h"
+    ],
+    "40": [
+      "24-Hour Speedup",
+      "img_icon_item_9",
+      "img_icon_item_BGOrange",
+      "24h"
+    ],
+    "48": [
+      "Golden Key",
+      "img_icon_item_46",
+      "img_icon_item_BGOrange",
+      ""
+    ],
+    "190": [
+      "Crystal Key",
+      "img_icon_item_2040",
+      "img_icon_item_BGOrange",
+      ""
+    ],
+    "8014": [
+      "Equipment Material Choice Chest",
+      "img_icon_item_198",
+      "img_icon_item_BGPurple",
+      ""
+    ]
+  },
+  "validation": {
+    "chapterCount": 28,
+    "chapterBoundaryChecks": 56,
+    "milestoneChecks": 13,
+    "rewardGroups": 28,
+    "rewardEntries": 61,
+    "itemMappings": 9,
+    "firstObjective": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
+    "referenceStart": "2026-08-28T00:00:00Z",
+    "lastChapterEnd": "2026-10-15T03:30:00.000Z",
+    "ruins": 27,
+    "altars": 10,
+    "siegeOffsetCheck": true
+  }
+}

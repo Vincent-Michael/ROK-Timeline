@@ -12,7 +12,7 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from all eight calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from all nine calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
 
 ## First chapter objective
 
@@ -35,3 +35,7 @@ Normal, schema 310 (`kingdom_evolution_LostLand`), 25 native chapters with rewar
 Normal, schema 411 (`kingdom_evolution_LostLand`), 28 native chronicles and reward groups. All 56 chapter boundaries checked against [reference sheet](https://docs.google.com/spreadsheets/d/1X2TD4yxn8UMWpfKq4iDhSqh8GHG6UAIZE6piRIj3JLM/edit). Native Coalition Recruiter unlocks included. First Steps 20 forts; Siege the Land fixed at 48h. Original artwork: `assets/img_ServerBanner11.webp`, `assets/KVKChooseScriptBG11.webp` (original bytes verified and embedded in HTML). See `data/warriors-unbound-native.json`.
 
 Warriors Unbound v1.3.73 audit: original schema 411 and English localization re-decoded; 28 chapter descriptions, 28 reward groups and all 60 reward entries verified, 10 item icon/rarity mappings confirmed. Native objective wording and complete pass unlock descriptions aligned.
+
+## Storm of Stratagems
+
+Normal, schema 412 (`kingdom_evolution_LostLand`), 28 chronicles, 28 reward groups, 61 reward entries. [Reference sheet](https://docs.google.com/spreadsheets/d/1lu2o8093wb8kjimYH9DL9i6LqVhaEfC-s4ydlfUFYw4/edit) checked at 56 chapter boundaries and 13 milestones. Native first objective 20 forts (RequireCN override), Siege the Land adjustable 0–24h (native cap), default 30 min. Required original artwork: `assets/img_ServerBanner13.webp`, `assets/KVKChooseScriptBG12.webp` (pending upload). See `data/storm-of-stratagems-native.json`.
