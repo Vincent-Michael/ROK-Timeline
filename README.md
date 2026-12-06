@@ -12,4 +12,4 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from the three calculators by `node scripts/generate-compare.cjs` during deployment. March of the Legions uses Large Civitas Lv. 4 as the Pass 7 comparison milestone, with its original Lv. 7 Pass separately displayed. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from the three calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows eleven key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
