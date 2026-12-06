@@ -1,0 +1,583 @@
+{
+  "source": {
+    "story": "Song of Troy",
+    "season": 20,
+    "reference": "https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit",
+    "localization": "S22_Gesamtbericht_und_Suchoberflaeche.html (decoded Kingdomwar localization, English strings)",
+    "nativeTitles": 13,
+    "nativeDescriptions": 23,
+    "chapterSchedule": "Reference sheet, 25 records; exact numeric schema, raw reward groups and story-specific assets not verified",
+    "assets": {
+      "bannerCandidate": "img_ServerBannerS20",
+      "cardCandidate": "KVKChooseScript_S20_BG"
+    },
+    "notes": [
+      "Normal, Pre-KvK inside Lost Kingdom; 50 days; registration +11 days; 40h ruins and 86h altar recurrence.",
+      "Opening times checked against reference; battle windows use shared planner convention (1h ruins, 2h altars), not independently verified for S20."
+    ]
+  },
+  "chapters": [
+    {
+      "name": "Journey to Troy",
+      "sec": 86400,
+      "target": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
+      "u": [
+        [
+          "Karuak (Easy)",
+          0
+        ],
+        [
+          "Crusader Camp",
+          12
+        ]
+      ],
+      "closeType": 1,
+      "description": "Our army makes haste for Troy. Not even the gods know this battle's fate.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100001",
+      "unlockMeta": {
+        "Karuak (Easy)": {
+          "source": "reference"
+        },
+        "Crusader Camp": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Finding a Foothold",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 crusader camp at the end of the chapter. Skillful Craftsman is replaced by the Trojan Horse Skill.",
+      "u": [
+        [
+          "Trojan Horse",
+          0
+        ],
+        [
+          "RCF",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "",
+      "localizationKey": null,
+      "unlockMeta": {
+        "Trojan Horse": {
+          "source": "reference"
+        },
+        "RCF": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Shoring Up",
+      "sec": 172800,
+      "target": "Your camp controlled its own crusader fortress at the end of the chapter.",
+      "u": [
+        [
+          "Ancient Ruins",
+          12
+        ],
+        [
+          "Olympian Arena",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "This ruined redoubt roars with life once more. The gods smile upon our actions.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100003",
+      "unlockMeta": {
+        "Ancient Ruins": {
+          "source": "reference"
+        },
+        "Olympian Arena": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Capturing Ruins",
+      "sec": 86400,
+      "target": "Your troops defeated 3 ruins stalkers.",
+      "u": [
+        [
+          "Emblem of Nike",
+          0
+        ]
+      ],
+      "closeType": 0,
+      "description": "These ruins still hum with divine power, drawing barbarian brigands from every corner of the Troad.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100004",
+      "unlockMeta": {
+        "Emblem of Nike": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Just Conquer It",
+      "sec": 86400,
+      "target": "Your coalition destroyed 50 lvl 11+ barbarian forts.",
+      "u": [],
+      "closeType": 0,
+      "description": "Lady Nike surely favors us. We have secured the battlefield with victory after victory.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100005",
+      "unlockMeta": {}
+    },
+    {
+      "name": "I Need a Hero",
+      "sec": 86400,
+      "target": "Complete at least 10 quests assigned by epic commanders.",
+      "u": [
+        [
+          "1st MW",
+          0
+        ],
+        [
+          "Pass 4",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "The Troad has no shortage of heroes, adventurers, and opportunists. Some might make for staunch allies.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100006",
+      "unlockMeta": {
+        "1st MW": {
+          "source": "reference"
+        },
+        "Pass 4": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Into the Breach",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 lvl 4 pass at the end of the chapter.",
+      "u": [
+        [
+          "Patron Adjustment",
+          0
+        ],
+        [
+          "Hieron",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "",
+      "localizationKey": null,
+      "unlockMeta": {
+        "Patron Adjustment": {
+          "source": "reference"
+        },
+        "Hieron": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Beckoning Hierons",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 hieron at the end of the chapter.",
+      "u": [
+        [
+          "Sanctuary",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "The Hierons open their doors. Will they reveal glory, or even more conflict?",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100008",
+      "unlockMeta": {
+        "Sanctuary": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Seeking Sanctuary",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 sanctuary at the end of the chapter.",
+      "u": [
+        [
+          "Karuak (Normal)",
+          0
+        ],
+        [
+          "Forts lvl 12",
+          0
+        ]
+      ],
+      "closeType": 0,
+      "description": "Hallowed sanctuaries—we make war and shed blood for your glory!",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100009",
+      "unlockMeta": {
+        "Karuak (Normal)": {
+          "source": "reference"
+        },
+        "Forts lvl 12": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Divine Intrigue",
+      "sec": 172800,
+      "target": "Your coalition destroyed 100 lvl 12+ barbarian forts.",
+      "u": [
+        [
+          "2nd MW",
+          0
+        ],
+        [
+          "Pass 5",
+          12
+        ],
+        [
+          "Olympian Arena",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "The Olympian Arena will soon open its doors. The gods watch their chosen champions closely.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100010",
+      "unlockMeta": {
+        "2nd MW": {
+          "source": "reference"
+        },
+        "Pass 5": {
+          "source": "reference"
+        },
+        "Olympian Arena": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Into the Abyss",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 lvl 5 pass at the end of the chapter.",
+      "u": [
+        [
+          "3rd MW",
+          0
+        ],
+        [
+          "Pass 6",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "Hermes brings a message from beyond the mountains: a larger battlefield awaits our conquest.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100011",
+      "unlockMeta": {
+        "3rd MW": {
+          "source": "reference"
+        },
+        "Pass 6": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Reunion Rematch",
+      "sec": 86400,
+      "target": "Your coalition controlled 1 lvl 6 pass at the end of the chapter.",
+      "u": [
+        [
+          "Altar of Darkness",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "Betwixt fire and war, fated foes will soon meet. The fate of Troy balances upon the tip of a spear.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100012",
+      "unlockMeta": {
+        "Altar of Darkness": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Beckoning Altars",
+      "sec": 259200,
+      "target": "Your troops defeated 3 dark stalkers.",
+      "u": [
+        [
+          "Circle",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "A fearsome flame rises from the profane altar. Gods best forgotten listen to our warriors' cries.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100013",
+      "unlockMeta": {
+        "Circle": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Circles of Divinity",
+      "sec": 259200,
+      "target": "Your coalition controlled 1 circle at the end of the chapter.",
+      "u": [
+        [
+          "Forts lvl 13",
+          0
+        ]
+      ],
+      "closeType": 0,
+      "description": "Olympus looks down upon us, asking our warriors a single question: what do you fight for?",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100014",
+      "unlockMeta": {
+        "Forts lvl 13": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Unfettered Expansion",
+      "sec": 172800,
+      "target": "Your coalition destroyed 100 lvl 13+ barbarian forts.",
+      "u": [
+        [
+          "Patron Adjustment",
+          0
+        ]
+      ],
+      "closeType": 0,
+      "description": "We expand our control by spear point. Just how much blood will soak the soil of Ilios?",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100015",
+      "unlockMeta": {
+        "Patron Adjustment": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "A Helping Hand",
+      "sec": 259200,
+      "target": "Complete at least 10 quests assigned by legendary commanders.",
+      "u": [
+        [
+          "Forts lvl 14",
+          0
+        ],
+        [
+          "Olympian Arena",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "Allies from afar set out on their journey, ready to swear new vows of fealty.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100016",
+      "unlockMeta": {
+        "Forts lvl 14": {
+          "source": "reference"
+        },
+        "Olympian Arena": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Setting the Board",
+      "sec": 259200,
+      "target": "Your coalition destroyed 100 lvl 14+ barbarian forts.",
+      "u": [
+        [
+          "4th MW",
+          0
+        ],
+        [
+          "Pass 7",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "If we wish to play the game of war, we must prepare our pieces for the board.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100017",
+      "unlockMeta": {
+        "4th MW": {
+          "source": "reference"
+        },
+        "Pass 7": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Unneighborly",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 lvl 7 pass at the end of the chapter.",
+      "u": [],
+      "closeType": 0,
+      "description": "Spears and banners line up in rows. This coming war will drag all into its wake.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100018",
+      "unlockMeta": {}
+    },
+    {
+      "name": "Struggle for Supremacy",
+      "sec": 172800,
+      "target": "Your troops killed or severely wounded 1,000,000 units of other camps.",
+      "u": [
+        [
+          "Karuak (Hard)",
+          0
+        ],
+        [
+          "Pass 8",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "All heroes aspire to be king, but only the ultimate warrior can stand above the rest.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100019",
+      "unlockMeta": {
+        "Karuak (Hard)": {
+          "source": "reference"
+        },
+        "Pass 8": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "The Scaean Gates",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 lvl 8 pass at the end of the chapter.",
+      "u": [
+        [
+          "Battle of Peaks",
+          0
+        ],
+        [
+          "Ziggurat",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "Heroes gather before the gates of Troy, awaiting the ultimate showdown.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100020",
+      "unlockMeta": {
+        "Battle of Peaks": {
+          "source": "reference"
+        },
+        "Ziggurat": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "The Fall of Troy",
+      "sec": 172800,
+      "target": "Your troops killed or severely wounded 2,000,000 units of other camps.",
+      "u": [],
+      "closeType": 0,
+      "description": "As the conflict of the gods reaches its crescendo, more and more of proud Troy falls to flame.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100021",
+      "unlockMeta": {}
+    },
+    {
+      "name": "A New Chapter",
+      "sec": 259200,
+      "target": "Your coalition controlled Troy at the end of the chapter.",
+      "u": [
+        [
+          "Karuak (Nightmare)",
+          0
+        ],
+        [
+          "Pass 9",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "As a new king stands above the ashes of Troy, this epic prepares to enter a new chapter.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100022",
+      "unlockMeta": {
+        "Karuak (Nightmare)": {
+          "source": "reference"
+        },
+        "Pass 9": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "The Last Dance",
+      "sec": 172800,
+      "target": "Your coalition controlled 1 lvl 9 pass at the end of the chapter.",
+      "u": [
+        [
+          "Forts lvl 15",
+          0
+        ],
+        [
+          "Olympian Arena",
+          12
+        ]
+      ],
+      "closeType": 0,
+      "description": "The gods have scores still unsettled. Only a fool would think the fighting is over.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100023",
+      "unlockMeta": {
+        "Forts lvl 15": {
+          "source": "reference"
+        },
+        "Olympian Arena": {
+          "source": "reference"
+        }
+      }
+    },
+    {
+      "name": "Blessed Rule",
+      "sec": 172800,
+      "target": "Your coalition controlled 3 sanctuaries at the end of the chapter.",
+      "u": [],
+      "closeType": 0,
+      "description": "For the gods to forgive our bloodshed, we must complete a final labor —  return the holy lands to their rightful owners.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100024",
+      "unlockMeta": {}
+    },
+    {
+      "name": "End of the Cycle",
+      "sec": 259200,
+      "target": "Your coalition controlled 5 hierons at the end of the chapter.",
+      "u": [],
+      "closeType": 0,
+      "description": "Witness the end of an epic — a battle of such scale that our descendants will think it was fiction.",
+      "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S20_100025",
+      "unlockMeta": {}
+    }
+  ],
+  "eventDescriptions": {
+    "Trojan Horse": "At the end of this chapter (whether or not the goal is achieved), the alliance skill Skillful Craftsman will be replaced by the Trojan Horse skill. Alliances that have unlocked the skill will be able to control Trojan Horses. Leadership of the alliance occupying your camp's Crusader Fortress can allocate Trojan Horses to other alliances in your camp.",
+    "Olympian Arena": "1. After the Olympian Arena opens, you can choose to join the forces of Ares or Hades. In the Arena, your troops will fight other troops in one-on-one duels. Your rewards will be based on your final kill point ranking and total kill points.\n2. Formation cosmetics will not be displayed in the Arena, but formation and armament buffs will take effect.\n3. In the Arena, troops in V formation will not appear visually as in ranged mode, but their actual combat performance will be calculated as ranged."
+  },
+  "validation": {
+    "chapterCount": 25,
+    "chapterTimeChecks": 50,
+    "unlockTimeChecks": 35,
+    "saveTheDatesChecks": 20,
+    "cycleTimeChecks": 38,
+    "nativeTitles": 13,
+    "nativeDescriptions": 23,
+    "seasonEnd": "2026-09-19T00:00:00.000Z",
+    "reference": "https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit",
+    "firstObjective": "A total of 20 alliance fortresses were built between all alliances in the Lost Kingdom.",
+    "engineKeys": [
+      "march",
+      "ha",
+      "tow",
+      "mighty",
+      "troy"
+    ],
+    "notes": [
+      "Normal, Pre-KvK inside Lost Kingdom; 50 days; registration +11 days; 40h ruins and 86h altar recurrence.",
+      "Opening times checked against reference; battle windows use shared planner convention (1h ruins, 2h altars), not independently verified for S20."
+    ]
+  }
+}

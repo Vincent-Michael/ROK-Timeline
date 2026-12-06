@@ -12,4 +12,8 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from the three calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows eleven key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from the five calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+
+## Song of Troy
+
+Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://docs.google.com/spreadsheets/d/16Z00ft1XoamiVx7cnvHfkwdMIt55n8yz33OgrcHvTC8/edit). Available native English localization strings are incorporated; numeric schema and chapter rewards remain unverified. Original banner/card assets are pending (`img_ServerBannerS20`, `KVKChooseScript_S20_BG` are candidate asset names). See `data/song-of-troy-reference.json` for provenance and validation.
