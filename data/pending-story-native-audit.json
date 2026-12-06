@@ -1,0 +1,54 @@
+{
+  "patch": "1.1.14",
+  "status": "native-preflight-not-integrated",
+  "sources": {
+    "exceldata_1114.bin": "127cd0c054ef42aeafbe7cf1212367240b9af1e2890eb6242caab6dcdf31d9b4",
+    "lc_kingdomwar_update.dat": "7287afea1d726e833b95771150171a88e3583a45462fe5f04eb266282b8c495f"
+  },
+  "nativeTable": "kingdom_evolution_LostLand",
+  "stories": [
+    {
+      "id": "strife-of-the-eight",
+      "schema": 215,
+      "signupId": 50005,
+      "map": "LostLand_Map_5_v2",
+      "camps": 8,
+      "seasonDays": 50,
+      "chronicles": 26,
+      "distinctRewardGroups": 17,
+      "distinctGroupEntries": 35,
+      "chapterRewardEntries": 60,
+      "rewardItemCount": 9,
+      "firstStepsForts": 20,
+      "siegeFlags": 200,
+      "banner": "img_ServerBanner6.webp",
+      "card": "KVKChooseScriptBG5.webp",
+      "referenceStatus": "No suitable timeline spreadsheet located; dates not validated."
+    },
+    {
+      "id": "king-of-the-nile",
+      "schema": 309,
+      "signupId": 90005,
+      "map": "LostLand_Map_9_2_v2",
+      "camps": 2,
+      "seasonDays": 50,
+      "chronicles": 27,
+      "distinctRewardGroups": 25,
+      "distinctGroupEntries": 55,
+      "chapterRewardEntries": 60,
+      "rewardItemCount": 9,
+      "firstStepsForts": 20,
+      "siegeFlags": 200,
+      "banner": "img_ServerBanner10.webp",
+      "card": "KVKChooseScriptBG9.webp",
+      "reference": "https://docs.google.com/spreadsheets/d/1w50eePiDbrDj4j6EtRMVFNLXOanCSNIsp7v80xYUw3g/edit",
+      "referenceStatus": "Chapter names and fixed durations matched; variable First Steps and Siege durations are reference settings. Full unlock timing and recurrence still require validation.",
+      "notes": [
+        "Schema 409 is a separate server-merge variant and must not be substituted for schema 309.",
+        "The reference omits some native unlock descriptions; verify effective unlock codes before publishing.",
+        "Chapter 300920 uses an additional LC_KINGDOMWAR_ prefix; resolve by checking each prefix-stripped key."
+      ]
+    }
+  ],
+  "releaseNote": "Extraction utility and native audit only. Planned stories remain inactive; no existing timeline behavior or artwork changed."
+}
