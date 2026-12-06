@@ -14,8 +14,18 @@
       "Normal schema 412, LostLand_Map_12_2_v2, chapter 12. First Steps native Require 30 with RequireCN override 20; planner 20. Siege the Land native Expire 24h, CloseType 1, requirement 200 flags; sheet accepts 48h but planner uses native 24h maximum.",
       "English titles, descriptions and objectives decoded from kingdomwar.idx and kingdomwar_en.bin (XOR 0x78). Native names retained where reference differs. All 28 reward groups and 61 reward entries decoded directly; 9 item PIC/BG mappings verified.",
       "Coalition Recruiter unlocked at chapters 7 and 11. Sheet bundle timings and 40h/86h cycles used; 1h/2h battle durations follow shared planner convention.",
-      "Original banner and selection image paths reserved; artwork pending."
-    ]
+      "Original WebP artwork integrated, byte-for-byte verified against uploads and embedded in HTML."
+    ],
+    "assetChecksums": {
+      "img_ServerBanner13.webp": {
+        "sha256": "d2d4dd080f78e4b98f994f342270846d38e6948e171f4d10085e574a50a0ec22",
+        "bytes": 19360
+      },
+      "KVKChooseScriptBG12.webp": {
+        "sha256": "b9fcaa5c956fc0f021b6b7296c9b98538064c9865fa885eff8ed87d40b0d3e77",
+        "bytes": 31400
+      }
+    }
   },
   "chapters": [
     {
