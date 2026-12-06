@@ -54,9 +54,9 @@ jobs:
           build_label="Build #${GITHUB_RUN_NUMBER}"
           build_tooltip="$build_label · $(git rev-parse --short=8 HEAD)"
           for page in _site/*.html; do
-            sed -i -E "s/data-site-version=\"[0-9.]+\"/data-site-version=\"$site_version\"/g; s/RoK Timeline v[0-9.]+ · Build: development/RoK Timeline v$site_version · $build_label/g; s/title=\"Build: development\"/title=\"$build_tooltip\"/g" "$page"
+            sed -i -E "s/data-site-version=\"[0-9.]+\"/data-site-version=\"$site_version\"/g; s/RoK Timeline Planer v[0-9.]+ · Build: development/RoK Timeline Planer v$site_version · $build_label/g; s/title=\"Build: development\"/title=\"$build_tooltip\"/g" "$page"
             grep -Fq "data-site-version=\"$site_version\"" "$page"
-            grep -Fq "RoK Timeline v$site_version · $build_label" "$page"
+            grep -Fq "RoK Timeline Planer v$site_version · $build_label" "$page"
             grep -Fq "title=\"$build_tooltip\"" "$page"
           done
           test -s _site/index.html
