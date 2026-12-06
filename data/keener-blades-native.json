@@ -15,8 +15,18 @@
       "First Steps 20 forts (native raw 25; RequireCN contains 20). Siege the Land 100 flags, native 48h variable duration; reference says 200 flags. Native chapter names and objectives preserved.",
       "Native Pass 5 is Aug 15, Pass 6 Aug 18. Save the Dates labels Aug 18 as Pass 5; calendar confirms Pass 6. Native Pass 11 opens Sep 12, reference labels it Pass 8 Unsealed. Native naming retained.",
       "Arena Capture and Mountain Warfare #2 are reference-only events. Native hidden unlock codes preserved; no description invented for unknown hidden codes. Final chapter end is not the fixed Lost Kingdom closing time.",
-      "Item names based on existing planner item labels; PIC/BG and counts independently decoded. Original artwork pending."
-    ]
+      "Item names based on existing planner item labels; PIC/BG and counts independently decoded. Original WebP artwork integrated, byte-for-byte verified against uploads and embedded in HTML."
+    ],
+    "assetChecksums": {
+      "img_ServerBanner16.webp": {
+        "sha256": "a6463c2a8bac36a36f25193c432a85dcdc5f9da5a3a603bf5130026bac224aba",
+        "bytes": 33822
+      },
+      "KVKChooseScriptBG16.webp": {
+        "sha256": "080e72925940c39e3962330ff8c6d8b469513a11ab2c86e284d8e4469b659e0d",
+        "bytes": 36308
+      }
+    }
   },
   "chapters": [
     {
