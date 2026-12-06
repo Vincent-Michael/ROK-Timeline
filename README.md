@@ -43,3 +43,7 @@ Normal, schema 412 (`kingdom_evolution_LostLand`), 28 chronicles, 28 reward grou
 ## Keener Blades
 
 Normal schema 416 (`LostLand_Map_16_2_v2`): 29 native chapters, 29 reward groups, 55 entries, 8 item mappings. 31 dated unlocks checked against the [reference calendar](https://docs.google.com/spreadsheets/d/1WekoJiKHrHJmoPUNFHN2eEeqEw9q1jAAfnqk2Lj8rEw/edit), with native names retained for disagreements. First Steps 20 forts; Siege the Land native 100 flags, adjustable 0–48h. Required artwork: `assets/img_ServerBanner16.webp`, `assets/KVKChooseScriptBG16.webp` (original bytes verified and embedded in HTML). See `data/keener-blades-native.json` for native localization keys and source distinctions.
+
+## Pending stories – original artwork
+
+Strife of the Eight: `assets/img_ServerBanner6.webp`, `assets/KVKChooseScriptBG5.webp`. King of the Nile: `assets/img_ServerBanner10.webp`, `assets/KVKChooseScriptBG9.webp`. Original WebP bytes verified using Git blob hashes and SHA-256 checksums. Both selection cards are embedded on the homepage. The timeline routes remain planned pending data and timing validation. See `data/pending-story-native-audit.json`.

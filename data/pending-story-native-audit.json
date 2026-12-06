@@ -23,7 +23,20 @@
       "siegeFlags": 200,
       "banner": "img_ServerBanner6.webp",
       "card": "KVKChooseScriptBG5.webp",
-      "referenceStatus": "No suitable timeline spreadsheet located; dates not validated."
+      "referenceStatus": "No suitable timeline spreadsheet located; dates not validated.",
+      "assetChecksums": {
+        "img_ServerBanner6.webp": {
+          "sha256": "02be974251abb54e8335248f8c8a2087c071640ebebabd023bffa2e5d1f052c4",
+          "bytes": 23270,
+          "gitBlob": "f17beb8e23b59f6eae186db840437d1051bf45aa"
+        },
+        "KVKChooseScriptBG5.webp": {
+          "sha256": "54aaa075dbd237ec958ae606607dbbae155e2970fcaa0fd960a33815fc2e38be",
+          "bytes": 32598,
+          "gitBlob": "ed02e76493ef6f2f95073a60c7aa121a5f18c0cb"
+        }
+      },
+      "artworkStatus": "Original uploaded artwork verified byte-for-byte; selection card embedded in homepage; server banner stored for the future timeline page."
     },
     {
       "id": "king-of-the-nile",
@@ -47,8 +60,21 @@
         "Schema 409 is a separate server-merge variant and must not be substituted for schema 309.",
         "The reference omits some native unlock descriptions; verify effective unlock codes before publishing.",
         "Chapter 300920 uses an additional LC_KINGDOMWAR_ prefix; resolve by checking each prefix-stripped key."
-      ]
+      ],
+      "assetChecksums": {
+        "img_ServerBanner10.webp": {
+          "sha256": "df17577eb3f523e2d1b477c385bcab97965c110d935cbade237337c2e0128e48",
+          "bytes": 24728,
+          "gitBlob": "972cfe0adbdd0d4bb87beac9b532aa151973472e"
+        },
+        "KVKChooseScriptBG9.webp": {
+          "sha256": "930c53fede9542ae622cd03e329e18695aa5ff846ac473b596533ec38a116c3c",
+          "bytes": 33216,
+          "gitBlob": "b345d1c3b43480a4547e5eee66d1d3462d2b60d6"
+        }
+      },
+      "artworkStatus": "Original uploaded artwork verified byte-for-byte; selection card embedded in homepage; server banner stored for the future timeline page."
     }
   ],
-  "releaseNote": "Extraction utility and native audit only. Planned stories remain inactive; no existing timeline behavior or artwork changed."
+  "releaseNote": "Native preflight and original artwork integrated into the homepage. Planned stories remain inactive until the timeline engine and reference validation are completed."
 }
