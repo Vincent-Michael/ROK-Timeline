@@ -223,7 +223,7 @@ const unlocks=c.u.map(([n,h])=>({name:nameMap[n]||n,ms:end+h*H,cat:category(n),s
 const row={...c,i:i+1,start,end,seconds,unlocks};chapters.push(row);
 add("Ch. "+row.i+" · "+c.name,start,"chapter",end,c.target+"\n"+unlocks.map(u=>u.name+" · "+fmt(u.ms)).join("\n"));
 for(const u of unlocks){const cycle=CYCLES[u.cat];if(cycle){let j=0;for(let ms=u.ms;ms<seasonEnd;ms+=(cycle.battle+cycle.protection)*H){j++;add(u.name+" #"+j,ms,u.cat,Math.min(ms+cycle.battle*H,seasonEnd),(u.cat==="altar"?"":"")+"Reference recurrence: "+(cycle.battle+cycle.protection)+"h opening-to-opening.")}}
-else{add(u.name,u.ms,u.cat,u.ms,u.source==="reference"?"Timing from the reference sheet.":u.cat==="pass"?"Normal pass opening: chapter end +12h (reference schedule).":"Reference chapter unlock; active-server timing may vary.")}}});
+else{add(u.name,u.ms,u.cat,u.ms,u.source==="reference"?"Timing from the reference sheet.":u.cat==="pass"?"Normal pass opening: chapter end +12h (reference schedule).":"")}}});
 add("Lost Kingdom ends",seasonEnd,"pre");events.sort((a,b)=>a.ms-b.ms||a.name.localeCompare(b.name));return {events,chapters,schema}
 }
 const keys=["title","schema","reg","start","first","siege"];let previousVariant=null,variableFirst="3:00:00";try{const v=localStorage.getItem("keener-blades-variable-durations");if(v&&parseDuration(v,2,24)>=7200)variableFirst=v}catch{}let view="calendar",week=0,allWeeks=true,locked=false,state=null,shown=[],tableRows=[],tableHeaders=[],exportWeeks=[];
