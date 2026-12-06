@@ -26,7 +26,7 @@
       "Native schema 215, map LostLand_Map_5_v2. First Steps is 20 forts, variable 2–24h; Siege the Land is 200 flags, variable 0–48h.",
       "Reference dates use first chapter 3h and siege 30m. Calendar does not include chapter boundary rows; the durations are from native data.",
       "Native Coalition Recruiter at end of chapter 8 is not shown in reference calendar. The RCF calendar label 'Coalition 4+1' is not separately represented as an unlock.",
-      "Karuak Hard description is in native chapter 20, reference opens it at end of chapter 21; reference timing retained. Nightmare description is in chapter 23, actual code 30 is in chapter 24, matching reference. Normal is reference-timed with native description in chapter 9.",
+      "Karuak timings use the current kingdom_evolution_LostLand FunctionDesc1: Easy chapter 1, Normal chapter 9, Hard chapter 20, Nightmare chapter 23. LostLandOld placed Hard at chapter 21 and Hell at chapter 24; current chapter 24 retains Unlock=5,30, Param1=4,17 but no Hell localization or icon. No additional Hell event is inferred; server-side behavior of the residual code is unverified.",
       "Fort unlocks at chapter end according to reference; ProtectLast=43200 is retained as provenance for rows with code 3.",
       "Pass 5, 6, 7 and Pass 4 Unsealed use native unsealed descriptions; Pass 4 initial uses semi-protected description.",
       "Reference calendar uses 40h ruins and 86h altar recurrence; fixed season close is 50 days after LK opening. Item labels use the existing verified planner item mappings."
@@ -59,13 +59,14 @@
         ]
       ],
       "unlockMeta": {
-        "Karuak (Easy)": {
-          "source": "native",
-          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC1"
-        },
         "Crusader Camp": {
           "source": "native",
           "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALTAR_DESC_1_1"
+        },
+        "Karuak (Easy)": {
+          "source": "native",
+          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC1",
+          "nativeField": "FunctionDesc1"
         }
       }
     },
@@ -270,11 +271,11 @@
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100015_D",
       "u": [
         [
-          "Forts lvl 12",
+          "Karuak (Normal)",
           0
         ],
         [
-          "Karuak (Normal)",
+          "Forts lvl 12",
           0
         ]
       ],
@@ -284,8 +285,9 @@
           "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_BARFORT_DESC_2_1"
         },
         "Karuak (Normal)": {
-          "source": "reference",
-          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC2"
+          "source": "native",
+          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC2",
+          "nativeField": "FunctionDesc1"
         }
       }
     },
@@ -562,6 +564,10 @@
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100018_D",
       "u": [
         [
+          "Karuak (Hard)",
+          0
+        ],
+        [
           "Mountain Warfare #4",
           0
         ],
@@ -578,12 +584,12 @@
         "Pass 7": {
           "source": "native",
           "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_PASS_DESC_7_2"
+        },
+        "Karuak (Hard)": {
+          "source": "native",
+          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC3",
+          "nativeField": "FunctionDesc1"
         }
-      },
-      "nativeAdditionalDescription": {
-        "key": "LC_KINGDOMWAR_GVE_UNLOCK_DESC3",
-        "text": "At the end of this chapter (whether or not the objective is achieved), Hard difficulty will be unlocked for the Trial of Kau Karuak.",
-        "note": "Reference places opening at end of chapter 21; native row 20 carries description but no separate code 30."
       }
     },
     {
@@ -601,18 +607,8 @@
       "titleLocalizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100022",
       "targetLocalizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100022_T",
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100022_D",
-      "u": [
-        [
-          "Karuak (Hard)",
-          0
-        ]
-      ],
-      "unlockMeta": {
-        "Karuak (Hard)": {
-          "source": "reference",
-          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC3"
-        }
-      }
+      "u": [],
+      "unlockMeta": {}
     },
     {
       "name": "Arrows Nocked",
@@ -659,6 +655,10 @@
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100023_D",
       "u": [
         [
+          "Karuak (Nightmare)",
+          0
+        ],
+        [
           "Battle of the Peaks",
           0
         ],
@@ -675,12 +675,12 @@
         "Ziggurat": {
           "source": "native",
           "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALTAR_DESC_6_1"
+        },
+        "Karuak (Nightmare)": {
+          "source": "native",
+          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC4",
+          "nativeField": "FunctionDesc1"
         }
-      },
-      "nativeAdditionalDescription": {
-        "key": "LC_KINGDOMWAR_GVE_UNLOCK_DESC4",
-        "text": "At the end of this chapter (whether or not the objective is achieved), Nightmare difficulty will be unlocked for the Trial of Kau Karuak.",
-        "note": "Native row 24 contains code 30, and reference places opening at end of chapter 24."
       }
     },
     {
@@ -700,19 +700,11 @@
       "localizationKey": "LC_KINGDOMWAR_EVENT_HISTORY_S_100024_D",
       "u": [
         [
-          "Karuak (Nightmare)",
-          0
-        ],
-        [
           "Pass 4 Unsealed",
           12
         ]
       ],
       "unlockMeta": {
-        "Karuak (Nightmare)": {
-          "source": "native",
-          "localizationKey": "LC_KINGDOMWAR_GVE_UNLOCK_DESC4"
-        },
         "Pass 4 Unsealed": {
           "source": "native",
           "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_PASS_DESC_4_2"
@@ -1024,7 +1016,7 @@
     "chapterRewardEntries": 60,
     "itemMappings": 9,
     "referenceMilestonesMatched": 8,
-    "referenceCalendarEventsMatched": 55,
+    "referenceCalendarEventsMatched": 53,
     "referenceCycleMatches": {
       "ruins": 24,
       "altar": 8
@@ -1037,10 +1029,61 @@
     "referenceDiscrepancies": [
       "Reference dates use first chapter 3h and siege 30m. Calendar does not include chapter boundary rows; the durations are from native data.",
       "Native Coalition Recruiter at end of chapter 8 is not shown in reference calendar. The RCF calendar label 'Coalition 4+1' is not separately represented as an unlock.",
-      "Karuak Hard description is in native chapter 20, reference opens it at end of chapter 21; reference timing retained. Nightmare description is in chapter 23, actual code 30 is in chapter 24, matching reference. Normal is reference-timed with native description in chapter 9.",
+      "Karuak timings use the current kingdom_evolution_LostLand FunctionDesc1: Easy chapter 1, Normal chapter 9, Hard chapter 20, Nightmare chapter 23. LostLandOld placed Hard at chapter 21 and Hell at chapter 24; current chapter 24 retains Unlock=5,30, Param1=4,17 but no Hell localization or icon. No additional Hell event is inferred; server-side behavior of the residual code is unverified.",
       "Fort unlocks at chapter end according to reference; ProtectLast=43200 is retained as provenance for rows with code 3.",
       "Pass 5, 6, 7 and Pass 4 Unsealed use native unsealed descriptions; Pass 4 initial uses semi-protected description.",
       "Reference calendar uses 40h ruins and 86h altar recurrence; fixed season close is 50 days after LK opening. Item labels use the existing verified planner item mappings."
-    ]
+    ],
+    "referenceCalendarEventsChecked": 55,
+    "karuak": {
+      "source": "current kingdom_evolution_LostLand.FunctionDesc1 and lc_kingdomwar_update.dat",
+      "localizedRowsVerified": 4,
+      "chapters": [
+        {
+          "difficulty": "Easy",
+          "order": 1,
+          "id": 201501,
+          "code": "1,30",
+          "param": "1,16",
+          "referenceExampleUTC": "2026-07-31T03:00:00.000Z"
+        },
+        {
+          "difficulty": "Normal",
+          "order": 9,
+          "id": 201509,
+          "code": "3",
+          "param": "12",
+          "referenceExampleUTC": "2026-08-15T03:00:00.000Z"
+        },
+        {
+          "difficulty": "Hard",
+          "order": 20,
+          "id": 201520,
+          "code": "5",
+          "param": "7",
+          "referenceExampleUTC": "2026-09-02T03:30:00.000Z"
+        },
+        {
+          "difficulty": "Nightmare",
+          "order": 23,
+          "id": 201523,
+          "code": "1",
+          "param": "6",
+          "referenceExampleUTC": "2026-09-07T03:30:00.000Z"
+        }
+      ],
+      "legacyHardChapter": 21,
+      "legacyHellChapter": 24,
+      "residualUnlock": {
+        "chapter": 24,
+        "unlock": "5,30",
+        "param1": "4,17",
+        "scheduled": false
+      },
+      "referenceTimingDifferences": [
+        "Hard",
+        "Nightmare"
+      ]
+    }
   }
 }

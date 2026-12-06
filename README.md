@@ -54,4 +54,6 @@ Normal schema 309 (`LostLand_Map_9_2_v2`), 27 chapters, 25 distinct reward group
 
 ## Strife of the Eight
 
-Normal schema 215 (`LostLand_Map_5_v2`), 26 native chapters, 17 reward groups, 35 distinct group entries and 60 chapter reward entries. [Reference calendar](https://docs.google.com/spreadsheets/d/1E6NvFps9L_1UTrCQ_mSzUusTQozFkE-tXGEnYpQ8n14/edit) verified at 8 key milestones and 55 timed events. First Steps 20 forts; Siege the Land 200 flags, adjustable 0–48h. Original artwork `assets/img_ServerBanner6.webp` and `assets/KVKChooseScriptBG5.webp`. See `data/strife-of-the-eight-native.json` for source distinctions and validation.
+Normal schema 215 (`LostLand_Map_5_v2`), 26 native chapters, 17 reward groups, 35 distinct group entries and 60 chapter reward entries. [Reference calendar](https://docs.google.com/spreadsheets/d/1E6NvFps9L_1UTrCQ_mSzUusTQozFkE-tXGEnYpQ8n14/edit) verified at 8 key milestones and 53 of 55 timed events; Hard and Nightmare now follow current native descriptions. First Steps 20 forts; Siege the Land 200 flags, adjustable 0–48h. Original artwork `assets/img_ServerBanner6.webp` and `assets/KVKChooseScriptBG5.webp`. See `data/strife-of-the-eight-native.json` for source distinctions and validation.
+
+Strife of the Eight v1.3.83: Karuak unlocks use current native chapter localization (1/9/20/23); legacy and residual code differences are documented in the native JSON.

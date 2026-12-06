@@ -23,7 +23,7 @@
       "siegeFlags": 200,
       "banner": "img_ServerBanner6.webp",
       "card": "KVKChooseScriptBG5.webp",
-      "referenceStatus": "8/8 Save the Dates milestones and 55 dated calendar events verified. No chapter-boundary tab; chapter durations from native table.",
+      "referenceStatus": "8/8 milestones and 53/55 calendar events match; Hard and Nightmare use current native chapter descriptions instead of the reference.",
       "assetChecksums": {
         "img_ServerBanner6.webp": {
           "sha256": "02be974251abb54e8335248f8c8a2087c071640ebebabd023bffa2e5d1f052c4",
@@ -47,7 +47,7 @@
         "chapterRewardEntries": 60,
         "itemMappings": 9,
         "referenceMilestonesMatched": 8,
-        "referenceCalendarEventsMatched": 55,
+        "referenceCalendarEventsMatched": 53,
         "referenceCycleMatches": {
           "ruins": 24,
           "altar": 8
@@ -60,11 +60,62 @@
         "referenceDiscrepancies": [
           "Reference dates use first chapter 3h and siege 30m. Calendar does not include chapter boundary rows; the durations are from native data.",
           "Native Coalition Recruiter at end of chapter 8 is not shown in reference calendar. The RCF calendar label 'Coalition 4+1' is not separately represented as an unlock.",
-          "Karuak Hard description is in native chapter 20, reference opens it at end of chapter 21; reference timing retained. Nightmare description is in chapter 23, actual code 30 is in chapter 24, matching reference. Normal is reference-timed with native description in chapter 9.",
+          "Karuak timings use the current kingdom_evolution_LostLand FunctionDesc1: Easy chapter 1, Normal chapter 9, Hard chapter 20, Nightmare chapter 23. LostLandOld placed Hard at chapter 21 and Hell at chapter 24; current chapter 24 retains Unlock=5,30, Param1=4,17 but no Hell localization or icon. No additional Hell event is inferred; server-side behavior of the residual code is unverified.",
           "Fort unlocks at chapter end according to reference; ProtectLast=43200 is retained as provenance for rows with code 3.",
           "Pass 5, 6, 7 and Pass 4 Unsealed use native unsealed descriptions; Pass 4 initial uses semi-protected description.",
           "Reference calendar uses 40h ruins and 86h altar recurrence; fixed season close is 50 days after LK opening. Item labels use the existing verified planner item mappings."
-        ]
+        ],
+        "referenceCalendarEventsChecked": 55,
+        "karuak": {
+          "source": "current kingdom_evolution_LostLand.FunctionDesc1 and lc_kingdomwar_update.dat",
+          "localizedRowsVerified": 4,
+          "chapters": [
+            {
+              "difficulty": "Easy",
+              "order": 1,
+              "id": 201501,
+              "code": "1,30",
+              "param": "1,16",
+              "referenceExampleUTC": "2026-07-31T03:00:00.000Z"
+            },
+            {
+              "difficulty": "Normal",
+              "order": 9,
+              "id": 201509,
+              "code": "3",
+              "param": "12",
+              "referenceExampleUTC": "2026-08-15T03:00:00.000Z"
+            },
+            {
+              "difficulty": "Hard",
+              "order": 20,
+              "id": 201520,
+              "code": "5",
+              "param": "7",
+              "referenceExampleUTC": "2026-09-02T03:30:00.000Z"
+            },
+            {
+              "difficulty": "Nightmare",
+              "order": 23,
+              "id": 201523,
+              "code": "1",
+              "param": "6",
+              "referenceExampleUTC": "2026-09-07T03:30:00.000Z"
+            }
+          ],
+          "legacyHardChapter": 21,
+          "legacyHellChapter": 24,
+          "residualUnlock": {
+            "chapter": 24,
+            "unlock": "5,30",
+            "param1": "4,17",
+            "scheduled": false
+          },
+          "referenceTimingDifferences": [
+            "Hard",
+            "Nightmare"
+          ]
+        }
       }
     },
     {
