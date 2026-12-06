@@ -20,4 +20,4 @@ Normal (S20), Pre-KvK in LK. Schedule checked against [reference sheet](https://
 
 ## King of All Britain
 
-Normal (S19), Pre-KvK in LK. 25 chapters from `kingdom_evolution_LostLandOld`, schema 319, with native rewards 35588–35612 and S19 English descriptions. Checked against [reference sheet](https://docs.google.com/spreadsheets/d/1BgMohXCqy5BQ2VA-c5ofdxQpi3wy9d2OeES6UhpMJEo/edit). First objective 20 forts. Original artwork paths: `assets/img_ServerBanner19.webp` and `assets/KVKChooseScriptBG19.webp` (binary upload pending). See `data/king-of-all-britain-native.json` for provenance.
+Normal (S19), Pre-KvK in LK. 25 chapters from `kingdom_evolution_LostLandOld`, schema 319, with native rewards 35588–35612 and S19 English descriptions. Checked against [reference sheet](https://docs.google.com/spreadsheets/d/1BgMohXCqy5BQ2VA-c5ofdxQpi3wy9d2OeES6UhpMJEo/edit). First objective 20 forts. Original artwork paths: `assets/img_ServerBanner19.webp` and `assets/KVKChooseScriptBG19.webp` (original bytes verified and embedded in the HTML). See `data/king-of-all-britain-native.json` for provenance.
