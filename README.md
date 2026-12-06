@@ -12,7 +12,7 @@ Planned entries are intentionally not clickable until their individual data is i
 
 ## Compare Timelines
 
-Open `compare.html` to compare up to five variants. The comparison engines are extracted from all nine calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
+Open `compare.html` to compare up to five variants. The comparison engines are extracted from all ten calculators by `node scripts/generate-compare.cjs` during deployment. The comparison shows key milestones. March of the Legions uses Lv. 6 Pass for Pass 5, Lv. 7 Pass for Pass 6, and Large Civitas Lv. 4 for Pass 7. Export PNG, CSV or print/PDF.
 
 ## First chapter objective
 
@@ -39,3 +39,7 @@ Warriors Unbound v1.3.73 audit: original schema 411 and English localization re-
 ## Storm of Stratagems
 
 Normal, schema 412 (`kingdom_evolution_LostLand`), 28 chronicles, 28 reward groups, 61 reward entries. [Reference sheet](https://docs.google.com/spreadsheets/d/1lu2o8093wb8kjimYH9DL9i6LqVhaEfC-s4ydlfUFYw4/edit) checked at 56 chapter boundaries and 13 milestones. Native first objective 20 forts (RequireCN override), Siege the Land adjustable 0–24h (native cap), default 30 min. Original artwork: `assets/img_ServerBanner13.webp`, `assets/KVKChooseScriptBG12.webp` (original bytes verified and embedded in HTML). See `data/storm-of-stratagems-native.json`.
+
+## Keener Blades
+
+Normal schema 416 (`LostLand_Map_16_2_v2`): 29 native chapters, 29 reward groups, 55 entries, 8 item mappings. 31 dated unlocks checked against the [reference calendar](https://docs.google.com/spreadsheets/d/1WekoJiKHrHJmoPUNFHN2eEeqEw9q1jAAfnqk2Lj8rEw/edit), with native names retained for disagreements. First Steps 20 forts; Siege the Land native 100 flags, adjustable 0–48h. Required artwork: `assets/img_ServerBanner16.webp`, `assets/KVKChooseScriptBG16.webp` (pending upload). See `data/keener-blades-native.json` for native localization keys and source distinctions.
