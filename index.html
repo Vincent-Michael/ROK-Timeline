@@ -91,7 +91,7 @@ header.kvk-banner-header.site-home{background:linear-gradient(115deg,#172e4b,#28
 <main><h2>Select your KvK story</h2><p class="muted">Choose a story to open its own timeline calculator. All dates and times use UTC.</p>
 <p class="registration-note">In-game schedule confirmed: March of the Legions Early Access runs 11 Dec 2026–30 Jan 2027. Heroic Anthem, Tides of War and regular March of the Legions run 25 Dec 2026–13 Feb 2027. Registration dates (7 / 14 Dec) remain planned and are not confirmed by the screenshots.</p><div class="tools"><h3>Available timelines</h3><input class="search" id="search" type="search" placeholder="Search KvK stories…" aria-label="Search KvK stories"></div><div id="available" class="grid"></div>
 <section class="section"><div class="tools"><h3>More KvK stories</h3><span class="muted">Not yet available</span></div><div id="planned" class="grid"></div></section><p id="empty" class="empty" hidden>No matching KvK stories.</p>
-<noscript><p><a href="./march-of-the-legions.html">Open March of the Legions (S22)</a> · <a href="./heroic-anthem.html">Open Heroic Anthem</a></p></noscript>
+<noscript><p><a href="./march-of-the-legions.html">Open March of the Legions (S22)</a> · <a href="./heroic-anthem.html">Open Heroic Anthem</a> · <a href="./tides-of-war.html">Open Tides of War</a></p></noscript>
 <footer>RoK Timeline · Made by Vinc69cmAløT#1689</footer></main>
 <script>
 // Add an independent HTML calculator and its route here when its own data is ready.
@@ -103,7 +103,7 @@ const stories=[
 {id:'king-of-the-nile',title:'King of the Nile'},
 {id:'king-of-all-britain',title:'King of All Britain'},
 {id:'siege-of-orleans',title:'Siege of Orléans'},
-{id:'tides-of-war',title:'Tides of War',sub:'Fixed Pass Opening · Full Chronicle durations',registrations:[{date:'2026-12-14',label:'Fixed Pass Opening',status:'Expected',kvkStart:'2026-12-25',kvkEnd:'2027-02-13',kvkConfirmed:true,hint:'In-game confirmed: Chronicle chapters cannot end early. Passes first open 13 hours after the corresponding chapter ends. Full timeline data not integrated yet.'}]},
+{id:'tides-of-war',title:'Tides of War',sub:'Normal / Fixed Pass Opening · 26 Chronicles · Tides',route:'./tides-of-war.html',registrations:[{date:'2026-12-14',label:'Fixed Pass Opening',status:'Expected',kvkStart:'2026-12-25',kvkEnd:'2027-02-13',kvkConfirmed:true,hint:'Fixed rule confirmed: chapters cannot end early; passes open 13 hours after the corresponding chapter ends. Timings projected from normal reference; exact S14 game-table rows unverified.',params:{reg:'2026-12-14',start:'2026-12-25T00:00',schema:'fixed',locked:'false',view:'calendar',week:'0',allWeeks:'true'}}]},
 {id:'song-of-troy',title:'Song of Troy'},
 {id:'warriors-unbound',title:'Warriors Unbound'},
 {id:'storm-of-stratagems',title:'Storm of Stratagems'},
