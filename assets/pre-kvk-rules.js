@@ -17,7 +17,6 @@ const css=document.createElement("style");css.textContent=`
 #preKvkRulesDialog td:last-child,#preKvkRulesDialog th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 #preKvkRulesDialog summary{cursor:pointer;font-weight:700;padding:8px 0}
 #preKvkRulesDialog p{margin:8px 0}
-#preKvkRulesDialog .source-note{font-size:12px;color:var(--muted,#a9b5c6)}
 @media(max-width:700px){#preKvkRulesButton{align-self:flex-end}#preKvkRulesDialog .pre-rules-body{padding:0 10px 12px}}
 
 #preKvkRulesDialog .reward-list{display:grid;gap:6px;margin:6px 0 12px}
@@ -65,7 +64,6 @@ table(b,["Variant","Individual","Camp / Kingdom"],[["Standard","10,000","50,000"
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
-const note=e("p","Sources: lc_kingdomwar_update.dat (EVENT_EVE_*), lc_store(1).dat, exceldata_1114.bin (items_items, box_Box_gacha, box_Gacha_content). Icons and rarity backgrounds: Icons.zip and supplied original material sprites; mapped by items_items.PIC/BG. Material type labels are identified by class and sprite appearance. Timeline phase order remains unchanged.");note.className="source-note";body.append(note);
 button.onclick=()=>{if(!dialog.open)dialog.showModal()};dialog.querySelector(".pre-rules-close").onclick=()=>dialog.close();
 dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
 })();
