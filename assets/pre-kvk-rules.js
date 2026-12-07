@@ -22,7 +22,8 @@ const css=document.createElement("style");css.textContent=`
 
 #preKvkRulesDialog .reward-list{display:grid;gap:6px;margin:6px 0 12px}
 #preKvkRulesDialog .reward-row{display:flex;align-items:center;gap:11px;padding:7px 10px;border:1px solid var(--line,#526276);border-radius:8px;min-width:0;background:var(--bg,#101a27)}
-#preKvkRulesDialog .reward-icon{position:relative;width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:6px}
+#preKvkRulesDialog .reward-icon{position:relative;width:48px;height:48px;flex:0 0 48px;overflow:hidden;border-radius:7px;isolation:isolate;box-shadow:0 1px 3px #0009}
+#preKvkRulesDialog .reward-icon::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;box-sizing:border-box;border:3px solid #e6a51a;border-top-color:#ffe77a;border-left-color:#ffd34c;border-right-color:#bd790c;border-bottom-color:#a66a08;border-radius:7px;box-shadow:inset 0 0 0 1px #fff0a1,inset 0 0 3px 2px #70420799,inset 0 1px 1px #fff4bb}
 #preKvkRulesDialog .reward-sprite{position:absolute;inset:0;background-image:url("./assets/pre-kvk-reward-icons.webp?v=1.3.110");background-size:800% 500%;background-repeat:no-repeat}
 #preKvkRulesDialog .reward-sprite.item{inset:4px}
 #preKvkRulesDialog .reward-info{flex:1;min-width:0;line-height:1.3}
