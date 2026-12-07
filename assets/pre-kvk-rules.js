@@ -32,6 +32,18 @@ const css=document.createElement("style");css.textContent=`
 [data-theme="light"] #preKvkRulesDialog .reward-rate{color:#805b1a}
 #preKvkRulesDialog .reward-heading{display:flex;align-items:center;gap:10px}
 @media(max-width:420px){#preKvkRulesDialog .reward-row{gap:7px;padding:6px}#preKvkRulesDialog .reward-icon{width:42px;height:42px;flex-basis:42px}#preKvkRulesDialog .reward-rate{font-size:12px}}
+
+#preKvkRulesDialog .pre-rules-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;z-index:5}
+#preKvkRulesDialog .pre-rules-tabs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#preKvkRulesDialog .pre-rules-tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:62px;padding:7px 4px;box-sizing:border-box;border:1px solid var(--line,#526276);border-radius:8px;background:var(--bg,#101a27);color:var(--ink,#e8eef8);text-align:center;white-space:normal;line-height:1.2;font-size:12px;cursor:pointer}
+#preKvkRulesDialog .pre-rules-tab .stage-label{font-size:10px;font-weight:600;opacity:.85}
+#preKvkRulesDialog .pre-rules-tab .stage-name{font-weight:750;overflow-wrap:anywhere}
+#preKvkRulesDialog .pre-rules-tab[aria-selected="true"]{border-color:#dfb767;box-shadow:inset 0 0 0 1px #dfb767;background:#344052;color:#ffe1a0}
+[data-theme="light"] #preKvkRulesDialog .pre-rules-tab[aria-selected="true"]{background:#fff0ce;color:#67470e;border-color:#a97928;box-shadow:inset 0 0 0 1px #a97928}
+#preKvkRulesDialog .pre-rules-tab:focus-visible{outline:2px solid #dfb767;outline-offset:2px}
+#preKvkRulesDialog .pre-rules-section[hidden]{display:none!important}
+#preKvkRulesDialog .pre-rules-section h3:first-child{margin-top:0}
+@media(max-width:560px){#preKvkRulesDialog .pre-rules-head{padding:10px;gap:8px}#preKvkRulesDialog h2{font-size:16px}#preKvkRulesDialog .pre-rules-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#preKvkRulesDialog .pre-rules-tab{min-height:50px}}
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
 const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
@@ -64,6 +76,12 @@ table(b,["Variant","Individual","Camp / Kingdom"],[["Standard","10,000","50,000"
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
-button.onclick=()=>{if(!dialog.open)dialog.showModal()};dialog.querySelector(".pre-rules-close").onclick=()=>dialog.close();
+
+const panels=[a,b,c,d],tabNames=[["Stage 1","The Lost Secret"],["Stage 2","Clash of Civilizations"],["Stage 3","Prepare For Battle"],["","Rankings & Rewards"]];
+const tabs=e("div");tabs.className="pre-rules-tabs";tabs.setAttribute("role","tablist");tabs.setAttribute("aria-label","Eve of the Crusade stages");dialog.querySelector(".pre-rules-head").append(tabs);
+const tabButtons=tabNames.map(([label,name],i)=>{const t=e("button");t.type="button";t.className="pre-rules-tab";t.id="preKvkTab"+i;t.setAttribute("role","tab");t.setAttribute("aria-controls","preKvkPanel"+i);if(label){const l=e("span",label);l.className="stage-label";t.append(l)}const n=e("span",name);n.className="stage-name";t.append(n);panels[i].id="preKvkPanel"+i;panels[i].setAttribute("role","tabpanel");panels[i].setAttribute("aria-labelledby",t.id);tabs.append(t);t.addEventListener("click",()=>selectTab(i));t.addEventListener("keydown",ev=>{let next;if(ev.key==="ArrowRight")next=(i+1)%panels.length;else if(ev.key==="ArrowLeft")next=(i+panels.length-1)%panels.length;else if(ev.key==="Home")next=0;else if(ev.key==="End")next=panels.length-1;else return;ev.preventDefault();selectTab(next);tabButtons[next].focus()});return t});
+function selectTab(index){panels.forEach((p,i)=>{const active=i===index;p.hidden=!active;tabButtons[i].setAttribute("aria-selected",String(active));tabButtons[i].tabIndex=active?0:-1});dialog.scrollTop=0}
+selectTab(0);
+button.onclick=()=>{if(!dialog.open){selectTab(0);dialog.showModal()}};dialog.querySelector(".pre-rules-close").onclick=()=>dialog.close();
 dialog.addEventListener("click",ev=>{if(ev.target===dialog){const r=dialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)dialog.close()}});
 })();
