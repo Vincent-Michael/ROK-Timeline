@@ -3,7 +3,7 @@ Sources: lc_kingdomwar_update.dat, lc_store(1).dat, exceldata_1114.bin
 XLSC MD5 42fa896a844ac797250f0cf7c7d99840. */
 (()=>{"use strict";
 const compareProvider=typeof window.rokCompareTrainingTimelines==="function"?window.rokCompareTrainingTimelines:null;
-const bar=compareProvider?document.querySelector("#preKvkPanel .heading"):document.getElementById("preEventDates");if(!bar)return;
+const bar=compareProvider?document.querySelector("#registrationPanel .heading"):document.getElementById("preEventDates");if(!bar)return;
 const css=document.createElement("style");css.textContent=`
 #preKvkRulesButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
 #preKvkRulesDialog{width:min(760px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:0;box-sizing:border-box}
@@ -90,8 +90,6 @@ const prepCss=document.createElement("style");prepCss.textContent=`
 #preKvkPrepDialog .prep-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 #preKvkPrepDialog .prep-dates .prep-stage:last-child{border-color:#b08b49}
 #preKvkPrepDialog .prep-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#preKvkPrepDialog .prep-timeline-picker{display:grid;gap:5px;margin:14px 0 0;font-size:13px;font-weight:650;color:var(--muted,#a9b5c6)}
-#preKvkPrepDialog .prep-timeline-picker select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line,#526276);border-radius:8px;background:var(--bg,#101a27);color:var(--ink,#e8eef8);font:inherit}
 
 #preKvkPrepDialog #prepExportPng{font-weight:750;border-color:#ad8749}
 #preKvkPrepDialog table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line,#526276);border-radius:10px;overflow:hidden;font-size:14px}
@@ -118,17 +116,16 @@ const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id=
 const prepDialog=document.createElement("dialog");prepDialog.id="preKvkPrepDialog";prepDialog.className="no-print";prepDialog.setAttribute("aria-labelledby","preKvkPrepTitle");
 prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><div class="prep-actions"><button type="button" id="prepExportPng">Export PNG</button><button type="button" class="prep-close">Close</button></div></div><div class="prep-dates"><div class="prep-stage">KvK Registration (UTC)<strong id="prepRegistration">—</strong></div><div class="prep-stage">KvK Start (UTC)<strong id="prepKvkStart">—</strong></div><div class="prep-stage">Stage 3 · Troop Training (UTC)<strong id="prepStageStart">—</strong></div></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table>';
 document.body.append(prepDialog);
-let prepSelect=null,prepCompareItems=[];
-if(compareProvider){const label=document.createElement("label");label.className="prep-timeline-picker";label.textContent="Select Timeline";prepSelect=document.createElement("select");prepSelect.id="prepCompareTimeline";label.append(prepSelect);prepDialog.querySelector(".prep-dates").before(label)}
-function prepSelected(){return prepCompareItems.find(item=>item.id===prepSelect?.value)}
-function syncPrepCompare(){if(!compareProvider)return;const previous=prepSelect.value;prepCompareItems=compareProvider().filter(item=>[item.reg,item.base,item.start].every(Number.isFinite));prepSelect.replaceChildren();for(const item of prepCompareItems){const opt=document.createElement("option");opt.value=item.id;opt.textContent=item.label;prepSelect.append(opt)}if(prepCompareItems.some(item=>item.id===previous))prepSelect.value=previous;prepSelect.disabled=prepCompareItems.length===0;prepBtn.disabled=prepCompareItems.length===0}
+function prepSelected(){return compareProvider?compareProvider():null}
+function syncPrepCompare(){if(!compareProvider)return;const item=prepSelected();prepBtn.disabled=!item||![item.reg,item.base,item.start].every(Number.isFinite)}
+if(compareProvider){const card=prepDialog.querySelector("#prepKvkStart").parentElement;card.firstChild.textContent="KvK Start · Normal (UTC)";}
 const prepSpeed=prepDialog.querySelector("#prepTrainingSpeed"),prepRows=prepDialog.querySelector("#prepTrainingRows"),prepStage=prepDialog.querySelector("#prepStageStart");
 const prepStages=document.getElementById("preEventStages");
 function prepRangeStart(index){const range=prepStages?.querySelectorAll(".pre-event-stage")[index]?.querySelector("span")?.title;return Date.parse((range||"").split(" – ")[0])}
 function prepStart(){return compareProvider?(prepSelected()?.start??NaN):prepRangeStart(2)}
 function prepReg(){if(compareProvider)return prepSelected()?.reg??NaN;const val=(document.getElementById("registration")||document.getElementById("reg"))?.value;return val?Date.parse(val+"T00:00:00Z"):NaN}
 function prepKvkStart(){if(compareProvider)return prepSelected()?.base??NaN;const val=document.getElementById("start")?.value;return val?Date.parse(val+"Z"):NaN}
-function prepStoryTitle(){if(compareProvider)return prepSelected()?.label||"Compare Timelines";const field=document.getElementById("timelineTitle")||document.getElementById("title");return field?.value?.trim()||field?.placeholder||document.title.split(" · ")[0]}
+function prepStoryTitle(){if(compareProvider)return "Normal KvK Schedule";const field=document.getElementById("timelineTitle")||document.getElementById("title");return field?.value?.trim()||field?.placeholder||document.title.split(" · ")[0]}
 function prepCurrentSpeed(){return Math.max(0,Math.min(10000,Number(prepSpeed.value)||0))}
 function prepSeconds(n,base,speed){return Math.ceil(n*base/(1+speed/100))}
 function prepDateLabel(ms,withTime=true){return Number.isFinite(ms)?(withTime?prepDateParts(ms).join(" · "):prepDateParts(ms)[0]):"—"}
@@ -151,7 +148,7 @@ function prepExport(){
     rect(0,0,W,H,C.bg);rect(0,0,W,7,C.gold);
     txt("Pre-KvK Training Preparation",36,49,36,750,C.ink,"left",W-72);
     txt(prepStoryTitle(),36,91,23,600,C.gold,"left",W-72);
-    const dateCards=[["KvK Registration (UTC)",[prepDateParts(reg)[0]]],["KvK Start (UTC)",prepDateParts(kvk)],["Stage 3 · Troop Training (UTC)",prepDateParts(start)]];
+    const dateCards=[["KvK Registration (UTC)",[prepDateParts(reg)[0]]],[compareProvider?"KvK Start · Normal (UTC)":"KvK Start (UTC)",prepDateParts(kvk)],["Stage 3 · Troop Training (UTC)",prepDateParts(start)]];
     const cardW=(W-72-24)/3;
     dateCards.forEach(([label,value],i)=>{const x=36+i*(cardW+12);rect(x,115,cardW,99,C.panel,i===2?C.gold:C.line);txt(label,x+15,137,17,600,C.muted,"left",cardW-30);txt(value[0],x+15,165,24,750,C.ink,"left",cardW-30);if(value[1])txt(value[1],x+15,192,19,650,C.muted,"left",cardW-30)});
     txt("Training Speed: "+speed+"%",36,244,23,700,C.gold);
@@ -170,7 +167,7 @@ function prepExport(){
 prepDialog.querySelector("#prepExportPng").addEventListener("click",prepExport);
 
 prepBtn.addEventListener("click",()=>{syncPrepCompare();if(prepBtn.disabled)return;renderPrep();if(!prepDialog.open)prepDialog.showModal()});
-if(compareProvider){prepSelect.addEventListener("change",renderPrep);window.addEventListener("rok:compare-training-change",()=>{syncPrepCompare();if(prepDialog.open)renderPrep()});syncPrepCompare()}
+if(compareProvider){window.addEventListener("rok:compare-training-change",()=>{syncPrepCompare();if(prepDialog.open)renderPrep()});syncPrepCompare()}
 prepDialog.querySelector(".prep-close").onclick=()=>prepDialog.close();
 prepDialog.querySelector("#prepResetSpeed").onclick=()=>{prepSpeed.value="100";renderPrep()};
 prepSpeed.addEventListener("input",renderPrep);prepSpeed.addEventListener("change",()=>{prepSpeed.value=String(Math.max(0,Math.min(10000,Number(prepSpeed.value)||0)));renderPrep()});
