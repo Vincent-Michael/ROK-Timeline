@@ -104,24 +104,25 @@ const note=e("details");note.className="reward-note";note.append(e("summary","Ab
 const b=section("2. Marauder Encampments · Clash of Civilizations",["Encampments must be defeated by rallies. Each participant receives the same individual crusade points. Each destroyed encampment also earns camp or kingdom points.","All rally participants receive rewards. Troops that deal more damage receive greater rewards."]);
 table(b,["Variant","Individual","Camp / Kingdom"],[["Standard","10,000","50,000"],["Speedup variant","20,000","100,000"]]);b.append(e("p","Both configurations exist in the game files; story-specific assignment is not confirmed."));
 
-// Stage 2: XLSC barbarian_Barbarian IDs 199/200 (Type 16), Display 30506/30511;
-// rewards_Rewards display amounts, items_items, and box_Box_gacha / box_Gacha_content 7006.
-// These are client reward previews, not guaranteed server-side damage-reward payouts.
+// Stage 2 milestone rewards: November 2026 reference supplied by user.
+// Not yet independently matched to live-server event configuration in original files.
 const stage2Cards=e("div");stage2Cards.className="reward-cards";b.append(stage2Cards);
-const rallyCard=e("div");rallyCard.className="reward-card";stage2Cards.append(rallyCard);
-rallyCard.append(rewardCardHeader("div","Marauder Encampment Rewards","Potential rewards per successful rally","47","BGOrange"));
-rallyCard.append(e("p","Actual rewards depend on your damage contribution. These are the reward previews configured in the game data."));
-const rallyTable=e("div");rallyTable.className="reward-pools";rallyCard.append(rallyTable);
-const rallyPreview=[
-["Standard Encampment","150 AP",[["Gems","20"],["Golden Key","1"],["Silver Key","1"],["Tome of Knowledge (1,000 XP)","33"],["Random Resource Chest","43"],["5-Minute Speedup","3 (15 min)"]]],
-["High-Level Encampment","300 AP",[["Crystals","2,500"],["Gems","100"],["Golden Key","1"],["Tome of Knowledge (1,000 XP)","90"],["Random Resource Chest","120"],["5-Minute Speedup","14 (70 min)"]]]
-];
-for(const [title,ap,values] of rallyPreview){const fold=e("details"),sum=e("summary"),label=e("span",title),count=e("span",ap),arrow=e("span");fold.className="reward-pool";label.className="reward-pool-title";count.className="reward-pool-count";arrow.className="reward-chevron";arrow.setAttribute("aria-hidden","true");sum.append(label,count,arrow);fold.append(sum);table(fold,["Potential reward","Preview quantity"],values);rallyTable.append(fold)}
-const resourceFold=e("details");resourceFold.className="reward-pool";const resourceSummary=e("summary"),resourceTitle=e("span","Random Resource Chest"),resourceCount=e("span","4 items"),resourceArrow=e("span");resourceTitle.className="reward-pool-title";resourceCount.className="reward-pool-count";resourceArrow.className="reward-chevron";resourceArrow.setAttribute("aria-hidden","true");resourceSummary.append(rewardIcon("23","BGBlue"),resourceTitle,resourceCount,resourceArrow);resourceFold.append(resourceSummary);
-table(resourceFold,["Reward per chest","Drop rate"],[["10,000 Food",rate(10,32)],["10,000 Wood",rate(10,32)],["7,500 Stone",rate(10,32)],["5,000 Gold",rate(2,32)]]);rallyTable.append(resourceFold);
 const milestoneCard=e("div");milestoneCard.className="reward-card";stage2Cards.append(milestoneCard);
-milestoneCard.append(rewardCardHeader("div","Individual Stage Rewards","Milestone chests","47","BGOrange"));milestoneCard.append(e("p","Earn individual crusade points to unlock milestone rewards. Current chest contents and thresholds are not confirmed for each story."));
-const historical=e("details");historical.className="reward-note";historical.append(e("summary","Historical milestone reference"));table(historical,["Tier","Individual points"],[16000,30000,50000,90000,240000,450000,750000,1200000,1950000,3000000].map((p,i)=>[i+1,p.toLocaleString("en-US")]));const source=e("a","Source: Rise of Kingdoms Wiki (historical event)");source.href="https://riseofkingdoms.fandom.com/wiki/Lost_Kingdom/Eve_of_the_Crusade/Clash_of_Civilizations";source.target="_blank";source.rel="noopener noreferrer";historical.append(source);milestoneCard.append(historical);
+milestoneCard.append(rewardCardHeader("div","Encampment Stage Rewards","Individual crusade points · 7 milestones","47","BGOrange"));
+milestoneCard.append(e("p","Earn individual crusade points to unlock these rewards."));
+const milestoneRows=[
+["10,000",["250,000 Food","250,000 Wood","10-Minute Building Speedup ×1"]],
+["20,000",["300,000 Food","300,000 Wood","225,000 Stone","100,000 Gold"]],
+["50,000",["60-Minute Speedups ×2 each (4 types)"]],
+["100,000",["600,000 Food","600,000 Wood","450,000 Stone","200,000 Gold"]],
+["200,000",["60-Minute Speedups ×3 each (4 types)"]],
+["300,000",["1,050,000 Food","1,050,000 Wood","787,500 Stone","350,000 Gold"]],
+["400,000",["500 Gems","Reward Chest ×1","3-Hour Speedup ×1"]]
+];
+const milestoneList=e("div");milestoneList.className="reward-pools";milestoneCard.append(milestoneList);
+for(const [points,rewards] of milestoneRows){const row=e("div"),head=e("div"),label=e("strong",points+" points"),items=e("div");row.className="reward-pool";row.style.padding="10px";head.className="reward-card-header";head.append(label);label.style.color="inherit";items.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px";for(const reward of rewards){const chip=e("span",reward);chip.style.cssText="padding:5px 8px;border:1px solid var(--line,#526276);border-radius:6px;font-size:12px;background:var(--bg,#101a27)";items.append(chip)}row.append(head,items);milestoneList.append(row)}
+const totals=e("details");totals.className="reward-pool";const totalHead=e("summary"),totalTitle=e("span","Total Stage Rewards"),totalArrow=e("span");totalTitle.className="reward-pool-title";totalArrow.className="reward-chevron";totalArrow.setAttribute("aria-hidden","true");totalHead.append(totalTitle,totalArrow);totals.append(totalHead);table(totals,["Reward","Total"],[["Food","2,200,000"],["Wood","2,200,000"],["Stone","1,462,500"],["Gold","650,000"],["Speedups (all types)","23h 10m"],["Gems","500"],["Reward Chest","1"]]);milestoneList.append(totals);
+const stage2Note=e("details");stage2Note.className="reward-note";stage2Note.append(e("summary","About these rewards"),e("p","Milestones and quantities are based on the November 2026 reference guide. The active event reward mapping, specific chest name and speedup types have not been independently confirmed in the original game files. Rewards may differ by story."));milestoneCard.append(stage2Note);
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
