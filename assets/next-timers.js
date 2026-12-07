@@ -7,6 +7,7 @@ const grid=document.getElementById("metrics"),pre=document.getElementById("preEv
 if(!grid||!pre)return;
 const style=document.createElement("style");
 style.textContent=`
+#metrics>.live-next-timer[hidden]{display:none!important}
 #metrics>.live-next-timer{min-width:0;border-color:#ac8b4e;box-sizing:border-box}
 #metrics>.live-next-timer .muted{color:#ffda91;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #metrics>.live-next-timer b{color:#ffda91;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(12px,1.5vw,20px)}
@@ -24,10 +25,13 @@ const preCard=card("Next Pre-KvK"),mainCard=card("Next Event");
 let preItems=[],mainItems=[];
 function setText(node,value){if(node.textContent!==value)node.textContent=value;}
 function paint(c,items,now){
- const next=nextItem(items,now),label=c.prefix+(next?" · "+next.name:"");
+ const next=nextItem(items,now);
+ c.node.hidden=!next;
+ if(!next)return;
+ const label=c.prefix+" · "+next.name;
  setText(c.label,label);c.label.title=label;
- setText(c.value,next?countdown(next.ms-now):items.length?"Completed":"—");
- c.node.title=next?label+" — "+new Date(next.ms).toISOString().replace("T"," ").replace(".000Z"," UTC"):label;
+ setText(c.value,countdown(next.ms-now));
+ c.node.title=label+" — "+new Date(next.ms).toISOString().replace("T"," ").replace(".000Z"," UTC");
 }
 function tick(){const now=Date.now();paint(preCard,preItems,now);paint(mainCard,mainItems,now);}
 const observer=new MutationObserver(refresh);
