@@ -85,6 +85,11 @@ const prepCss=document.createElement("style");prepCss.textContent=`
 #preKvkPrepDialog input{width:88px;padding:7px;border:1px solid var(--line,#526276);border-radius:6px;color:var(--ink,#e8eef8);background:var(--bg,#101a27)}
 #preKvkPrepDialog .prep-stage{margin:14px 0;padding:12px;border:1px solid var(--line,#526276);border-radius:8px;background:var(--bg,#101a27);font-size:13px}
 #preKvkPrepDialog .prep-stage strong{display:block;font-size:17px;margin-top:3px}
+#preKvkPrepDialog .prep-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+#preKvkPrepDialog .prep-dates .prep-stage{margin:0;min-width:0;overflow-wrap:anywhere}
+#preKvkPrepDialog .prep-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#preKvkPrepDialog #prepExportPng{font-weight:750;border-color:#ad8749}
+@media(max-width:520px){#preKvkPrepDialog .prep-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#preKvkPrepDialog .prep-dates .prep-stage:last-child{grid-column:1/-1}#preKvkPrepDialog .prep-stage{padding:9px;font-size:11px}#preKvkPrepDialog .prep-stage strong{font-size:13px}}
 #preKvkPrepDialog table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
 #preKvkPrepDialog th,#preKvkPrepDialog td{padding:10px 6px;border-bottom:1px solid var(--line,#526276);text-align:center;vertical-align:middle;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #preKvkPrepDialog th:first-child{width:13%}
@@ -97,15 +102,56 @@ const prepCss=document.createElement("style");prepCss.textContent=`
 `;document.head.append(prepCss);
 const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id="preKvkPrepButton";prepBtn.className="no-print";prepBtn.textContent="Training Prep";bar.insertBefore(prepBtn,button);
 const prepDialog=document.createElement("dialog");prepDialog.id="preKvkPrepDialog";prepDialog.className="no-print";prepDialog.setAttribute("aria-labelledby","preKvkPrepTitle");
-prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><button type="button" class="prep-close">Close</button></div><div class="prep-stage">Stage 3 · Troop Training · starts (UTC)<strong id="prepStageStart">—</strong></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table><p class="prep-note">Start dates (UTC) are calculated to finish at the opening of Stage 3. Collect troops only after the stage begins. Times are per training queue, not split across buildings. Base time: T5 120s, T4 80s (client table training_Training, schema 0); upgrade estimated as the 40s difference. Verify the actual in-game queue timer and available training capacity before starting.</p>';
+prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><div class="prep-actions"><button type="button" id="prepExportPng">Export PNG</button><button type="button" class="prep-close">Close</button></div></div><div class="prep-dates"><div class="prep-stage">KvK Registration (UTC)<strong id="prepRegistration">—</strong></div><div class="prep-stage">KvK Start (UTC)<strong id="prepKvkStart">—</strong></div><div class="prep-stage">Stage 3 · Troop Training (UTC)<strong id="prepStageStart">—</strong></div></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table><p class="prep-note">Start dates (UTC) are calculated to finish at the opening of Stage 3. Collect troops only after the stage begins. Times are per training queue, not split across buildings. Base time: T5 120s, T4 80s (client table training_Training, schema 0); upgrade estimated as the 40s difference. Verify the actual in-game queue timer and available training capacity before starting.</p>';
 document.body.append(prepDialog);
 const prepSpeed=prepDialog.querySelector("#prepTrainingSpeed"),prepRows=prepDialog.querySelector("#prepTrainingRows"),prepStage=prepDialog.querySelector("#prepStageStart");
 const prepStages=document.getElementById("preEventStages");
-function prepStart(){const range=prepStages?.querySelectorAll(".pre-event-stage")[2]?.querySelector("span")?.title;return Date.parse((range||"").split(" – ")[0])}
+function prepRangeStart(index){const range=prepStages?.querySelectorAll(".pre-event-stage")[index]?.querySelector("span")?.title;return Date.parse((range||"").split(" – ")[0])}
+function prepStart(){return prepRangeStart(2)}
+function prepReg(){const val=(document.getElementById("registration")||document.getElementById("reg"))?.value;return val?Date.parse(val+"T00:00:00Z"):NaN}
+function prepKvkStart(){const val=document.getElementById("start")?.value;return val?Date.parse(val+"Z"):NaN}
+function prepStoryTitle(){const field=document.getElementById("timelineTitle")||document.getElementById("title");return field?.value?.trim()||field?.placeholder||document.title.split(" · ")[0]}
+function prepCurrentSpeed(){return Math.max(0,Math.min(10000,Number(prepSpeed.value)||0))}
+function prepSeconds(n,base,speed){return Math.ceil(n*base/(1+speed/100))}
+function prepDateLabel(ms,withTime=true){return Number.isFinite(ms)?(withTime?prepDateParts(ms).join(" · "):prepDateParts(ms)[0]):"—"}
 const prepDateFmt=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
 function prepDateParts(ms){const d=new Date(ms);return [prepDateFmt.format(d),d.toISOString().slice(11,19)+" UTC"]}
 function prepDuration(seconds){const d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
-function renderPrep(){const start=prepStart(),speed=Math.max(0,Math.min(10000,Number(prepSpeed.value)||0));prepStage.textContent=Number.isFinite(start)?prepDateParts(start).join(" · "):"Enter a valid timeline date";prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");th.textContent=n/1000+"K";tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=Math.ceil(n*base/(1+speed/100));if(Number.isFinite(start)){for(const part of prepDateParts(start-seconds*1000)){const line=document.createElement("strong");line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
+function renderPrep(){const start=prepStart(),speed=prepCurrentSpeed();prepDialog.querySelector("#prepRegistration").textContent=prepDateLabel(prepReg(),false);prepDialog.querySelector("#prepKvkStart").textContent=prepDateLabel(prepKvkStart());prepDialog.querySelector("#prepExportPng").disabled=![prepReg(),prepKvkStart(),start].every(Number.isFinite);prepStage.textContent=Number.isFinite(start)?prepDateParts(start).join(" · "):"Enter a valid timeline date";prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");th.textContent=n/1000+"K";tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=prepSeconds(n,base,speed);if(Number.isFinite(start)){for(const part of prepDateParts(start-seconds*1000)){const line=document.createElement("strong");line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
+
+function prepExport(){
+  const start=prepStart(),reg=prepReg(),kvk=prepKvkStart(),speed=prepCurrentSpeed();
+  if(![start,reg,kvk].every(Number.isFinite))return;
+  const btn=prepDialog.querySelector("#prepExportPng");btn.disabled=true;
+  const canvas=document.createElement("canvas"),W=1500,H=830,SCALE=2;canvas.width=W*SCALE;canvas.height=H*SCALE;
+  try{
+    const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");ctx.scale(SCALE,SCALE);
+    const C={bg:"#101923",panel:"#1b2939",cell:"#152231",line:"#43556a",gold:"#dfb767",ink:"#eef3fa",muted:"#aebed0"};
+    function rect(x,y,w,h,fill,stroke){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1)}}
+    function txt(value,x,y,size=22,weight=500,color=C.ink,align="left",maxWidth){ctx.font=weight+" "+size+"px system-ui, sans-serif";ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;if(maxWidth)ctx.fillText(String(value),x,y,maxWidth);else ctx.fillText(String(value),x,y)}
+    rect(0,0,W,H,C.bg);rect(0,0,W,7,C.gold);
+    txt("Pre-KvK Training Preparation",36,49,36,750,C.ink,"left",W-72);
+    txt(prepStoryTitle(),36,91,23,600,C.gold,"left",W-72);
+    const dateCards=[["KvK Registration (UTC)",prepDateParts(reg)[0]],["KvK Start (UTC)",prepDateLabel(kvk)],["Stage 3 · Troop Training (UTC)",prepDateLabel(start)]];
+    const cardW=(W-72-24)/3;
+    dateCards.forEach(([label,value],i)=>{const x=36+i*(cardW+12);rect(x,120,cardW,89,C.panel,C.line);txt(label,x+15,145,17,600,C.muted,"left",cardW-30);txt(value,x+15,180,22,750,C.ink,"left",cardW-30)});
+    txt("Training Speed: "+speed+"%",36,244,23,700,C.gold);
+    txt("All start dates and times in UTC",W-36,244,19,500,C.muted,"right");
+    const x0=36,y0=273,width=W-72,first=170,other=(width-first)/3,head=54,rowH=121;
+    const columns=[first,other,other,other],labels=["Troops","T5","T4","T4 → T5"];
+    let x=x0;columns.forEach((w,i)=>{rect(x,y0,w,head,C.panel,C.line);txt(labels[i],x+w/2,y0+head/2,24,750,C.gold,"center");x+=w});
+    [12000,22000,52000].forEach((n,i)=>{const y=y0+head+i*rowH;let xx=x0;rect(xx,y,first,rowH,C.panel,C.line);txt(n/1000+"K",xx+first/2,y+rowH/2,30,750,C.ink,"center");xx+=first;
+      [120,80,40].forEach(base=>{const sec=prepSeconds(n,base,speed),parts=prepDateParts(start-sec*1000);rect(xx,y,other,rowH,C.cell,C.line);txt(parts[0],xx+other/2,y+29,25,700,C.ink,"center");txt(parts[1],xx+other/2,y+62,25,750,C.gold,"center");txt(prepDuration(sec),xx+other/2,y+95,19,500,C.muted,"center");xx+=other})});
+    txt("Start training at the displayed time; collect only after Stage 3 begins.",36,719,19,600,C.ink,"left",W-72);
+    txt("Per queue · Base: T5 120s / T4 80s · Upgrade 40s estimated; verify in-game.",36,749,17,500,C.muted,"left",W-72);
+    rect(36,776,W-72,1,C.line);
+    txt("RoK Timeline Planer · Made by Vinc69cmAløT#1689",36,803,18,650,C.gold,"left",W-72);
+    const safeTitle=prepStoryTitle().replace(/[^a-zA-Z0-9_-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,75)||"RoK";
+    canvas.toBlob(blob=>{try{if(!blob)throw Error("PNG encoding failed");const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safeTitle+"_Training_Prep_"+new Date(reg).toISOString().slice(0,10)+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){alert("PNG export failed: "+err.message)}finally{canvas.width=canvas.height=1;renderPrep()}},"image/png");
+  }catch(err){canvas.width=canvas.height=1;renderPrep();alert("PNG export failed: "+err.message)}
+}
+prepDialog.querySelector("#prepExportPng").addEventListener("click",prepExport);
+
 prepBtn.addEventListener("click",()=>{renderPrep();if(!prepDialog.open)prepDialog.showModal()});
 prepDialog.querySelector(".prep-close").onclick=()=>prepDialog.close();
 prepDialog.querySelector("#prepResetSpeed").onclick=()=>{prepSpeed.value="100";renderPrep()};
