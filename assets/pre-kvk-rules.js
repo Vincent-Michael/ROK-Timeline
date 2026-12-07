@@ -76,28 +76,38 @@ const button=document.createElement("button");button.id="preKvkRulesButton";butt
 
 const prepCss=document.createElement("style");prepCss.textContent=`
 #preKvkPrepButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
-#preKvkPrepDialog{width:min(780px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:16px;box-sizing:border-box}
+#preKvkPrepDialog{width:min(920px,calc(100% - 24px));max-height:88dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:14px;padding:18px;box-sizing:border-box}
 #preKvkPrepDialog::backdrop{background:#0009}
 #preKvkPrepDialog .prep-head,#preKvkPrepDialog .prep-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-#preKvkPrepDialog h2{margin:0;font-size:19px;color:inherit}
-#preKvkPrepDialog .prep-controls{margin:12px 0}
-#preKvkPrepDialog .prep-controls label{display:flex;align-items:center;gap:8px;font-size:13px}
-#preKvkPrepDialog input{width:88px;padding:7px;border:1px solid var(--line,#526276);border-radius:6px;color:var(--ink,#e8eef8);background:var(--bg,#101a27)}
-#preKvkPrepDialog .prep-stage{margin:14px 0;padding:12px;border:1px solid var(--line,#526276);border-radius:8px;background:var(--bg,#101a27);font-size:13px}
-#preKvkPrepDialog .prep-stage strong{display:block;font-size:17px;margin-top:3px}
-#preKvkPrepDialog .prep-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
-#preKvkPrepDialog .prep-dates .prep-stage{margin:0;min-width:0;overflow-wrap:anywhere}
+#preKvkPrepDialog h2{margin:0;font-size:23px;line-height:1.25;color:inherit}
+#preKvkPrepDialog .prep-controls{margin:14px 0}
+#preKvkPrepDialog .prep-controls label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650}
+#preKvkPrepDialog input{width:96px;padding:9px 10px;border:1px solid var(--line,#526276);border-radius:8px;color:var(--ink,#e8eef8);background:var(--bg,#101a27);font-size:15px;font-weight:700;box-sizing:border-box}
+#preKvkPrepDialog .prep-stage{padding:14px;border:1px solid var(--line,#526276);border-radius:10px;background:var(--bg,#101a27);font-size:13px;color:var(--muted,#a9b5c6);line-height:1.35;min-width:0}
+#preKvkPrepDialog .prep-stage strong{display:block;font-size:19px;color:var(--ink,#e8eef8);margin-top:7px;line-height:1.3;font-variant-numeric:tabular-nums}
+#preKvkPrepDialog .prep-stage strong span{display:block;font-size:14px;font-weight:650;margin-top:3px;color:var(--muted,#a9b5c6)}
+#preKvkPrepDialog .prep-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+#preKvkPrepDialog .prep-dates .prep-stage:last-child{border-color:#b08b49}
 #preKvkPrepDialog .prep-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #preKvkPrepDialog #prepExportPng{font-weight:750;border-color:#ad8749}
-@media(max-width:520px){#preKvkPrepDialog .prep-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#preKvkPrepDialog .prep-dates .prep-stage:last-child{grid-column:1/-1}#preKvkPrepDialog .prep-stage{padding:9px;font-size:11px}#preKvkPrepDialog .prep-stage strong{font-size:13px}}
-#preKvkPrepDialog table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
-#preKvkPrepDialog th,#preKvkPrepDialog td{padding:10px 6px;border-bottom:1px solid var(--line,#526276);text-align:center;vertical-align:middle;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#preKvkPrepDialog table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;border:1px solid var(--line,#526276);border-radius:10px;overflow:hidden;font-size:14px}
+#preKvkPrepDialog th,#preKvkPrepDialog td{padding:12px 8px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--line,#526276);border-right:1px solid var(--line,#526276);overflow-wrap:normal;font-variant-numeric:tabular-nums}
+#preKvkPrepDialog thead th{background:#334a66;color:#f5f8fc;font-size:16px;font-weight:750}
 #preKvkPrepDialog th:first-child{width:13%}
-#preKvkPrepDialog td:first-child{font-weight:750}
-#preKvkPrepDialog td strong{display:block;font-size:13px;line-height:1.35;color:var(--ink,#e8eef8)}
-#preKvkPrepDialog td small{display:block;font-size:11px;color:var(--muted,#a9b5c6);margin-top:5px}
-#preKvkPrepDialog .prep-note{font-size:12px;line-height:1.5;color:var(--muted,#a9b5c6);margin:12px 0 0}
-@media(max-width:520px){#preKvkPrepDialog{padding:10px}#preKvkPrepDialog h2{font-size:16px}#preKvkPrepDialog th,#preKvkPrepDialog td{padding:9px 3px;font-size:11px}#preKvkPrepDialog td strong{font-size:11px}#preKvkPrepDialog td small{font-size:10px}#preKvkPrepButton{font-size:11px}}
+#preKvkPrepDialog tr:last-child td{border-bottom:0}
+#preKvkPrepDialog th:last-child,#preKvkPrepDialog td:last-child{border-right:0}
+#preKvkPrepDialog tbody td{background:var(--bg,#101a27);padding:14px 7px}
+#preKvkPrepDialog tbody td:nth-child(2){background:color-mix(in srgb,var(--bg,#101a27) 90%,#527eae)}
+#preKvkPrepDialog tbody td:nth-child(3){background:color-mix(in srgb,var(--bg,#101a27) 93%,#508a77)}
+#preKvkPrepDialog tbody td:nth-child(4){background:color-mix(in srgb,var(--bg,#101a27) 90%,#ae884b)}
+#preKvkPrepDialog .prep-count{display:inline-block;padding:6px 12px;border-radius:8px;font-size:20px;font-weight:800;line-height:1.2;color:#fff;background:#355778;white-space:nowrap}
+#preKvkPrepDialog tr:nth-child(2) .prep-count{background:#466b5e}
+#preKvkPrepDialog tr:nth-child(3) .prep-count{background:#87642e}
+#preKvkPrepDialog .prep-date{display:block;font-size:18px;line-height:1.3;font-weight:750;color:var(--ink,#e8eef8)}
+#preKvkPrepDialog .prep-time{display:block;font-size:19px;line-height:1.35;font-weight:800;color:#dfb767;margin-top:3px;white-space:nowrap}
+#preKvkPrepDialog .prep-duration{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:999px;border:1px solid var(--line,#526276);font-size:12px;line-height:1.3;font-weight:600;background:var(--panel,#192533);color:var(--ink,#e8eef8);white-space:nowrap}
+[data-theme="light"] #preKvkPrepDialog .prep-time{color:#805710}
+@media(max-width:650px){#preKvkPrepDialog{width:calc(100% - 12px);padding:10px}#preKvkPrepDialog h2{font-size:18px}#preKvkPrepDialog .prep-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}#preKvkPrepDialog .prep-stage{padding:9px;font-size:11px}#preKvkPrepDialog .prep-stage strong{font-size:15px}#preKvkPrepDialog .prep-stage strong span{font-size:12px}#preKvkPrepDialog .prep-dates .prep-stage:last-child{grid-column:1/-1}#preKvkPrepDialog th,#preKvkPrepDialog tbody td{padding:10px 3px}#preKvkPrepDialog thead th{font-size:12px}#preKvkPrepDialog .prep-count{font-size:13px;padding:5px 4px}#preKvkPrepDialog .prep-date{font-size:12px}#preKvkPrepDialog .prep-time{font-size:12px;white-space:normal}#preKvkPrepDialog .prep-duration{font-size:10px;padding:3px 4px;white-space:normal}#preKvkPrepButton{font-size:11px}}
 @media print{#preKvkPrepButton,#preKvkPrepDialog{display:none!important}}
 `;document.head.append(prepCss);
 const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id="preKvkPrepButton";prepBtn.className="no-print";prepBtn.textContent="Training Prep";bar.insertBefore(prepBtn,button);
@@ -117,7 +127,8 @@ function prepDateLabel(ms,withTime=true){return Number.isFinite(ms)?(withTime?pr
 const prepDateFmt=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
 function prepDateParts(ms){const d=new Date(ms);return [prepDateFmt.format(d),d.toISOString().slice(11,19)+" UTC"]}
 function prepDuration(seconds){const d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
-function renderPrep(){const start=prepStart(),speed=prepCurrentSpeed();prepDialog.querySelector("#prepRegistration").textContent=prepDateLabel(prepReg(),false);prepDialog.querySelector("#prepKvkStart").textContent=prepDateLabel(prepKvkStart());prepDialog.querySelector("#prepExportPng").disabled=![prepReg(),prepKvkStart(),start].every(Number.isFinite);prepStage.textContent=Number.isFinite(start)?prepDateParts(start).join(" · "):"Enter a valid timeline date";prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");th.textContent=n/1000+"K";tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=prepSeconds(n,base,speed);if(Number.isFinite(start)){for(const part of prepDateParts(start-seconds*1000)){const line=document.createElement("strong");line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
+function prepDateCard(el,ms,withTime=true){el.replaceChildren();if(!Number.isFinite(ms)){el.textContent="—";return}const [date,time]=prepDateParts(ms);el.textContent=date;if(withTime){const line=document.createElement("span");line.textContent=time;el.append(line)}}
+function renderPrep(){const start=prepStart(),speed=prepCurrentSpeed();prepDateCard(prepDialog.querySelector("#prepRegistration"),prepReg(),false);prepDateCard(prepDialog.querySelector("#prepKvkStart"),prepKvkStart());prepDialog.querySelector("#prepExportPng").disabled=![prepReg(),prepKvkStart(),start].every(Number.isFinite);prepDateCard(prepStage,start);prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");const count=document.createElement("span");count.className="prep-count";count.textContent=n/1000+"K";th.append(count);tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=prepSeconds(n,base,speed);if(Number.isFinite(start)){for(const [i,part] of prepDateParts(start-seconds*1000).entries()){const line=document.createElement("strong");line.className=i===0?"prep-date":"prep-time";line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.className="prep-duration";duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
 
 function prepExport(){
   const start=prepStart(),reg=prepReg(),kvk=prepKvkStart(),speed=prepCurrentSpeed();
@@ -132,16 +143,16 @@ function prepExport(){
     rect(0,0,W,H,C.bg);rect(0,0,W,7,C.gold);
     txt("Pre-KvK Training Preparation",36,49,36,750,C.ink,"left",W-72);
     txt(prepStoryTitle(),36,91,23,600,C.gold,"left",W-72);
-    const dateCards=[["KvK Registration (UTC)",prepDateParts(reg)[0]],["KvK Start (UTC)",prepDateLabel(kvk)],["Stage 3 · Troop Training (UTC)",prepDateLabel(start)]];
+    const dateCards=[["KvK Registration (UTC)",[prepDateParts(reg)[0]]],["KvK Start (UTC)",prepDateParts(kvk)],["Stage 3 · Troop Training (UTC)",prepDateParts(start)]];
     const cardW=(W-72-24)/3;
-    dateCards.forEach(([label,value],i)=>{const x=36+i*(cardW+12);rect(x,120,cardW,89,C.panel,C.line);txt(label,x+15,145,17,600,C.muted,"left",cardW-30);txt(value,x+15,180,22,750,C.ink,"left",cardW-30)});
+    dateCards.forEach(([label,value],i)=>{const x=36+i*(cardW+12);rect(x,115,cardW,99,C.panel,i===2?C.gold:C.line);txt(label,x+15,137,17,600,C.muted,"left",cardW-30);txt(value[0],x+15,165,24,750,C.ink,"left",cardW-30);if(value[1])txt(value[1],x+15,192,19,650,C.muted,"left",cardW-30)});
     txt("Training Speed: "+speed+"%",36,244,23,700,C.gold);
     txt("All start dates and times in UTC",W-36,244,19,500,C.muted,"right");
     const x0=36,y0=273,width=W-72,first=170,other=(width-first)/3,head=54,rowH=121;
     const columns=[first,other,other,other],labels=["Troops","T5","T4","T4 → T5"];
     let x=x0;columns.forEach((w,i)=>{rect(x,y0,w,head,C.panel,C.line);txt(labels[i],x+w/2,y0+head/2,24,750,C.gold,"center");x+=w});
-    [12000,22000,52000].forEach((n,i)=>{const y=y0+head+i*rowH;let xx=x0;rect(xx,y,first,rowH,C.panel,C.line);txt(n/1000+"K",xx+first/2,y+rowH/2,30,750,C.ink,"center");xx+=first;
-      [120,80,40].forEach(base=>{const sec=prepSeconds(n,base,speed),parts=prepDateParts(start-sec*1000);rect(xx,y,other,rowH,C.cell,C.line);txt(parts[0],xx+other/2,y+29,25,700,C.ink,"center");txt(parts[1],xx+other/2,y+62,25,750,C.gold,"center");txt(prepDuration(sec),xx+other/2,y+95,19,500,C.muted,"center");xx+=other})});
+    [12000,22000,52000].forEach((n,i)=>{const y=y0+head+i*rowH;let xx=x0;rect(xx,y,first,rowH,C.panel,C.line);rect(xx+24,y+rowH/2-23,first-48,46,["#355778","#466b5e","#87642e"][i]);txt(n/1000+"K",xx+first/2,y+rowH/2,28,800,"#ffffff","center");xx+=first;
+      [120,80,40].forEach(base=>{const sec=prepSeconds(n,base,speed),parts=prepDateParts(start-sec*1000);rect(xx,y,other,rowH,base===120?"#19293d":base===80?"#192c2c":"#2c2926",C.line);txt(parts[0],xx+other/2,y+27,26,750,C.ink,"center");txt(parts[1],xx+other/2,y+58,27,800,C.gold,"center");rect(xx+other/2-102,y+83,204,29,C.panel,C.line);txt(prepDuration(sec),xx+other/2,y+97,18,650,C.ink,"center");xx+=other})});
     txt("Start training at the displayed time; collect only after Stage 3 begins.",36,719,19,600,C.ink,"left",W-72);
     txt("Per queue · Base: T5 120s / T4 80s · Upgrade 40s estimated; verify in-game.",36,749,17,500,C.muted,"left",W-72);
     rect(36,776,W-72,1,C.line);
