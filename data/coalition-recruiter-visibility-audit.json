@@ -1,0 +1,450 @@
+{
+  "version": "1.3.90",
+  "policy": "Suppress Coalition Recruiter from planner presentation at user request. Client-side data retained for provenance; server-side removal not independently verified.",
+  "sourceCommit": "3f18bfa3e2b2a5fb5425d3af1e03b4d284c5345e",
+  "removed": [
+    {
+      "story": "march-of-the-legions",
+      "chapter": 6,
+      "event": {
+        "id": "recruit1",
+        "chronicle": 6,
+        "name": "Coalition Recruiter +1",
+        "kind": "Other",
+        "seconds": 864000,
+        "delay": 0,
+        "rule": "close",
+        "status": "nominal",
+        "source": {
+          "key": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1",
+          "en": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp.",
+          "de": "Am Ende dieses Kapitels können alle Koalitionen im Verlorenen Königreich ein neues Bündnis aus ihrem Lager rekrutieren (unabhängig davon, ob die Aufgabe erfüllt wurde)."
+        },
+        "note": "Localization specifies at / after chapter end; actual chapter deadline not known."
+      }
+    },
+    {
+      "story": "march-of-the-legions",
+      "chapter": 16,
+      "event": {
+        "id": "recruit2",
+        "chronicle": 16,
+        "name": "Coalition Recruiter +1",
+        "kind": "Other",
+        "seconds": 2073600,
+        "delay": 0,
+        "rule": "close",
+        "status": "nominal",
+        "source": {
+          "key": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1",
+          "en": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp.",
+          "de": "Am Ende dieses Kapitels können alle Koalitionen im Verlorenen Königreich ein neues Bündnis aus ihrem Lager rekrutieren (unabhängig davon, ob die Aufgabe erfüllt wurde)."
+        },
+        "note": "Localization specifies at / after chapter end; actual chapter deadline not known."
+      }
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "224",
+      "chapter": 8,
+      "id": 202408,
+      "unlock": [
+        "Coalition Recruitment #1",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "224",
+      "chapter": 14,
+      "id": 202414,
+      "unlock": [
+        "Coalition Recruitment #2",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "304",
+      "chapter": 8,
+      "id": 300408,
+      "unlock": [
+        "Coalition Recruitment #1",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "304",
+      "chapter": 14,
+      "id": 300414,
+      "unlock": [
+        "Coalition Recruitment #2",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "304-fixed",
+      "chapter": 8,
+      "id": 300408,
+      "unlock": [
+        "Coalition Recruitment #1",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "heroic-anthem",
+      "variant": "304-fixed",
+      "chapter": 14,
+      "id": 300414,
+      "unlock": [
+        "Coalition Recruitment #2",
+        0
+      ],
+      "metadata": null
+    },
+    {
+      "story": "tides-of-war",
+      "variant": "normal",
+      "chapter": 5,
+      "id": 301405,
+      "unlock": [
+        "Coalition Recruitment #1",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "description": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp."
+      }
+    },
+    {
+      "story": "tides-of-war",
+      "variant": "normal",
+      "chapter": 15,
+      "id": 301415,
+      "unlock": [
+        "Coalition Recruitment #2",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "description": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp."
+      }
+    },
+    {
+      "story": "mighty-assembly",
+      "variant": "normal",
+      "chapter": 5,
+      "id": 902105,
+      "unlock": [
+        "Coalition Recruitment #1",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "description": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp."
+      }
+    },
+    {
+      "story": "mighty-assembly",
+      "variant": "normal",
+      "chapter": 15,
+      "id": 902115,
+      "unlock": [
+        "Coalition Recruitment #2",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "description": "After the end of this chapter (whether or not the objective is achieved), all coalitions in the Lost Kingdom will be able to recruit one more new alliance from their camp."
+      }
+    },
+    {
+      "story": "king-of-all-britain",
+      "variant": "normal",
+      "chapter": 5,
+      "id": 301905,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "king-of-all-britain",
+      "variant": "normal",
+      "chapter": 14,
+      "id": 301914,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "siege-of-orleans",
+      "variant": "normal",
+      "chapter": 7,
+      "id": 301007,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "siege-of-orleans",
+      "variant": "normal",
+      "chapter": 13,
+      "id": 301013,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "warriors-unbound",
+      "variant": "normal",
+      "chapter": 10,
+      "id": 401110,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "warriors-unbound",
+      "variant": "normal",
+      "chapter": 16,
+      "id": 401116,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "storm-of-stratagems",
+      "variant": "normal",
+      "chapter": 7,
+      "id": 401207,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "storm-of-stratagems",
+      "variant": "normal",
+      "chapter": 11,
+      "id": 401211,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native"
+      }
+    },
+    {
+      "story": "keener-blades",
+      "variant": "normal",
+      "chapter": 6,
+      "id": 401606,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1"
+      }
+    },
+    {
+      "story": "keener-blades",
+      "variant": "normal",
+      "chapter": 15,
+      "id": 401615,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1"
+      }
+    },
+    {
+      "story": "king-of-the-nile",
+      "variant": "normal",
+      "chapter": 12,
+      "id": 300912,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1"
+      }
+    },
+    {
+      "story": "king-of-the-nile",
+      "variant": "normal",
+      "chapter": 16,
+      "id": 300916,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1"
+      }
+    },
+    {
+      "story": "strife-of-the-eight",
+      "variant": "normal",
+      "chapter": 8,
+      "id": 201508,
+      "unlock": [
+        "Coalition Recruiter",
+        0
+      ],
+      "metadata": {
+        "source": "native",
+        "localizationKey": "LC_KINGDOMWAR_HISTORY_FUNC_ALLIANCE_DESC_1"
+      }
+    }
+  ],
+  "regression": [
+    {
+      "key": "march",
+      "variant": "Normal",
+      "removed": 2,
+      "remaining": 113,
+      "ok": true
+    },
+    {
+      "key": "ha",
+      "variant": "224",
+      "removed": 2,
+      "remaining": 113,
+      "ok": true
+    },
+    {
+      "key": "ha",
+      "variant": "304",
+      "removed": 2,
+      "remaining": 110,
+      "ok": true
+    },
+    {
+      "key": "ha",
+      "variant": "304-fixed",
+      "removed": 2,
+      "remaining": 108,
+      "ok": true
+    },
+    {
+      "key": "tow",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 121,
+      "ok": true
+    },
+    {
+      "key": "tow",
+      "variant": "fixed",
+      "removed": 2,
+      "remaining": 119,
+      "ok": true
+    },
+    {
+      "key": "mighty",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 108,
+      "ok": true
+    },
+    {
+      "key": "troy",
+      "variant": "normal",
+      "removed": 0,
+      "remaining": 116,
+      "ok": true
+    },
+    {
+      "key": "britain",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 110,
+      "ok": true
+    },
+    {
+      "key": "orleans",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 110,
+      "ok": true
+    },
+    {
+      "key": "warriors",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 110,
+      "ok": true
+    },
+    {
+      "key": "storm",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 113,
+      "ok": true
+    },
+    {
+      "key": "keener",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 106,
+      "ok": true
+    },
+    {
+      "key": "nile",
+      "variant": "normal",
+      "removed": 2,
+      "remaining": 111,
+      "ok": true
+    },
+    {
+      "key": "strife",
+      "variant": "normal",
+      "removed": 1,
+      "remaining": 101,
+      "ok": true
+    }
+  ]
+}

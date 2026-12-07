@@ -61,3 +61,7 @@ Strife of the Eight v1.3.83: Karuak unlocks use current native chapter localizat
 ## v1.3.89 – Native data corrections
 
 Song of Troy (schema 320), Heroic Anthem (224/304 and fixed reference variant) and Siege of Orléans (310): native chapter metadata and objective text aligned; Heroic Anthem reward entries preserve native row order. Existing reference unlock and fixed-pass schedules retained. King of All Britain is unchanged.
+
+## v1.3.90 – Coalition Recruiter visibility
+
+Coalition Recruiter and Coalition Recruitment events are suppressed across all playable timelines, chapter unlock details, the comparison engine, and exports at the user's request. Original game-data files and existing native JSON audit records are retained; server-side availability has not been independently confirmed. See `data/coalition-recruiter-visibility-audit.json` for removed planner entries. All other chapter and event timings remain unchanged.
