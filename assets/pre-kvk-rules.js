@@ -197,7 +197,6 @@ buffPlanCss.textContent=`
 #preKvkBuffPlanDialog .buff-block{display:flex;justify-content:center;align-items:center;text-align:center;padding:5px 6px;min-height:24px;box-sizing:border-box;color:#fff;font-size:12px;font-weight:700;line-height:1.2;border-radius:3px}
 #preKvkBuffPlanDialog .buff-block.training{background:#26733c}
 #preKvkBuffPlanDialog .buff-block.event{background:#a62d2d}
-#preKvkBuffPlanDialog .buff-block.milestone{background:#315c91}
 #preKvkBuffPlanDialog .buff-block{height:26px;min-height:26px;max-height:26px;white-space:nowrap;overflow:hidden}
 #preKvkBuffPlanDialog .buff-day.empty{visibility:hidden}
 #preKvkBuffPlanDialog .buff-dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
@@ -225,7 +224,7 @@ function buffStageRanges(){
 }
 function buffPlanData(){
  const stages=buffStageRanges(),stage=stages[2],speed=prepCurrentSpeed(),reg=prepReg(),kvk=prepKvkStart();if(!stages.every(x=>Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start))return null;
- const items=[...stages];for(const [label,t] of [["KvK Registration",reg],["KvK Start",kvk]]){if(Number.isFinite(t)){const day=Math.floor(t/BUFF_DAY)*BUFF_DAY;items.push({label,start:day,end:day+BUFF_DAY,type:"milestone"})}}for(const n of BUFF_AMOUNTS)for(const [base,label] of BUFF_TYPES){if(!buffSelected.has(n+":"+base))continue;const ms=prepSeconds(n,base,speed)*1000;items.push({label:n/1000+"K Training "+label,start:stage.start-ms,end:stage.end-ms,type:"training"})}
+ const items=[...stages];for(const n of BUFF_AMOUNTS)for(const [base,label] of BUFF_TYPES){if(!buffSelected.has(n+":"+base))continue;const ms=prepSeconds(n,base,speed)*1000;items.push({label:n/1000+"K Training "+label,start:stage.start-ms,end:stage.end-ms,type:"training"})}
  items.sort((a,b)=>a.start-b.start||a.label.localeCompare(b.label));const first=new Date(Math.min(...items.map(x=>x.start))),last=new Date(Math.max(...items.map(x=>x.end))-1),months=[];
  const cursor=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1));const monthFmt=new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
  while(cursor<=last){const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth(),days=[];const count=new Date(Date.UTC(y,m+1,0)).getUTCDate();
@@ -252,7 +251,7 @@ function exportBuffPlan(){
  function txt(str,x,y,size,color,weight=600,align="left",max){ctx.font=weight+" "+size+"px system-ui,sans-serif";ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;ctx.fillText(String(str),x,y,max||W-2*M)}
  rect(0,0,W,height,C.bg);txt("Training Buff Plan",M,26,27,C.ink,800);txt("Training Speed: "+data.speed+"% · UTC",M,55,17,C.ink);const cardW=(W-2*M-16)/3;for(const [i,[label,value]] of buffDateCards(data).entries()){const cx=M+i*(cardW+8);rect(cx,75,cardW,59,C.cell,C.line);txt(label,cx+8,92,12,C.muted,600,"left",cardW-16);txt(value,cx+8,115,15,C.ink,750,"left",cardW-16)}
  for(const [index,month] of data.months.entries()){const mx=M+index*(COL+COLGAP);let y=HEADER;rect(mx,y,COL,MONTH,"#593b1b");txt(month.title,mx+COL/2,y+MONTH/2,20,"#fff4dc",800,"center");y+=MONTH;for(const day of month.days){const h=dayH(day),x=mx+DATE;if(day.empty){y+=h;continue}rect(mx,y,DATE,h,C.cell,C.line);rect(x,y,COL-DATE,h,C.cell,C.line);txt(day.number,mx+9,y+h/2,15,C.ink,700);txt(day.weekday,mx+35,y+h/2,14,C.muted);
- day.entries.forEach((item,i)=>{const yy=y+2+i*(ROW+GAP);rect(x+3,yy,COL-DATE-6,ROW,item.type==="training"?"#26733c":item.type==="milestone"?"#315c91":"#a62d2d");txt(item.label,x+(COL-DATE)/2,yy+ROW/2,15,"#ffffff",700,"center",COL-DATE-20)});y+=h}}
+ day.entries.forEach((item,i)=>{const yy=y+2+i*(ROW+GAP);rect(x+3,yy,COL-DATE-6,ROW,item.type==="training"?"#26733c":"#a62d2d");txt(item.label,x+(COL-DATE)/2,yy+ROW/2,15,"#ffffff",700,"center",COL-DATE-20)});y+=h}}
  txt("RoK Timeline Planer · Made by Vinc69cmAløT#1689",M,height-20,14,C.muted);
  canvas.toBlob(blob=>{if(!blob){alert("PNG export failed");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Training_Buff_Plan_"+new Date(data.start).toISOString().slice(0,10)+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);canvas.width=canvas.height=1},"image/png");
  }catch(err){alert("PNG export failed: "+err.message)}
