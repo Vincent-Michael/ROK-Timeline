@@ -258,10 +258,10 @@ $('theme').onclick=()=>{let root=document.documentElement;root.dataset.theme=roo
  function tableFor(d,i){const c=d.columns[i],wrap=el("div");wrap.append(el("p","story-pass-preview-sub","Calculated pass openings · UTC · Compare defaults"));
  const table=el("table","story-pass-preview-table"),thead=el("thead"),tr=el("tr"),first=el("th","","Milestone"),th=el("th","",c.label);first.scope="col";th.scope="col";
  th.append(el("small","pass-detail","Reg: "+dateLabel(c.reg)),el("small","pass-detail","Start: "+dateLabel(c.base)));tr.append(first,th);thead.append(tr);table.append(thead);
- const body=el("tbody");for(const r of d.rows){const row=el("tr"),label=el("th","",r.label),v=r.values[i];label.scope="row";const cell=el("td","",v?v.value.replace(" UTC",""):"—");if(v?.detail)cell.append(el("small","pass-detail",v.detail));row.append(label,cell);body.append(row)}table.append(body);wrap.append(table);return wrap;
+ const body=el("tbody");for(const r of d.rows){const row=el("tr"),label=el("th","",r.label),v=r.values[i];label.scope="row";const cell=el("td","",v?v.value:"—");if(v?.detail)cell.append(el("small","pass-detail",v.detail));row.append(label,cell);body.append(row)}table.append(body);wrap.append(table);return wrap;
  }
  function hide(){hover.hidden=true;active=null}
- function place(frame){const r=frame.getBoundingClientRect(),gap=10,w=hover.offsetWidth,h=hover.offsetHeight;let x=r.right+gap;if(x+w>innerWidth-gap)x=r.left-w-gap;if(x<gap)x=Math.max(gap,Math.min(r.left,innerWidth-w-gap));const y=Math.max(gap,Math.min(r.top,innerHeight-h-gap));hover.style.left=x+"px";hover.style.top=y+"px"}
+ function place(frame){const r=frame.getBoundingClientRect(),gap=10,w=hover.offsetWidth,h=hover.offsetHeight;const x=Math.max(gap,Math.min(r.left+r.width/2-w/2,innerWidth-w-gap)),y=Math.max(gap,Math.min(r.top+r.height/2-h/2,innerHeight-h-gap));hover.style.left=x+"px";hover.style.top=y+"px"}
  function show(frame){const d=data[frame.dataset.passStory],i=Number(frame.dataset.passColumn),c=d?.columns[i];if(!c||!c.base||c.relative){hide();return}active=frame;hover.replaceChildren(el("h3","story-pass-preview-title",d.title+" · Pass Openings"),tableFor(d,i));hover.hidden=false;place(frame)}
  function frameFor(target){return target instanceof Element?target.closest(".story-art-date-grid[data-pass-story][data-pass-column]"):null}
  root.addEventListener("pointerover",e=>{if(e.pointerType==="touch")return;const frame=frameFor(e.target);if(frame&&frame!==active)show(frame);else if(!frame&&active)hide()});
