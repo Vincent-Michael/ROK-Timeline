@@ -89,6 +89,15 @@ const css=document.createElement("style");css.textContent=`
 #preKvkRulesDialog #preKvkPanel1 .stage2-rallies{display:flex;flex-direction:column;gap:3px;margin-top:5px;font-size:10px;color:var(--muted,#a9b5c6);font-variant-numeric:tabular-nums;line-height:1.35}
 @media(max-width:520px){#preKvkRulesDialog #preKvkPanel1 .stage2-points{flex-wrap:wrap}#preKvkRulesDialog #preKvkPanel1 .stage2-rallies{flex-direction:row;gap:10px;flex-basis:100%;margin-top:0}}
 @media(max-width:520px){#preKvkRulesDialog #preKvkPanel1 .stage2-milestone{grid-template-columns:1fr;padding:9px;gap:8px}#preKvkRulesDialog #preKvkPanel1 .stage2-points{flex-direction:row;align-items:baseline;gap:6px}#preKvkRulesDialog #preKvkPanel1 .stage2-items{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px}#preKvkRulesDialog #preKvkPanel1 .stage2-item-amount{font-size:11px}#preKvkRulesDialog #preKvkPanel1 .stage2-item-name{font-size:10px}}
+#preKvkRulesDialog .training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+#preKvkRulesDialog .training-field{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;color:var(--muted,#a9b5c6)}
+#preKvkRulesDialog .training-field select,#preKvkRulesDialog .training-field input{width:100%;min-width:0;box-sizing:border-box;padding:9px;border:1px solid var(--line,#526276);border-radius:7px;background:var(--panel,#192533);color:var(--ink,#e8eef8);font:inherit;font-size:14px}
+#preKvkRulesDialog .training-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+#preKvkRulesDialog .training-result{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line,#526276);border-radius:8px;background:var(--panel,#192533);font-size:12px;color:var(--muted,#a9b5c6);overflow-wrap:anywhere}
+#preKvkRulesDialog .training-result strong{font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink,#e8eef8)}
+#preKvkRulesDialog .training-result small{font-size:11px}
+#preKvkRulesDialog .training-reset{margin-top:12px;padding:7px 12px;border:1px solid var(--line,#526276);border-radius:7px;background:var(--panel,#192533);color:var(--ink,#e8eef8);cursor:pointer}
+@media(max-width:420px){#preKvkRulesDialog .training-grid,#preKvkRulesDialog .training-results{grid-template-columns:1fr 1fr;gap:6px}#preKvkRulesDialog .training-result{padding:9px}#preKvkRulesDialog .training-result strong{font-size:17px}}
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
 const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
@@ -150,6 +159,34 @@ for(const [points,rewards] of milestoneRows){const row=e("div"),head=e("div"),it
 const totals=e("details");totals.className="reward-pool stage2-total";const totalHead=e("summary"),totalTitle=e("span","Total Stage Rewards"),totalArrow=e("span");totalTitle.className="reward-pool-title";totalArrow.className="reward-chevron";totalArrow.setAttribute("aria-hidden","true");totalHead.append(totalTitle,totalArrow);totals.append(totalHead);const totalItems=e("div");totalItems.className="stage2-items";totalItems.style.padding="12px 8px";[stage2Resource("Food","23","2,200,000",1),stage2Resource("Wood","22","2,200,000",1),stage2Resource("Stone","21","1,462,500",1),stage2Resource("Gold","20","650,000",1),stage2Speed("All Speedups","23h 10m",1),{name:"Gems",pic:"19",bg:"BGBlue",amount:"500",qty:1},{name:"Teleport",pic:null,amount:"1",qty:1}].forEach(item=>totalItems.append(stage2Tile(item)));totals.append(totalItems);milestoneCard.append(totals);
 const stage2Note=e("details");stage2Note.className="reward-note";stage2Note.append(e("summary","About these rewards"),e("p","Milestones and quantities are based on the November 2026 reference guide. Both point rates and the resource, gem and speedup item identities are present in the decoded client files. The milestone-to-reward mapping, the exact teleport type and the four 60-minute speedup categories remain unverified. Rewards may differ by story."));milestoneCard.append(stage2Note);
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
+
+// Stage 3 calculator: use the same point schedule as the rules table.
+const trainingPoints=[0,1,2,4,8,20];
+const trainingCards=e("div");trainingCards.className="reward-cards";c.append(trainingCards);
+const trainingCard=e("div");trainingCard.className="reward-card";trainingCards.append(trainingCard);
+const trainingTitle=e("h3","Troop Training Calculator");trainingCard.append(trainingTitle,e("p","Calculate points from newly trained or upgraded troops, or plan the number of troops needed to reach your personal target."));
+const trainingGrid=e("div");trainingGrid.className="training-grid";trainingCard.append(trainingGrid);
+function trainingField(label,control){const field=e("label",label);field.className="training-field";field.append(control);trainingGrid.append(field);return control}
+function tierOption(value,label){const option=e("option",label);option.value=String(value);return option}
+const fromTier=e("select"),toTier=e("select");fromTier.append(tierOption(0,"New troops"));for(let tier=1;tier<5;tier++)fromTier.append(tierOption(tier,"T"+tier));
+function setTargetTiers(preferred){const from=Number(fromTier.value);toTier.replaceChildren();for(let tier=from+1;tier<=5;tier++)toTier.append(tierOption(tier,"T"+tier));toTier.value=String(preferred>from&&preferred<=5?preferred:from+1)}
+setTargetTiers(5);trainingField("Starting tier",fromTier);trainingField("Target tier",toTier);
+function numberField(label,value){const control=e("input");control.type="number";control.min="0";control.max="1000000000";control.step="1";control.inputMode="numeric";control.value=String(value);return trainingField(label,control)}
+const trainingQty=numberField("Troops",100000),trainingCurrent=numberField("Current stage points",0),trainingGoal=numberField("Target stage points",0);
+const trainingResults=e("div");trainingResults.className="training-results";trainingResults.setAttribute("aria-live","polite");trainingResults.setAttribute("aria-atomic","true");trainingCard.append(trainingResults);
+function trainingResult(label){const box=e("div"),value=e("strong","0"),note=e("small");box.className="training-result";box.append(e("span",label),value,note);trainingResults.append(box);return {value,note}}
+const pointsPerTroop=trainingResult("Points per troop"),earnedPoints=trainingResult("Points earned"),projectedPoints=trainingResult("Projected stage points"),requiredTroops=trainingResult("Troops to reach target");
+const formatTraining=n=>n.toLocaleString("en-US");
+function trainingInt(control){const n=Number(control.value);return Number.isFinite(n)?Math.min(1000000000,Math.max(0,Math.floor(n))):0}
+function updateTraining(){const per=trainingPoints[Number(toTier.value)]-trainingPoints[Number(fromTier.value)],qty=trainingInt(trainingQty),current=trainingInt(trainingCurrent),goal=trainingInt(trainingGoal),earned=per*qty,projected=current+earned;
+pointsPerTroop.value.textContent=formatTraining(per);pointsPerTroop.note.textContent=Number(fromTier.value)===0?"New troops":"Upgrade point difference";
+earnedPoints.value.textContent=formatTraining(earned);earnedPoints.note.textContent=formatTraining(qty)+" troops";
+projectedPoints.value.textContent=formatTraining(projected);projectedPoints.note.textContent="Current + earned";
+requiredTroops.value.textContent=goal?formatTraining(Math.ceil(Math.max(0,goal-current)/per)):"—";requiredTroops.note.textContent=goal?(projected>=goal?"Target reached with this plan":formatTraining(goal-projected)+" points still needed after this plan"):"Enter a target to calculate";}
+fromTier.addEventListener("change",()=>{setTargetTiers(Number(toTier.value));updateTraining()});toTier.addEventListener("change",updateTraining);
+for(const control of [trainingQty,trainingCurrent,trainingGoal]){control.addEventListener("input",updateTraining);control.addEventListener("change",()=>{control.value=String(trainingInt(control));updateTraining()})}
+const resetTraining=e("button","Reset calculator");resetTraining.type="button";resetTraining.className="training-reset";resetTraining.addEventListener("click",()=>{fromTier.value="0";setTargetTiers(5);trainingQty.value="100000";trainingCurrent.value="0";trainingGoal.value="0";updateTraining()});trainingCard.append(resetTraining);updateTraining();
+
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
 
