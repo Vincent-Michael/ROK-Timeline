@@ -36,21 +36,57 @@ function font(ctx,size,weight=500){ctx.font=weight+" "+size+"px Arial, sans-seri
 function wrap(ctx,s,max){const lines=[];let current="";for(const word of clean(s).split(" ")){let chunk=word;while(ctx.measureText(chunk).width>max&&chunk.length>1){let i=1;while(i<chunk.length&&ctx.measureText(chunk.slice(0,i+1)).width<=max)i++;if(current){lines.push(current);current="";}lines.push(chunk.slice(0,i));chunk=chunk.slice(i);}const next=current?current+" "+chunk:chunk;if(current&&ctx.measureText(next).width>max){lines.push(current);current=chunk;}else current=next;}if(current)lines.push(current);return lines.length?lines:[""];}
 function box(ctx,x,y,w,h,fill,stroke=null,r=7){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke();}}
 function txt(ctx,s,x,y,size,weight,color=ink,align="left"){font(ctx,size,weight);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="top";ctx.fillText(String(s),x,y);}
-function eventLayout(ctx,e){font(ctx,15,700);const rows=wrap(ctx,e.name,CW-18);return {...e,rows,h:Math.max(42,rows.length*17+(e.time?17:3)+10)};}
+function eventLayout(ctx,e){font(ctx,15,700);const rows=wrap(ctx,e.name,CW-18);font(ctx,12,600);const times=e.time?wrap(ctx,e.time,CW-18):[];return {...e,rows,times,h:Math.max(42,rows.length*17+times.length*14+12)};}
 function weekLayout(ctx,w){const days=w.map(d=>({...d,events:d.events.map(e=>eventLayout(ctx,e))}));const heights=days.map(d=>Math.max(29,d.events.reduce((sum,e)=>sum+e.h+5,0)));return {days,heights,h:50+Math.max(...heights)+8};}
 function pagination(weeks,firstTop,otherTop){const bottom=H-62,pages=[];let i=0;while(i<weeks.length){let used=pages.length?otherTop:firstTop,start=i;while(i<weeks.length&&used+weeks[i].h<=bottom){used+=weeks[i].h+12;i++;}if(i===start){/* An exceptionally busy week gets its own page, scaled as a unit. */i++;}pages.push(weeks.slice(start,i));}if(pages.length>1&&pages.at(-1).length===1&&pages.at(-2).length>=3){const last=pages.at(-1),prev=pages.at(-2),candidate=prev.at(-1);if(otherTop+candidate.h+12+last[0].h<=bottom){last.unshift(prev.pop());}}return pages;}
 function heading(ctx,data,p,total){box(ctx,M,30,W-2*M,74,navy,null,10);txt(ctx,"RISE OF KINGDOMS  /  KVK TIMELINE",M+20,42,12,700,gold);font(ctx,26,700);const titleSize=ctx.measureText(data.title).width>W-2*M-350?22:26;txt(ctx,data.title,M+20,62,titleSize,700,"#fff");const right=W-M-20;txt(ctx,data.mode||"Weekly calendar",right,43,15,700,"#fff","right");txt(ctx,"All dates & times in UTC",right,65,13,500,"#c6d6e8","right");if(data.beta)txt(ctx,"BETA · In-game verification required",right,84,11,700,gold,"right");txt(ctx,"Made by Vinc69cmAløT#1689",M,H-34,12,500,muted);txt(ctx,"PAGE "+p+" / "+total,W-M,H-34,12,700,muted,"right");}
 function legendLayout(ctx,data,y,paint){const seen=new Set(data.weeks.flatMap(w=>w.flatMap(d=>d.events.map(e=>palette[e.cat]?.[2]||"Other"))));let x=M;const used=new Set;for(const [color,bg,label] of Object.values(palette)){if(!seen.has(label)||used.has(label))continue;used.add(label);font(ctx,13,600);const width=ctx.measureText(label).width+29;if(x+width>W-M){x=M;y+=29;}if(paint){box(ctx,x,y,width,23,bg,null,5);box(ctx,x+6,y+6,10,10,color,null,2);txt(ctx,label,x+20,y+4,13,600,ink);}x+=width+7;}return y+31;}
 function metricsTop(ctx,data){return legendLayout(ctx,data,116+Math.ceil(data.metrics.length/3)*51+(data.metrics.length?7:0),false)+8;}
 function summary(ctx,data){const cols=3,gap=8,w=(W-2*M-(cols-1)*gap)/cols;let y=116;data.metrics.forEach((v,i)=>{const x=M+(i%cols)*(w+gap),yy=y+Math.floor(i/cols)*51;box(ctx,x,yy,w,45,metricBg,line,6);txt(ctx,v.label,x+10,yy+6,12,600,muted);font(ctx,16,700);const size=ctx.measureText(v.value).width>w-20?13:16;txt(ctx,v.value,x+10,yy+21,size,700,ink);});y+=Math.ceil(data.metrics.length/cols)*51+(data.metrics.length?7:0);legendLayout(ctx,data,y,true);}
-function paintWeek(ctx,week,y,maxHeight){const ratio=Math.min(1,maxHeight/week.h);ctx.save();ctx.translate(M,y);ctx.scale(1,ratio);const weekdays=["MON","TUE","WED","THU","FRI","SAT","SUN"];week.days.forEach((d,i)=>{const x=i*(CW+8);box(ctx,x,0,CW,44,dateBg,null,6);txt(ctx,weekdays[i],x+7,5,11,700,weekdayInk);txt(ctx,d.day,x+CW-7,5,11,600,weekdayInk,"right");txt(ctx,d.date,x+7,21,15,700,ink);let yy=50;for(const e of d.events){const [color,bg]=palette[e.cat]||palette.other;box(ctx,x,yy,CW,e.h,bg,null,6);box(ctx,x,yy,4,e.h,color,null,2);e.rows.forEach((s,j)=>txt(ctx,s,x+9,yy+6+j*17,15,700,ink));if(e.time)txt(ctx,e.time,x+9,yy+7+e.rows.length*17,12,600,color);yy+=e.h+5;}if(!d.events.length){box(ctx,x,yy,CW,26,emptyBg,null,5);txt(ctx,"—",x+CW/2,yy+5,13,500,emptyInk,"center");}});ctx.restore();return week.h*ratio;}
+function paintWeek(ctx,week,y,maxHeight){const ratio=Math.min(1,maxHeight/week.h);ctx.save();ctx.translate(M,y);ctx.scale(1,ratio);const weekdays=["MON","TUE","WED","THU","FRI","SAT","SUN"];week.days.forEach((d,i)=>{const x=i*(CW+8);box(ctx,x,0,CW,44,dateBg,null,6);txt(ctx,weekdays[i],x+7,5,11,700,weekdayInk);txt(ctx,d.day,x+CW-7,5,11,600,weekdayInk,"right");txt(ctx,d.date,x+7,21,15,700,ink);let yy=50;for(const e of d.events){const [color,bg]=palette[e.cat]||palette.other;box(ctx,x,yy,CW,e.h,bg,null,6);box(ctx,x,yy,4,e.h,color,null,2);e.rows.forEach((s,j)=>txt(ctx,s,x+9,yy+6+j*17,15,700,ink));e.times.forEach((s,j)=>txt(ctx,s,x+9,yy+7+e.rows.length*17+j*14,12,600,color));yy+=e.h+5;}if(!d.events.length){box(ctx,x,yy,CW,26,emptyBg,null,5);txt(ctx,"—",x+CW/2,yy+5,13,500,emptyInk,"center");}});ctx.restore();return week.h*ratio;}
 function renderPages(data){setTheme(data.dark);const canvas=document.createElement("canvas");canvas.width=W*SCALE;canvas.height=H*SCALE;const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");ctx.setTransform(SCALE,0,0,SCALE,0,0);const weeks=data.weeks.map(w=>weekLayout(ctx,w)),firstTop=metricsTop(ctx,data),otherTop=121,pages=pagination(weeks,firstTop,otherTop),images=[];for(let i=0;i<pages.length;i++){ctx.fillStyle=pageBg;ctx.fillRect(0,0,W,H);heading(ctx,data,i+1,pages.length);if(i===0)summary(ctx,data);let y=i===0?firstTop:otherTop;for(const week of pages[i]){y+=paintWeek(ctx,week,y,H-62-y)+12;}const raw=atob(canvas.toDataURL("image/jpeg",.96).split(",")[1]);const bytes=new Uint8Array(raw.length);for(let n=0;n<raw.length;n++)bytes[n]=raw.charCodeAt(n);images.push({bytes,width:canvas.width,height:canvas.height});}return images;}
 /* PDF 1.4 with one high-resolution JPEG per correctly oriented A4 MediaBox. */
 function makePdf(images){const pageWidth=595.28,pageHeight=841.89;const enc=new TextEncoder(),chunks=[],offset=[0];let length=0;const push=v=>{const a=typeof v==="string"?enc.encode(v):v;chunks.push(a);length+=a.length;};const object=(id,body)=>{offset[id]=length;push(id+" 0 obj\n");push(body);push("\nendobj\n");};const stream=(id,dict,bytes)=>{offset[id]=length;push(id+" 0 obj\n<< "+dict+" /Length "+bytes.length+" >>\nstream\n");push(bytes);push("\nendstream\nendobj\n");};push("%PDF-1.4\n");object(1,"<< /Type /Catalog /Pages 2 0 R >>");object(2,"<< /Type /Pages /Count "+images.length+" /Kids ["+images.map((_,i)=>(3+3*i)+" 0 R").join(" ")+"] >>");images.forEach((im,i)=>{const p=3+3*i,img=p+1,content=p+2;object(p,"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageWidth+" "+pageHeight+"] /Resources << /XObject << /Im0 "+img+" 0 R >> >> /Contents "+content+" 0 R >>");stream(img,"/Type /XObject /Subtype /Image /Width "+im.width+" /Height "+im.height+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode",im.bytes);stream(content,"",enc.encode("q\n"+pageWidth+" 0 0 "+pageHeight+" 0 0 cm\n/Im0 Do\nQ\n"));});const xref=length;push("xref\n0 "+offset.length+"\n0000000000 65535 f \n");for(let i=1;i<offset.length;i++)push(String(offset[i]).padStart(10,"0")+" 00000 n \n");push("trailer\n<< /Size "+offset.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");return new Blob(chunks,{type:"application/pdf"});}
-function download(data){const blob=makePdf(renderPages(data)),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=data.title.replace(/[^a-zA-Z0-9_-]+/g,"_")+"_"+(data.mode||"Calendar").replace(/[^a-zA-Z0-9_-]+/g,"_")+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+function download(data,full=false){const blob=makePdf(renderPages(data)),url=URL.createObjectURL(blob),a=document.createElement("a");const slug=v=>v.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-zA-Z0-9_-]+/g,"_");a.href=url;a.download=slug(data.title)+"_"+slug(data.mode||"Calendar")+(full?"_Full":"")+".pdf";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 const button=document.querySelector("#print,#pdf");if(!button)return;
 const output=document.getElementById("output");if(!output)return;
-function label(){const calendar=!!output.querySelector(".calendar-scroll .week");button.textContent=calendar?"PDF":"PDF / Print";button.title=calendar?"Download calendar PDF (A4 portrait)":"Print or save table as PDF";}
+// Every story uses one of two existing calendar state implementations.
+// Keep the original table/filtered-week export; a full export temporarily renders
+// all weeks in the same page, retaining custom settings and imported runtime data.
+const weekControl=document.getElementById("allWeeks");
+const fullButton=weekControl?document.createElement("button"):null;
+if(fullButton){fullButton.id="fullCalendarPdf";fullButton.type="button";fullButton.textContent="Full PDF";fullButton.title="Download all calendar weeks with the current filters";button.after(fullButton);}
+function calendarState(){
+ if(typeof view==="string"&&typeof allWeeks==="boolean"&&typeof week==="number")return {
+  get:()=>({view,allWeeks,week}),set:v=>{view=v.view;allWeeks=v.allWeeks;week=v.week;}
+ };
+ if(typeof state==="object"&&state&&typeof state.view==="string"&&typeof state.allWeeks==="boolean")return {
+  get:()=>({view:state.view,allWeeks:state.allWeeks,week:state.week}),set:v=>{state.view=v.view;state.allWeeks=v.allWeeks;state.week=v.week;}
+ };
+ return null;
+}
+function label(){
+ const calendar=!!output.querySelector(".calendar-scroll .week"),all=calendar&&weekControl?.classList.contains("active");
+ button.textContent=calendar?"PDF":"PDF / Print";
+ button.title=calendar?"Download displayed calendar PDF (A4 portrait)":"Print or save table as PDF";
+ if(fullButton)fullButton.hidden=!!all;
+}
+function fullCalendar(){
+ const controller=calendarState();
+ if(!controller||typeof render!=="function")throw Error("Calendar state unavailable");
+ const previous=controller.get(),scrollX=window.scrollX,scrollY=window.scrollY;
+ let data;
+ try{
+  controller.set({...previous,view:"calendar",allWeeks:true,week:0});render();
+  data=readCalendar();
+  if(!data)throw Error("Full calendar unavailable");
+ }finally{
+  controller.set(previous);render();window.scrollTo(scrollX,scrollY);
+ }
+ download(data,true);
+}
+function report(error){console.error("RoK calendar PDF",error);alert("The calendar PDF could not be generated. Try a smaller calendar selection or use your browser's print function.");}
 new MutationObserver(label).observe(output,{childList:true,subtree:true});label();
-button.addEventListener("click",event=>{const data=readCalendar();if(!data)return;event.preventDefault();event.stopImmediatePropagation();try{download(data);}catch(error){console.error("RoK calendar PDF",error);alert("The calendar PDF could not be generated. Try a smaller calendar selection or use your browser's print function.");}},true);
+button.addEventListener("click",event=>{const data=readCalendar();if(!data)return;event.preventDefault();event.stopImmediatePropagation();try{download(data);}catch(error){report(error);}},true);
+fullButton?.addEventListener("click",()=>{try{fullCalendar();}catch(error){report(error);}});
 })();
