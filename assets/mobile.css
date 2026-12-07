@@ -75,3 +75,14 @@
   .calendar-scroll .event{font-size:13px}
   .slot .control input,.slot .control select{width:100%}
 }
+
+/* Return to timeline controls; screen only, never included in print. */
+@media screen{
+  #jumpToTimelineControls{position:fixed;z-index:90;right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:10px 15px;border:1px solid #c8a15a;border-radius:12px;background:#243955;color:#f6dfa6;font:700 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #0005;cursor:pointer}
+  #jumpToTimelineControls[hidden]{display:none!important}
+  #jumpToTimelineControls:focus-visible{outline:2px solid #f3d398;outline-offset:3px}
+  #jumpToTimelineControls:hover{background:#304968;color:#fff0c8}
+  :root[data-theme=light] #jumpToTimelineControls{background:#fff;color:#60410b;box-shadow:0 4px 16px #24395530}
+  .timeline-jump-target{scroll-margin-top:12px}
+}
+@media print{#jumpToTimelineControls{display:none!important}}
