@@ -44,6 +44,31 @@ const css=document.createElement("style");css.textContent=`
 #preKvkRulesDialog .pre-rules-section[hidden]{display:none!important}
 #preKvkRulesDialog .pre-rules-section h3:first-child{margin-top:0}
 @media(max-width:560px){#preKvkRulesDialog .pre-rules-head{padding:10px;gap:8px}#preKvkRulesDialog h2{font-size:16px}#preKvkRulesDialog .pre-rules-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#preKvkRulesDialog .pre-rules-tab{min-height:50px}}
+
+#preKvkRulesDialog .reward-cards{display:grid;gap:12px;margin-top:16px}
+#preKvkRulesDialog .reward-card{min-width:0;padding:12px;border:1px solid var(--line,#526276);border-radius:10px;background:var(--bg,#101a27)}
+#preKvkRulesDialog .reward-card-header{display:flex;align-items:center;gap:11px;min-width:0}
+#preKvkRulesDialog .reward-card-title{flex:1;min-width:0;line-height:1.35}
+#preKvkRulesDialog .reward-card-title strong{display:block;font-size:15px;color:var(--ink,#e8eef8);overflow-wrap:anywhere}
+#preKvkRulesDialog .reward-card-subtitle{display:block;font-size:12px;font-weight:400;color:var(--muted,#a9b5c6);margin-top:3px}
+#preKvkRulesDialog .reward-card summary.reward-card-header{list-style:none;padding:0;cursor:pointer}
+#preKvkRulesDialog .reward-card summary::-webkit-details-marker{display:none}
+#preKvkRulesDialog .reward-chevron{flex:0 0 9px;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px 2px;color:var(--muted,#a9b5c6)}
+#preKvkRulesDialog details[open]>summary .reward-chevron{transform:rotate(225deg);margin-top:5px;margin-bottom:0}
+#preKvkRulesDialog .reward-card> .reward-list{margin-top:12px;margin-bottom:0}
+#preKvkRulesDialog .reward-pools{display:grid;gap:7px;margin-top:12px}
+#preKvkRulesDialog .reward-pool{min-width:0;border:1px solid var(--line,#526276);border-radius:8px;overflow:hidden;background:var(--panel,#192533)}
+#preKvkRulesDialog .reward-pool>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:10px;line-height:1.35;color:var(--ink,#e8eef8)}
+#preKvkRulesDialog .reward-pool>summary .reward-icon{width:34px;height:34px;flex-basis:34px}
+#preKvkRulesDialog .reward-pool-title{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+#preKvkRulesDialog .reward-pool-count{font-size:11px;color:var(--muted,#a9b5c6);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+#preKvkRulesDialog .reward-pool[open]>summary{border-bottom:1px solid var(--line,#526276)}
+#preKvkRulesDialog .reward-pool>.reward-list{padding:8px;margin:0}
+#preKvkRulesDialog .reward-note{margin-top:10px;font-size:12px;color:var(--muted,#a9b5c6)}
+#preKvkRulesDialog .reward-note>summary{padding:3px 0;font-size:12px}
+#preKvkRulesDialog .reward-note p{font-size:12px;line-height:1.45;margin:5px 0 0}
+#preKvkRulesDialog .reward-card summary:focus-visible{outline:2px solid #dfb767;outline-offset:-2px;border-radius:6px}
+@media(max-width:420px){#preKvkRulesDialog .reward-card{padding:9px}#preKvkRulesDialog .reward-pool>summary{gap:7px;padding:8px}#preKvkRulesDialog .reward-pool-count{font-size:10px}#preKvkRulesDialog .reward-pool-title{font-size:12px}#preKvkRulesDialog .reward-pool>summary .reward-icon{width:30px;height:30px;flex-basis:30px}}
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
 const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
@@ -64,13 +89,18 @@ function rewardHeading(tag,title,pic,bg){const n=e(tag);n.className="reward-head
 function rewardList(parent,rows,id){const icons=rewardIconSets[id];if(!icons||icons.length!==rows.length)throw Error("Reward mapping mismatch "+id);const sum=rows.reduce((n,r)=>n+r[r.length-1],0),list=e("div");list.className="reward-list";list.setAttribute("role","list");rows.forEach((r,i)=>{const row=e("div"),info=e("div"),qty=e("span","Quantity: ×"+(r.length===3?r[1]:1)),pct=e("span",rate(r[r.length-1],sum));row.className="reward-row";row.setAttribute("role","listitem");info.className="reward-info";qty.className="reward-qty";pct.className="reward-rate";pct.setAttribute("aria-label","Drop rate "+pct.textContent);info.append(e("b",r[0]),qty);row.append(rewardIcon(...icons[i]),info,pct);list.append(row)});parent.append(list)}
 
 const a=section("1. Marauders · The Lost Secret",["Defeat Marauders to obtain Worn Leather Satchels. Each satchel awards one random Scrap of Parchment.","Exchange seven different scraps for one Kingdom Supply Chest and 7,000 crusade points. Unused event items expire at the end of the stage.","Parchment trading is 1:1, without cooldown. Identical scraps cannot be exchanged. The localization includes both alliance-only and kingdom-wide trading variants."]);
-const scraps=e("details");scraps.append(rewardHeading("summary","Worn Leather Satchel · 7 equally likely items","155","BGPurple"));rewardList(scraps,[["Pyramid of Khufu",10],["Hanging Gardens of Babylon",10],["Lighthouse of Alexandria",10],["Colossus of Rhodes",10],["Mausoleum at Halicarnassus",10],["Statue of Zeus at Olympia",10],["Temple of Artemis",10]],7031);a.append(scraps);
+function rewardCardHeader(tag,title,subtitle,pic,bg,expandable=false){const n=e(tag),label=e("div"),sub=e("span",subtitle);n.className="reward-card-header";label.className="reward-card-title";sub.className="reward-card-subtitle";label.append(e("strong",title),sub);n.append(rewardIcon(pic,bg),label);if(expandable){const arrow=e("span");arrow.className="reward-chevron";arrow.setAttribute("aria-hidden","true");n.append(arrow)}return n}
+const rewardCards=e("div");rewardCards.className="reward-cards";a.append(rewardCards);
+const scraps=e("details");scraps.className="reward-card";scraps.append(rewardCardHeader("summary","Worn Leather Satchel","1 parchment per satchel · 7 possible items","155","BGPurple",true));rewardList(scraps,[["Pyramid of Khufu",10],["Hanging Gardens of Babylon",10],["Lighthouse of Alexandria",10],["Colossus of Rhodes",10],["Mausoleum at Halicarnassus",10],["Statue of Zeus at Olympia",10],["Temple of Artemis",10]],7031);rewardCards.append(scraps);
 const pools=[
 ["Resources",70271,[["500,000 Food",1,20],["500,000 Wood",1,20],["375,000 Stone",1,20],["200,000 Gold",1,20],["1,500,000 Food",1,5],["1,500,000 Wood",1,5],["1,125,000 Stone",1,5],["600,000 Gold",1,5]]],
 ["Speedups, XP & materials",70272,[["3-Hour Speedup",1,150],["8-Hour Speedup",1,60],["24-Hour Speedup",1,20],["3-Day Speedup",1,11],["10,000 XP Tome",1,90],["50,000 XP Tome",1,60],["Uncommon Leather",1,42],["Uncommon Iron Ore",1,42],["Uncommon Animal Bone",1,14],["Uncommon Ebony",1,42],["Rare Leather",1,9],["Rare Iron Ore",1,9],["Rare Animal Bone",1,3],["Rare Ebony",1,9],["Epic Leather",1,3],["Epic Iron Ore",1,3],["Epic Animal Bone",1,1],["Epic Ebony",1,3]]],
 ["Additional items",70273,[["Golden Key",1,8],["Equipment Key",1,8],["50 Gems",1,10],["100 Gems",1,8],["200 Gems",1,8],["500 Gems",1,8],["Brand-new Starlight Sculpture",1,25],["Epic Commander Sculpture",1,8],["Dazzling Starlight Sculpture",1,12],["1,000 Individual Credits",1,10],["5,000 Individual Credits",1,10],["5,000 Individual Credits",2,35],["5,000 Individual Credits",5,35],["Archer equipment box · ID 7080",1,6],["Infantry equipment box · ID 7081",1,6],["Cavalry equipment box · ID 7082",1,6],["Rare Leather",1,10],["Rare Iron Ore",1,10],["Rare Animal Bone",1,5],["Rare Ebony",1,10]]]];
-a.append(rewardHeading("h3","Kingdom Supply Chest","47","BGOrange"));a.append(e("p","Original box ID 7027: three pools, one draw configured per pool. Drop rates are calculated per pool from the original client Odds values. One draw per pool is configured. Live-server modifiers have not been independently verified."));
-for(const [name,id,rows] of pools){const d=e("details");d.append(e("summary",name+" · "+rows.length+" possible outcomes"));rewardList(d,rows,id);a.append(d)}
+const chest=e("div");chest.className="reward-card";chest.append(rewardCardHeader("div","Kingdom Supply Chest","3 reward pools · 1 draw per pool","47","BGOrange"));rewardCards.append(chest);
+const poolList=e("div");poolList.className="reward-pools";chest.append(poolList);
+const poolIcons=[["23","BGBlue"],["9","BGPurple"],["46","BGOrange"]];
+for(const [i,[name,id,rows]] of pools.entries()){const d=e("details"),summary=e("summary"),title=e("span",name),count=e("span",rows.length+" items"),arrow=e("span");d.className="reward-pool";title.className="reward-pool-title";count.className="reward-pool-count";arrow.className="reward-chevron";arrow.setAttribute("aria-hidden","true");summary.append(rewardIcon(...poolIcons[i]),title,count,arrow);d.append(summary);rewardList(d,rows,id);poolList.append(d)}
+const note=e("details");note.className="reward-note";note.append(e("summary","About drop rates"),e("p","Drop rates are calculated separately for each pool from the original client Odds values (box ID 7027). One draw per pool is configured. Live-server modifiers have not been independently verified."));chest.append(note);
 const b=section("2. Marauder Encampments · Clash of Civilizations",["Encampments must be defeated by rallies. Each participant receives the same individual crusade points. Each destroyed encampment also earns camp or kingdom points.","Participants receive rewards; the localization states that troops dealing more damage receive greater rewards. Exact item amounts are not yet mapped to the active event."]);
 table(b,["Variant","Individual","Camp / Kingdom"],[["Standard","10,000","50,000"],["Speedup variant","20,000","100,000"]]);b.append(e("p","Both configurations exist in the game files; story-specific assignment is not confirmed."));
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
