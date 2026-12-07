@@ -3,7 +3,7 @@ Sources: lc_kingdomwar_update.dat, lc_store(1).dat, exceldata_1114.bin
 XLSC MD5 42fa896a844ac797250f0cf7c7d99840. */
 (()=>{"use strict";
 const compareProvider=typeof window.rokCompareTrainingTimelines==="function"?window.rokCompareTrainingTimelines:null;
-const bar=compareProvider?document.querySelector("#registrationPanel .heading"):document.getElementById("preEventDates");if(!bar)return;
+const bar=compareProvider?document.querySelector("#preKvkPanel .heading"):document.getElementById("preEventDates");if(!bar)return;
 const css=document.createElement("style");css.textContent=`
 #preKvkRulesButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
 #preKvkRulesDialog{width:min(760px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:0;box-sizing:border-box}
@@ -77,6 +77,12 @@ const button=document.createElement("button");button.id="preKvkRulesButton";butt
 
 const prepCss=document.createElement("style");prepCss.textContent=`
 #preKvkPrepButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
+#preKvkPanel > .heading.prep-heading{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:center}
+#preKvkPanel > .heading.prep-heading > h2{grid-column:1/3;min-width:0}
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton{grid-column:3;justify-self:center;width:min(100%,236px);min-height:40px;padding:8px 14px;font-size:14px;font-weight:750;background:#a77b32;color:#fff;border:1px solid #d6b36c;box-shadow:0 1px 5px #0002}
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton:hover:not(:disabled){background:#916526;color:#fff}
+@media(max-width:650px){#preKvkPanel > .heading.prep-heading{gap:6px}#preKvkPanel > .heading.prep-heading > #preKvkPrepButton{font-size:11px;padding:7px 4px;white-space:normal;line-height:1.2;min-height:34px}}
+
 #preKvkPrepDialog{width:min(920px,calc(100% - 24px));max-height:88dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:14px;padding:18px;box-sizing:border-box}
 #preKvkPrepDialog::backdrop{background:#0009}
 #preKvkPrepDialog .prep-head,#preKvkPrepDialog .prep-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -117,7 +123,7 @@ const prepDialog=document.createElement("dialog");prepDialog.id="preKvkPrepDialo
 prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><div class="prep-actions"><button type="button" id="prepExportPng">Export PNG</button><button type="button" class="prep-close">Close</button></div></div><div class="prep-dates"><div class="prep-stage">KvK Registration (UTC)<strong id="prepRegistration">—</strong></div><div class="prep-stage">KvK Start (UTC)<strong id="prepKvkStart">—</strong></div><div class="prep-stage">Stage 3 · Troop Training (UTC)<strong id="prepStageStart">—</strong></div></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table>';
 document.body.append(prepDialog);
 function prepSelected(){return compareProvider?compareProvider():null}
-function syncPrepCompare(){if(!compareProvider)return;const item=prepSelected();prepBtn.disabled=!item||![item.reg,item.base,item.start].every(Number.isFinite)}
+function syncPrepCompare(){if(!compareProvider)return;const item=prepSelected();prepBtn.disabled=!item||![item.reg,item.base,item.start].every(Number.isFinite);const panel=document.getElementById("preKvkPanel"),target=panel?.hidden?document.querySelector("#registrationPanel .heading"):bar;if(target&&prepBtn.parentElement!==target)target.append(prepBtn);bar.classList.toggle("prep-heading",prepBtn.parentElement===bar)}
 if(compareProvider){const card=prepDialog.querySelector("#prepKvkStart").parentElement;card.firstChild.textContent="KvK Start · Normal (UTC)";}
 const prepSpeed=prepDialog.querySelector("#prepTrainingSpeed"),prepRows=prepDialog.querySelector("#prepTrainingRows"),prepStage=prepDialog.querySelector("#prepStageStart");
 const prepStages=document.getElementById("preEventStages");
