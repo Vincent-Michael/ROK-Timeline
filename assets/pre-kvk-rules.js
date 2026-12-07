@@ -73,6 +73,46 @@ const css=document.createElement("style");css.textContent=`
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
 const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
+
+const prepCss=document.createElement("style");prepCss.textContent=`
+#preKvkPrepButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
+#preKvkPrepDialog{width:min(780px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:16px;box-sizing:border-box}
+#preKvkPrepDialog::backdrop{background:#0009}
+#preKvkPrepDialog .prep-head,#preKvkPrepDialog .prep-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#preKvkPrepDialog h2{margin:0;font-size:19px;color:inherit}
+#preKvkPrepDialog .prep-controls{margin:12px 0}
+#preKvkPrepDialog .prep-controls label{display:flex;align-items:center;gap:8px;font-size:13px}
+#preKvkPrepDialog input{width:88px;padding:7px;border:1px solid var(--line,#526276);border-radius:6px;color:var(--ink,#e8eef8);background:var(--bg,#101a27)}
+#preKvkPrepDialog .prep-stage{margin:14px 0;padding:12px;border:1px solid var(--line,#526276);border-radius:8px;background:var(--bg,#101a27);font-size:13px}
+#preKvkPrepDialog .prep-stage strong{display:block;font-size:17px;margin-top:3px}
+#preKvkPrepDialog table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
+#preKvkPrepDialog th,#preKvkPrepDialog td{padding:10px 6px;border-bottom:1px solid var(--line,#526276);text-align:center;vertical-align:middle;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#preKvkPrepDialog th:first-child{width:13%}
+#preKvkPrepDialog td:first-child{font-weight:750}
+#preKvkPrepDialog td strong{display:block;font-size:13px;line-height:1.35;color:var(--ink,#e8eef8)}
+#preKvkPrepDialog td small{display:block;font-size:11px;color:var(--muted,#a9b5c6);margin-top:5px}
+#preKvkPrepDialog .prep-note{font-size:12px;line-height:1.5;color:var(--muted,#a9b5c6);margin:12px 0 0}
+@media(max-width:520px){#preKvkPrepDialog{padding:10px}#preKvkPrepDialog h2{font-size:16px}#preKvkPrepDialog th,#preKvkPrepDialog td{padding:9px 3px;font-size:11px}#preKvkPrepDialog td strong{font-size:11px}#preKvkPrepDialog td small{font-size:10px}#preKvkPrepButton{font-size:11px}}
+@media print{#preKvkPrepButton,#preKvkPrepDialog{display:none!important}}
+`;document.head.append(prepCss);
+const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id="preKvkPrepButton";prepBtn.className="no-print";prepBtn.textContent="Training Prep";bar.insertBefore(prepBtn,button);
+const prepDialog=document.createElement("dialog");prepDialog.id="preKvkPrepDialog";prepDialog.className="no-print";prepDialog.setAttribute("aria-labelledby","preKvkPrepTitle");
+prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><button type="button" class="prep-close">Close</button></div><div class="prep-stage">Stage 3 · Troop Training · starts (UTC)<strong id="prepStageStart">—</strong></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table><p class="prep-note">Start dates (UTC) are calculated to finish at the opening of Stage 3. Collect troops only after the stage begins. Times are per training queue, not split across buildings. Base time: T5 120s, T4 80s (client table training_Training, schema 0); upgrade estimated as the 40s difference. Verify the actual in-game queue timer and available training capacity before starting.</p>';
+document.body.append(prepDialog);
+const prepSpeed=prepDialog.querySelector("#prepTrainingSpeed"),prepRows=prepDialog.querySelector("#prepTrainingRows"),prepStage=prepDialog.querySelector("#prepStageStart");
+const prepStages=document.getElementById("preEventStages");
+function prepStart(){const range=prepStages?.querySelectorAll(".pre-event-stage")[2]?.querySelector("span")?.title;return Date.parse((range||"").split(" – ")[0])}
+const prepDateFmt=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
+function prepDateParts(ms){const d=new Date(ms);return [prepDateFmt.format(d),d.toISOString().slice(11,19)+" UTC"]}
+function prepDuration(seconds){const d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
+function renderPrep(){const start=prepStart(),speed=Math.max(0,Math.min(10000,Number(prepSpeed.value)||0));prepStage.textContent=Number.isFinite(start)?prepDateParts(start).join(" · "):"Enter a valid timeline date";prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");th.textContent=n/1000+"K";tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=Math.ceil(n*base/(1+speed/100));if(Number.isFinite(start)){for(const part of prepDateParts(start-seconds*1000)){const line=document.createElement("strong");line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
+prepBtn.addEventListener("click",()=>{renderPrep();if(!prepDialog.open)prepDialog.showModal()});
+prepDialog.querySelector(".prep-close").onclick=()=>prepDialog.close();
+prepDialog.querySelector("#prepResetSpeed").onclick=()=>{prepSpeed.value="100";renderPrep()};
+prepSpeed.addEventListener("input",renderPrep);prepSpeed.addEventListener("change",()=>{prepSpeed.value=String(Math.max(0,Math.min(10000,Number(prepSpeed.value)||0)));renderPrep()});
+if(prepStages)new MutationObserver(()=>{if(prepDialog.open)renderPrep()}).observe(prepStages,{childList:true,subtree:true,attributes:true,attributeFilter:["title"]});
+prepDialog.addEventListener("click",ev=>{if(ev.target===prepDialog){const rect=prepDialog.getBoundingClientRect();if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)prepDialog.close()}});
+
 const dialog=document.createElement("dialog");dialog.id="preKvkRulesDialog";dialog.className="no-print";dialog.setAttribute("aria-labelledby","preKvkRulesTitle");
 dialog.innerHTML='<div class="pre-rules-head"><h2 id="preKvkRulesTitle">Eve of the Crusade · Rules & Rewards</h2><button type="button" class="pre-rules-close">Close</button></div><div class="pre-rules-body"></div>';
 document.body.append(dialog);const body=dialog.querySelector(".pre-rules-body");
