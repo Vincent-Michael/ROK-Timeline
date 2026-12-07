@@ -238,7 +238,7 @@ const trainingMilestones=[
 ];
 const trainingOriginalIcons=new Set(["10","12","13","2043","2252"]);
 function trainingRewardIcon(pic,bg){if(!trainingOriginalIcons.has(pic))return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src="./assets/img_icon_item_"+pic+".webp?v=1.3.142";n.append(sprite(bg,"rarity"),img);return n}
-const milestoneTitle=e("h3","Stage 3 Rewards");const milestoneSource=e("p","Screenshot reference · Clash of Civilizations · June 5–10, 2026. Reward groups and availability by story are not yet verified in the client files.");milestoneSource.className="training-source";
+const milestoneTitle=e("h3","Stage 3 Rewards");
 const milestoneGrid=e("div");milestoneGrid.className="training-milestones";
 for(const [points,rewards] of trainingMilestones){
  const card=e("article");card.className="training-milestone";card.dataset.points=String(points);card.append(e("h4",points.toLocaleString("en-US")+" Points"));
@@ -251,7 +251,7 @@ for(const [points,rewards] of trainingMilestones){
  }
  card.append(items);milestoneGrid.append(card);
 }
-c.append(milestoneTitle,milestoneGrid,milestoneSource);
+c.append(milestoneTitle,milestoneGrid);
 
 
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
