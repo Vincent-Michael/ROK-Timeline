@@ -35,7 +35,7 @@ const buildStoryPreviews=function buildStoryPreviews(compare,home){
     if(e.params?.siege)slot.siege=e.params.siege;
     const x=calculateSlot(slot);
     if(x.base!==dateUTC(e.kvkStart))throw Error("Preview LK opening mismatch: "+story.title+" "+e.label);
-    return {x,label:e.label,reg:e.date,base:e.kvkStart,estimated:!e.kvkConfirmed,relative:false};
+    return {x,label:e.label,reg:e.date,base:e.kvkStart,estimated:!e.kvkConfirmed,relative:false,fixedPassOpening:v.fixed===true};
    });
   }
   const results=columns.map(c=>c.x);
