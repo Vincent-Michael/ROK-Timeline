@@ -239,7 +239,7 @@ if(schema!=="normal"||!Number.isFinite(base)||!Number.isFinite(reg)||!Number.isI
 const seasonEnd=kvkEnd(base,schema),events=[],chapters=[];let t=base;
 const add=(name,ms,cat,end=ms,note="Timing subject to in-game verification.")=>events.push({name,ms,cat,end,note});
 const registrationPhases=["Registration","Registration","Pre-Matchmaking","Pre-Matchmaking","Pre-Matchmaking","Pre-Matchmaking","By-Election","Matchmaking","Matchmaking","Matchmaking Reveal / Diplomacy","Matchmaking Reveal / Diplomacy"];
-registrationPhases.forEach((name,i)=>{const ms=reg+i*D;if(ms<base)add(name,ms,"reg",Math.min(ms+D,base),"Reference registration schedule; actual story availability and matchmaking require verification.")});
+registrationPhases.forEach((name,i)=>{const ms=reg+i*D;if(ms<base)add(name,ms,"reg",Math.min(ms+D,base),"")});
 add("Lost Kingdom opens",base,"pre");
 ["Marauders","Marauder Encampments","Troop Training"].forEach((n,i)=>{for(let j=0;j<2;j++)add("Pre-KvK · "+n+" · Day "+(j+1)+"/2",base+(i*2+j)*D,"pre",base+(i*2+j+1)*D,"Pre-KvK takes place inside the Lost Kingdom.")});
 add("Pre-KvK ends",base+6*D,"pre");
