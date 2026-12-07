@@ -214,6 +214,45 @@ const b=section("2. Marauder Encampments · Clash of Civilizations",["Encampment
 table(b,["Variant","Individual","Camp / Kingdom"],[["Standard","10,000","50,000"],["Speedup variant","20,000","100,000"]]);b.append(e("p","Both configurations exist in the game files; story-specific assignment is not confirmed."));
 
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
+/* Screenshot reference only: IMG_6758.webp, IMG_6759.webp, June 5–10 2026.
+   The native reward-group and story assignment are not verified.
+   Cropped in-game icon fallbacks: crystal, green building, blue building,
+   research, training, unidentified token. Replace with original sprites later. */
+const trainingStyle=e("style");trainingStyle.textContent="\n#preKvkRulesDialog .training-milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}\n#preKvkRulesDialog .training-milestone{padding:10px;border:1px solid var(--line,#526276);border-radius:9px;background:var(--bg,#101a27);min-width:0}\n#preKvkRulesDialog .training-milestone h4{margin:0 0 8px;color:#dfb767;font-size:15px;font-variant-numeric:tabular-nums}\n[data-theme=\"light\"] #preKvkRulesDialog .training-milestone h4{color:#805b1a}\n#preKvkRulesDialog .training-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px}\n#preKvkRulesDialog .training-item{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;gap:3px;line-height:1.2}\n#preKvkRulesDialog .training-item .reward-icon{width:48px;height:48px;flex:none}\n#preKvkRulesDialog .training-item .training-crop{position:absolute;inset:7px 4px;background-image:url(\"data:image/webp;base64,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\");background-size:600% 100%;background-repeat:no-repeat}\n#preKvkRulesDialog .training-item-name{font-size:10px;overflow-wrap:anywhere;color:var(--muted,#a9b5c6)}\n#preKvkRulesDialog .training-item-qty{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}\n#preKvkRulesDialog .training-source{font-size:12px;color:var(--muted,#a9b5c6)}\n@media(max-width:560px){#preKvkRulesDialog .training-milestones{grid-template-columns:1fr}#preKvkRulesDialog .training-items{grid-template-columns:repeat(3,minmax(0,1fr))}}\n";document.head.append(trainingStyle);
+const trainingItems={
+  crystal10:["Crystals","10,000",0,"BGBlue"],crystal50:["Crystals","50,000",0,"BGBlue"],
+  food50:["Food","50,000","23","BGGreen"],food150:["Food","150,000","23","BGBlue"],
+  wood50:["Wood","50,000","22","BGGreen"],wood150:["Wood","150,000","22","BGBlue"],
+  stone:["Stone","112,500","21","BGBlue"],gold:["Gold","50,000","20","BGBlue"],
+  build10:["Building","10m",1,"BGGreen"],build60:["Building","60m",2,"BGBlue"],
+  universal60:["Universal","60m","9","BGBlue"],universal3h:["Universal","3h","9","BGBlue"],
+  research60:["Research","60m",3,"BGBlue"],training60:["Training","60m",4,"BGBlue"],
+  token:["Token","",5,"BGPurple"],gems:["Gems","500","19","BGBlue"],key:["Golden Key","","46","BGOrange"]
+};
+const trainingMilestones=[
+ [6000,[["crystal10",3],["food50",5],["wood50",5],["build10",1],["token",10]]],
+ [16000,[["crystal10",5],["food150",2],["wood150",2],["stone",2],["gold",2],["token",50]]],
+ [30000,[["crystal10",8],["universal60",2],["build60",2],["research60",2],["training60",2]]],
+ [80000,[["crystal10",12],["universal60",3],["build60",3],["research60",3],["training60",3]]],
+ [130000,[["crystal50",3],["food150",7],["wood150",7],["stone",7],["gold",7],["token",240]]],
+ [200000,[["crystal50",6],["gems",1],["key",3],["universal3h",1]]]
+];
+function trainingRewardIcon(pic,bg){if(typeof pic==="string")return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const crop=e("span");crop.className="training-crop";crop.style.backgroundPosition=(pic*20)+"% 0";n.append(sprite(bg,"rarity"),crop);return n}
+const milestoneTitle=e("h3","Stage 3 Rewards");const milestoneSource=e("p","Screenshot reference · Clash of Civilizations · June 5–10, 2026. Reward groups and availability by story are not yet verified in the client files.");milestoneSource.className="training-source";
+const milestoneGrid=e("div");milestoneGrid.className="training-milestones";
+for(const [points,rewards] of trainingMilestones){
+ const card=e("article");card.className="training-milestone";card.dataset.points=String(points);card.append(e("h4",points.toLocaleString("en-US")+" Points"));
+ const items=e("div");items.className="training-items";items.setAttribute("role","list");
+ for(const [key,qty] of rewards){
+  const [name,value,pic,bg]=trainingItems[key],item=e("div");item.className="training-item";item.setAttribute("role","listitem");item.dataset.item=key;item.dataset.quantity=String(qty);
+  item.title=(value?value+" ":"")+name+" ×"+qty+(key==="token"?" (exact item name unverified)":"");
+  const label=e("span",name),quantity=e("span",(value?value+" · ":"")+"×"+qty);label.className="training-item-name";quantity.className="training-item-qty";
+  item.append(trainingRewardIcon(pic,bg),quantity,label);items.append(item);
+ }
+ card.append(items);milestoneGrid.append(card);
+}
+c.append(milestoneTitle,milestoneSource,milestoneGrid);
+
 
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
