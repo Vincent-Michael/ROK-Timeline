@@ -24,7 +24,7 @@ const buildStoryPreviews=function buildStoryPreviews(compare,home){
  const out={};
  for(const story of stories){
   const variants=VARIANTS.filter(v=>v.story===story.title);if(!variants.length){if(story.route)throw Error("Missing preview variant: "+story.title);continue}
-  const announced=(story.registrations||[]).filter(e=>e.date&&e.kvkStart);
+  const announced=(story.registrations||[]).filter(e=>e.date&&e.kvkStart&&e.kvkConfirmed===true);if(!announced.length)continue;
   let columns;
   if(announced.length){
    columns=announced.map(e=>{
@@ -37,7 +37,7 @@ const buildStoryPreviews=function buildStoryPreviews(compare,home){
     if(x.base!==dateUTC(e.kvkStart))throw Error("Preview LK opening mismatch: "+story.title+" "+e.label);
     return {x,label:e.label,reg:e.date,base:e.kvkStart,estimated:!e.kvkConfirmed,relative:false};
    });
-  }else columns=variants.map(v=>({x:calculateSlot(defaultSlot(v.id)),label:v.label,relative:true}));
+  }
   const results=columns.map(c=>c.x);
   const rows=rowsFor(results).map(r=>({label:r.label,values:r.values.map((value,i)=>{
    if(!value||!Number.isFinite(value.ms))return null;
