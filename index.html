@@ -195,8 +195,7 @@ html:has(.crystal-info-dialog[open]){overflow:hidden}
 /* Home story hover preview: same milestone rows as Compare Timelines. */
 .story-pass-preview[hidden]{display:none!important}
 .story-pass-preview{position:fixed;z-index:1000;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:hidden;background:var(--panel);color:var(--ink);border:1px solid var(--gold);border-radius:10px;padding:15px;box-shadow:0 12px 35px #0009;pointer-events:none}
-.story-pass-preview-title{font-size:18px;font-weight:800;line-height:1.25;color:var(--gold);margin:0 0 5px}
-.story-pass-preview-sub{font-size:12px;color:var(--muted);margin:0 0 10px}
+.story-pass-preview-title{font-size:18px;font-weight:800;line-height:1.25;color:var(--gold);margin:0 0 8px}
 .story-pass-preview-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:14px;line-height:1.35;font-variant-numeric:tabular-nums}
 .story-pass-preview-table th,.story-pass-preview-table td{padding:7px 11px;border:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
 .story-pass-preview-table thead th{background:var(--head);color:#fff;font-size:13px;vertical-align:top}
@@ -255,7 +254,7 @@ $('theme').onclick=()=>{let root=document.documentElement;root.dataset.theme=roo
  const hover=el("div","story-pass-preview");hover.hidden=true;hover.setAttribute("aria-hidden","true");document.body.append(hover);
  let active=null;
  function dateLabel(iso){return new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(iso+"T00:00:00Z"))}
- function tableFor(d,i){const c=d.columns[i],wrap=el("div");wrap.append(el("p","story-pass-preview-sub","Calculated pass openings · UTC · Compare defaults"));
+ function tableFor(d,i){const c=d.columns[i],wrap=el("div");
  const table=el("table","story-pass-preview-table"),thead=el("thead"),tr=el("tr"),first=el("th","","Milestone"),th=el("th","",c.label);first.scope="col";th.scope="col";
  th.append(el("small","pass-detail","Reg: "+dateLabel(c.reg)),el("small","pass-detail","Start: "+dateLabel(c.base)));tr.append(first,th);thead.append(tr);table.append(thead);
  const body=el("tbody");for(const r of d.rows){const row=el("tr"),label=el("th","",r.label),v=r.values[i];label.scope="row";const cell=el("td","",v?v.value:"—");if(v?.detail)cell.append(el("small","pass-detail",v.detail));row.append(label,cell);body.append(row)}table.append(body);wrap.append(table);return wrap;
