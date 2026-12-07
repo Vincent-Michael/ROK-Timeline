@@ -69,6 +69,24 @@ const css=document.createElement("style");css.textContent=`
 #preKvkRulesDialog .reward-note p{font-size:12px;line-height:1.45;margin:5px 0 0}
 #preKvkRulesDialog .reward-card summary:focus-visible{outline:2px solid #dfb767;outline-offset:-2px;border-radius:6px}
 @media(max-width:420px){#preKvkRulesDialog .reward-card{padding:9px}#preKvkRulesDialog .reward-pool>summary{gap:7px;padding:8px}#preKvkRulesDialog .reward-pool-count{font-size:10px}#preKvkRulesDialog .reward-pool-title{font-size:12px}#preKvkRulesDialog .reward-pool>summary .reward-icon{width:30px;height:30px;flex-basis:30px}}
+
+#preKvkRulesDialog #preKvkPanel1 .stage2-milestones{display:grid;gap:0;margin-top:12px;border:1px solid var(--line,#526276);border-radius:8px;overflow:hidden}
+#preKvkRulesDialog #preKvkPanel1 .stage2-milestone{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:9px;padding:10px;background:var(--panel,#192533);border-bottom:1px solid var(--line,#526276)}
+#preKvkRulesDialog #preKvkPanel1 .stage2-milestone:last-child{border-bottom:0}
+#preKvkRulesDialog #preKvkPanel1 .stage2-milestone:nth-child(even){background:var(--bg,#101a27)}
+#preKvkRulesDialog #preKvkPanel1 .stage2-points{display:flex;flex-direction:column;line-height:1.25;font-variant-numeric:tabular-nums}
+#preKvkRulesDialog #preKvkPanel1 .stage2-points strong{font-size:17px;color:var(--ink,#e8eef8)}
+#preKvkRulesDialog #preKvkPanel1 .stage2-points small{font-size:10px;color:var(--muted,#a9b5c6);text-transform:uppercase;letter-spacing:.04em}
+#preKvkRulesDialog #preKvkPanel1 .stage2-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px;align-items:start}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;text-align:center;line-height:1.2}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item .reward-icon{width:46px;height:46px;flex:0 0 46px}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item-icon{position:relative;display:grid;place-items:center;width:46px;height:46px}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item-quantity{position:absolute;z-index:3;right:-2px;bottom:-2px;min-width:16px;padding:2px 3px;border-radius:4px;background:#111b26;color:#fff;font-size:10px;font-weight:800;line-height:1;border:1px solid #d5ab59}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item-amount{font-size:12px;font-weight:750;color:var(--ink,#e8eef8);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#preKvkRulesDialog #preKvkPanel1 .stage2-item-name{font-size:11px;color:var(--muted,#a9b5c6);overflow-wrap:anywhere}
+#preKvkRulesDialog #preKvkPanel1 .stage2-unknown{display:grid;place-items:center;width:46px;height:46px;border:1px dashed var(--line,#526276);border-radius:7px;background:var(--bg,#101a27);color:var(--muted,#a9b5c6);font-size:22px;font-weight:700}
+#preKvkRulesDialog #preKvkPanel1 .stage2-total{margin-top:10px}
+@media(max-width:520px){#preKvkRulesDialog #preKvkPanel1 .stage2-milestone{grid-template-columns:1fr;padding:9px;gap:8px}#preKvkRulesDialog #preKvkPanel1 .stage2-points{flex-direction:row;align-items:baseline;gap:6px}#preKvkRulesDialog #preKvkPanel1 .stage2-items{grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:5px}#preKvkRulesDialog #preKvkPanel1 .stage2-item-amount{font-size:11px}#preKvkRulesDialog #preKvkPanel1 .stage2-item-name{font-size:10px}}
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
 const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
@@ -110,18 +128,24 @@ const stage2Cards=e("div");stage2Cards.className="reward-cards";b.append(stage2C
 const milestoneCard=e("div");milestoneCard.className="reward-card";stage2Cards.append(milestoneCard);
 milestoneCard.append(rewardCardHeader("div","Encampment Stage Rewards","Individual crusade points · 7 milestones","47","BGOrange"));
 milestoneCard.append(e("p","Earn individual crusade points to unlock these rewards."));
+// Item icon artwork from the original client sprite atlas already used in Stage 1.
+// Exact chest identity and the four 60-minute speedup categories remain unverified.
+const stage2Resource=(name,pic,amount,qty,bg="BGBlue")=>({name,pic,bg,amount,qty});
+const stage2Set=(qty)=>[stage2Resource("Food","23","150,000",qty),stage2Resource("Wood","22","150,000",qty),stage2Resource("Stone","21","112,500",qty),stage2Resource("Gold","20","50,000",qty)];
+const stage2Speed=(name,amount,qty,bg="BGBlue")=>({name,pic:"9",bg,amount,qty});
 const milestoneRows=[
-["10,000",["250,000 Food","250,000 Wood","10-Minute Building Speedup ×1"]],
-["20,000",["300,000 Food","300,000 Wood","225,000 Stone","100,000 Gold"]],
-["50,000",["60-Minute Speedups ×2 each (4 types)"]],
-["100,000",["600,000 Food","600,000 Wood","450,000 Stone","200,000 Gold"]],
-["200,000",["60-Minute Speedups ×3 each (4 types)"]],
-["300,000",["1,050,000 Food","1,050,000 Wood","787,500 Stone","350,000 Gold"]],
-["400,000",["500 Gems","Reward Chest ×1","3-Hour Speedup ×1"]]
+["10,000",[stage2Resource("Food","23","50,000",5,"BGGreen"),stage2Resource("Wood","22","50,000",5,"BGGreen"),stage2Speed("Building Speedup","10m",1,"BGGreen")]],
+["20,000",stage2Set(2)],
+["50,000",[stage2Speed("Speedups · 4 types","60m each",2)]],
+["100,000",stage2Set(4)],
+["200,000",[stage2Speed("Speedups · 4 types","60m each",3)]],
+["300,000",stage2Set(7)],
+["400,000",[{name:"Gems",pic:"19",bg:"BGBlue",amount:"500",qty:1},{name:"Reward Chest",pic:null,amount:"Chest",qty:1},stage2Speed("Speedup","3h",1)]]
 ];
-const milestoneList=e("div");milestoneList.className="reward-pools";milestoneCard.append(milestoneList);
-for(const [points,rewards] of milestoneRows){const row=e("div"),head=e("div"),label=e("strong",points+" points"),items=e("div");row.className="reward-pool";row.style.padding="10px";head.className="reward-card-header";head.append(label);label.style.color="inherit";items.style.cssText="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px";for(const reward of rewards){const chip=e("span",reward);chip.style.cssText="padding:5px 8px;border:1px solid var(--line,#526276);border-radius:6px;font-size:12px;background:var(--bg,#101a27)";items.append(chip)}row.append(head,items);milestoneList.append(row)}
-const totals=e("details");totals.className="reward-pool";const totalHead=e("summary"),totalTitle=e("span","Total Stage Rewards"),totalArrow=e("span");totalTitle.className="reward-pool-title";totalArrow.className="reward-chevron";totalArrow.setAttribute("aria-hidden","true");totalHead.append(totalTitle,totalArrow);totals.append(totalHead);table(totals,["Reward","Total"],[["Food","2,200,000"],["Wood","2,200,000"],["Stone","1,462,500"],["Gold","650,000"],["Speedups (all types)","23h 10m"],["Gems","500"],["Reward Chest","1"]]);milestoneList.append(totals);
+function stage2Tile(item){const tile=e("div"),iconWrap=e("div"),quantity=e("span","×"+item.qty),amount=e("strong",item.amount),name=e("span",item.name);tile.className="stage2-item";iconWrap.className="stage2-item-icon";quantity.className="stage2-item-quantity";amount.className="stage2-item-amount";name.className="stage2-item-name";let artwork;if(item.pic){artwork=rewardIcon(item.pic,item.bg)}else{artwork=e("span","?");artwork.className="stage2-unknown";artwork.setAttribute("aria-hidden","true")}iconWrap.append(artwork,quantity);tile.title=item.amount+" "+item.name+" ×"+item.qty+(item.name.includes("4 types")?" per type":"");tile.append(iconWrap,amount,name);return tile}
+const milestoneList=e("div");milestoneList.className="stage2-milestones";milestoneCard.append(milestoneList);
+for(const [points,rewards] of milestoneRows){const row=e("div"),head=e("div"),items=e("div");row.className="stage2-milestone";head.className="stage2-points";head.append(e("strong",points),e("small","Points"));items.className="stage2-items";rewards.forEach(item=>items.append(stage2Tile(item)));row.append(head,items);milestoneList.append(row)}
+const totals=e("details");totals.className="reward-pool stage2-total";const totalHead=e("summary"),totalTitle=e("span","Total Stage Rewards"),totalArrow=e("span");totalTitle.className="reward-pool-title";totalArrow.className="reward-chevron";totalArrow.setAttribute("aria-hidden","true");totalHead.append(totalTitle,totalArrow);totals.append(totalHead);const totalItems=e("div");totalItems.className="stage2-items";totalItems.style.padding="12px 8px";[stage2Resource("Food","23","2,200,000",1),stage2Resource("Wood","22","2,200,000",1),stage2Resource("Stone","21","1,462,500",1),stage2Resource("Gold","20","650,000",1),stage2Speed("All Speedups","23h 10m",1),{name:"Gems",pic:"19",bg:"BGBlue",amount:"500",qty:1},{name:"Reward Chest",pic:null,amount:"Chest",qty:1}].forEach(item=>totalItems.append(stage2Tile(item)));totals.append(totalItems);milestoneCard.append(totals);
 const stage2Note=e("details");stage2Note.className="reward-note";stage2Note.append(e("summary","About these rewards"),e("p","Milestones and quantities are based on the November 2026 reference guide. The active event reward mapping, specific chest name and speedup types have not been independently confirmed in the original game files. Rewards may differ by story."));milestoneCard.append(stage2Note);
 const c=section("3. Troop Training · Prepare For Battle",["Train troops to earn individual and camp/kingdom crusade points. Upgrades award the difference between the two tier values."]);table(c,["Troop tier","Points per unit"],[["T1",1],["T2",2],["T3",4],["T4",8],["T5",20]]);
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
