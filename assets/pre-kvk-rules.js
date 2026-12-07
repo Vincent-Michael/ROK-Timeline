@@ -139,7 +139,7 @@ const prepDateFmt=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",y
 function prepDateParts(ms){const d=new Date(ms);return [prepDateFmt.format(d),d.toISOString().slice(11,19)+" UTC"]}
 function prepDuration(seconds){const d=Math.floor(seconds/86400),h=Math.floor(seconds%86400/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (d?d+"d ":"")+[h,m,s].map(x=>String(x).padStart(2,"0")).join(":")}
 function prepDateCard(el,ms,withTime=true){el.replaceChildren();if(!Number.isFinite(ms)){el.textContent="—";return}const [date,time]=prepDateParts(ms);el.textContent=date;if(withTime){const line=document.createElement("span");line.textContent=time;el.append(line)}}
-function renderPrep(){const start=prepStart(),speed=prepCurrentSpeed();prepDateCard(prepDialog.querySelector("#prepRegistration"),prepReg(),false);prepDateCard(prepDialog.querySelector("#prepKvkStart"),prepKvkStart());prepDialog.querySelector("#prepExportPng").disabled=![prepReg(),prepKvkStart(),start].every(Number.isFinite);prepDateCard(prepStage,start);prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");const count=document.createElement("span");count.className="prep-count";count.textContent=n/1000+"K";th.append(count);tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=prepSeconds(n,base,speed);if(Number.isFinite(start)){for(const [i,part] of prepDateParts(start-seconds*1000).entries()){const line=document.createElement("strong");line.className=i===0?"prep-date":"prep-time";line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.className="prep-duration";duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
+function renderPrep(){const start=prepStart(),speed=prepCurrentSpeed();prepDateCard(prepDialog.querySelector("#prepRegistration"),prepReg(),false);prepDateCard(prepDialog.querySelector("#prepKvkStart"),prepKvkStart());prepDialog.querySelector("#prepExportPng").disabled=![prepReg(),prepKvkStart(),start].every(Number.isFinite);prepDialog.querySelector("#prepBuffPlanButton").disabled=!Number.isFinite(start);if(buffPlanDialog.open)renderBuffPlan();prepDateCard(prepStage,start);prepRows.replaceChildren();for(const n of [12000,22000,52000]){const tr=document.createElement("tr"),th=document.createElement("td");const count=document.createElement("span");count.className="prep-count";count.textContent=n/1000+"K";th.append(count);tr.append(th);for(const base of [120,80,40]){const td=document.createElement("td"),seconds=prepSeconds(n,base,speed);if(Number.isFinite(start)){for(const [i,part] of prepDateParts(start-seconds*1000).entries()){const line=document.createElement("strong");line.className=i===0?"prep-date":"prep-time";line.textContent=part;td.append(line)}}else{td.textContent="—"}const duration=document.createElement("small");duration.className="prep-duration";duration.textContent=prepDuration(seconds);td.append(duration);tr.append(td)}prepRows.append(tr)}}
 
 function prepExport(){
   const start=prepStart(),reg=prepReg(),kvk=prepKvkStart(),speed=prepCurrentSpeed();
@@ -171,6 +171,88 @@ function prepExport(){
   }catch(err){canvas.width=canvas.height=1;renderPrep();alert("PNG export failed: "+err.message)}
 }
 prepDialog.querySelector("#prepExportPng").addEventListener("click",prepExport);
+
+/* Training Buff Plan: exact UTC start windows, using the existing training calculation. */
+const buffPlanCss=document.createElement("style");
+buffPlanCss.textContent=`
+#prepBuffPlanButton{border-color:#ad8749;font-weight:750}
+#preKvkBuffPlanDialog{width:min(820px,calc(100% - 20px));max-height:91dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:0;box-sizing:border-box}
+#preKvkBuffPlanDialog::backdrop{background:#0009}
+#preKvkBuffPlanDialog .buff-head{position:sticky;top:0;z-index:2;background:var(--panel,#192533);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line,#526276)}
+#preKvkBuffPlanDialog h2{font-size:20px;margin:0;color:inherit}
+#preKvkBuffPlanDialog .buff-actions{display:flex;gap:8px;flex-wrap:wrap}
+#preKvkBuffPlanDialog .buff-body{padding:14px 18px 18px}
+#preKvkBuffPlanDialog .buff-meta{font-size:13px;font-weight:650;color:var(--muted,#a9b5c6);margin:0 0 8px;line-height:1.5}
+#preKvkBuffPlanDialog .buff-help{font-size:12px;color:var(--muted,#a9b5c6);margin:8px 0 12px;line-height:1.5}
+#preKvkBuffPlanDialog .buff-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+#preKvkBuffPlanDialog .buff-filter{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line,#526276);background:var(--bg,#101a27);border-radius:6px;padding:6px 9px;font-size:12px;cursor:pointer}
+#preKvkBuffPlanDialog .buff-filter input{width:15px;height:15px;margin:0;accent-color:#33824a}
+#preKvkBuffPlanDialog .buff-month{border:1px solid var(--line,#526276);border-radius:7px;overflow:hidden;margin-top:12px;background:var(--bg,#101a27)}
+#preKvkBuffPlanDialog .buff-month-title{background:#593b1b;color:#fff4dc;text-align:center;padding:8px;font-size:17px;font-weight:800;letter-spacing:.3px}
+#preKvkBuffPlanDialog .buff-day{display:grid;grid-template-columns:92px minmax(0,1fr);min-height:31px;border-top:1px solid var(--line,#526276)}
+#preKvkBuffPlanDialog .buff-date{display:grid;grid-template-columns:30px 1fr;align-items:center;padding:5px 8px;font-size:13px;font-weight:650;border-right:1px solid var(--line,#526276);font-variant-numeric:tabular-nums}
+#preKvkBuffPlanDialog .buff-date span:last-child{color:var(--muted,#a9b5c6)}
+#preKvkBuffPlanDialog .buff-content{display:grid;align-content:center;gap:2px;min-width:0;padding:2px}
+#preKvkBuffPlanDialog .buff-block{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 10px;color:#fff;font-size:13px;font-weight:700;line-height:1.3;border-radius:3px}
+#preKvkBuffPlanDialog .buff-block.training{background:#26733c}
+#preKvkBuffPlanDialog .buff-block.event{background:#a62d2d}
+#preKvkBuffPlanDialog .buff-block small{color:#fff;font-size:11px;font-weight:550;white-space:nowrap;font-variant-numeric:tabular-nums}
+#preKvkBuffPlanDialog .buff-footer{margin:14px 0 0;color:var(--muted,#a9b5c6);font-size:11px;text-align:right}
+@media(max-width:550px){#preKvkBuffPlanDialog .buff-body{padding:10px}#preKvkBuffPlanDialog .buff-head{padding:10px}#preKvkBuffPlanDialog .buff-day{grid-template-columns:65px minmax(0,1fr)}#preKvkBuffPlanDialog .buff-date{grid-template-columns:25px 1fr;padding:4px;font-size:12px}#preKvkBuffPlanDialog .buff-block{flex-wrap:wrap;gap:2px;padding:5px 6px;font-size:12px}#preKvkBuffPlanDialog .buff-block small{font-size:10px}}
+@media print{#preKvkBuffPlanDialog{display:none!important}}
+`;document.head.append(buffPlanCss);
+const buffPlanButton=document.createElement("button");buffPlanButton.type="button";buffPlanButton.id="prepBuffPlanButton";buffPlanButton.textContent="Create Training Buff Plan";
+prepDialog.querySelector("#prepExportPng").before(buffPlanButton);
+const buffPlanDialog=document.createElement("dialog");buffPlanDialog.id="preKvkBuffPlanDialog";buffPlanDialog.className="no-print";buffPlanDialog.setAttribute("aria-labelledby","buffPlanTitle");
+buffPlanDialog.innerHTML='<div class="buff-head"><h2 id="buffPlanTitle">Training Buff Plan</h2><div class="buff-actions"><button type="button" id="buffPlanExport">Export PNG</button><button type="button" id="buffPlanClose">Close</button></div></div><div class="buff-body"><p class="buff-meta"></p><div class="buff-filters" aria-label="Training filters"></div><p class="buff-help">Green: possible training start windows (UTC). Red: Pre-KvK stages. Training must finish during Stage 3; collect troops only after Stage 3 begins.</p><div class="buff-calendar"></div><p class="buff-footer">Made by Vinc69cmAløT#1689</p></div>';
+document.body.append(buffPlanDialog);
+const BUFF_DAY=86400000,BUFF_AMOUNTS=[12000,22000,52000],BUFF_TYPES=[[120,"T5"],[80,"T4"],[40,"T4 → T5"]],BUFF_LABELS=["Pre-KvK · Marauders","Pre-KvK · Forts","Pre-KvK · Training"];
+const buffSelected=new Set(BUFF_AMOUNTS.flatMap(n=>BUFF_TYPES.map(([base])=>n+":"+base)));
+const buffFilters=buffPlanDialog.querySelector(".buff-filters");
+function buffNode(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!==undefined)n.textContent=value;return n}
+for(const n of BUFF_AMOUNTS)for(const [base,label] of BUFF_TYPES){const key=n+":"+base,wrap=buffNode("label","buff-filter"),check=document.createElement("input");check.type="checkbox";check.checked=true;check.value=key;check.addEventListener("change",()=>{if(check.checked)buffSelected.add(key);else buffSelected.delete(key);renderBuffPlan()});wrap.append(check,document.createTextNode(n/1000+"K "+label));buffFilters.append(wrap)}
+function buffStageRanges(){
+ if(compareProvider){const base=prepKvkStart();return BUFF_LABELS.map((label,i)=>({label,start:base+i*2*BUFF_DAY,end:base+(i+1)*2*BUFF_DAY,type:"event"}))}
+ return BUFF_LABELS.map((label,i)=>{const title=prepStages?.querySelectorAll(".pre-event-stage")[i]?.querySelector("span")?.title||"";const [start,end]=title.split(" – ").map(Date.parse);return {label,start,end,type:"event"}});
+}
+function buffPlanData(){
+ const stages=buffStageRanges(),stage=stages[2],speed=prepCurrentSpeed();if(!stages.every(x=>Number.isFinite(x.start)&&Number.isFinite(x.end)&&x.end>x.start))return null;
+ const items=[...stages];for(const n of BUFF_AMOUNTS)for(const [base,label] of BUFF_TYPES){if(!buffSelected.has(n+":"+base))continue;const ms=prepSeconds(n,base,speed)*1000;items.push({label:n/1000+"K Training "+label,start:stage.start-ms,end:stage.end-ms,type:"training"})}
+ items.sort((a,b)=>a.start-b.start||a.label.localeCompare(b.label));const first=new Date(Math.min(...items.map(x=>x.start))),last=new Date(Math.max(...items.map(x=>x.end))-1),months=[];
+ const cursor=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1));const monthFmt=new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
+ while(cursor<=last){const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth(),days=[];const count=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+ for(let d=1;d<=count;d++){const t=Date.UTC(y,m,d),entries=items.filter(x=>x.start<t+BUFF_DAY&&x.end>t).map(x=>{const left=x.start>t?new Date(x.start).toISOString().slice(11,19):"00:00:00",right=x.end<t+BUFF_DAY?new Date(x.end).toISOString().slice(11,19):"24:00:00";return {...x,time:left==="00:00:00"&&right==="24:00:00"?"":left+" – "+right}});days.push({number:d,weekday:["Su","Mo","Tu","We","Th","Fr","Sa"][new Date(t).getUTCDay()],entries})}
+ months.push({title:monthFmt.format(cursor),days});cursor.setUTCMonth(m+1);
+ }
+ return {months,speed,reg:prepReg(),start:stage.start,end:stage.end};
+}
+function renderBuffPlan(){
+ const data=buffPlanData(),calendar=buffPlanDialog.querySelector(".buff-calendar"),meta=buffPlanDialog.querySelector(".buff-meta");calendar.replaceChildren();buffPlanDialog.querySelector("#buffPlanExport").disabled=!data;
+ if(!data){meta.textContent="Select valid KvK dates first.";return}
+ meta.textContent="Training Speed: "+data.speed+"% · Stage 3: "+prepDateLabel(data.start)+" – "+prepDateLabel(data.end);
+ for(const month of data.months){const section=buffNode("section","buff-month");section.append(buffNode("h3","buff-month-title",month.title));for(const day of month.days){const row=buffNode("div","buff-day"),date=buffNode("div","buff-date"),content=buffNode("div","buff-content");date.append(buffNode("span","",day.number),buffNode("span","",day.weekday));for(const item of day.entries){const block=buffNode("div","buff-block "+item.type);block.title=prepDateLabel(item.start)+" – "+prepDateLabel(item.end);block.append(buffNode("span","",item.label));if(item.time)block.append(buffNode("small","",item.time));content.append(block)}row.append(date,content);section.append(row)}calendar.append(section)}
+}
+function exportBuffPlan(){
+ const data=buffPlanData();if(!data)return;
+ const dark=document.documentElement.getAttribute("data-theme")!=="light",C=dark?{bg:"#101923",ink:"#eef3fa",muted:"#aebed0",line:"#43556a",cell:"#152231"}:{bg:"#ffffff",ink:"#142136",muted:"#485a70",line:"#b4bfce",cell:"#f3f6fa"};
+ const W=900,M=24,DATE=100,ROW=32,GAP=3,MONTH=38,HEADER=114,FOOT=46;
+ const dayH=d=>Math.max(ROW,d.entries.length*(ROW+GAP)+4);const height=HEADER+FOOT+data.months.reduce((sum,m)=>sum+MONTH+12+m.days.reduce((a,d)=>a+dayH(d),0),0);
+ const scale=Math.min(2,Math.floor(16000/height*100)/100);if(scale<=0)return;const canvas=document.createElement("canvas");canvas.width=Math.ceil(W*scale);canvas.height=Math.ceil(height*scale);
+ try{const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");ctx.scale(scale,scale);
+ function rect(x,y,w,h,fill,stroke){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1)}}
+ function txt(str,x,y,size,color,weight=600,align="left",max){ctx.font=weight+" "+size+"px system-ui,sans-serif";ctx.textAlign=align;ctx.textBaseline="middle";ctx.fillStyle=color;ctx.fillText(String(str),x,y,max||W-2*M)}
+ rect(0,0,W,height,C.bg);txt("Training Buff Plan",M,26,27,C.ink,800);txt("Training Speed: "+data.speed+"% · UTC",M,55,17,C.ink);txt("Stage 3: "+prepDateLabel(data.start)+" – "+prepDateLabel(data.end),M,80,14,C.muted);txt("Green: training start window  ·  Red: Pre-KvK stage",M,100,13,C.muted);
+ let y=HEADER;for(const month of data.months){rect(M,y,W-2*M,MONTH,"#593b1b");txt(month.title,W/2,y+MONTH/2,20,"#fff4dc",800,"center");y+=MONTH;for(const day of month.days){const h=dayH(day),x=M+DATE;rect(M,y,DATE,h,C.cell,C.line);rect(x,y,W-2*M-DATE,h,C.cell,C.line);txt(day.number,M+14,y+h/2,15,C.ink,700);txt(day.weekday,M+48,y+h/2,14,C.muted);
+ day.entries.forEach((item,i)=>{const yy=y+2+i*(ROW+GAP);rect(x+3,yy,W-2*M-DATE-6,ROW,item.type==="training"?"#26733c":"#a62d2d");txt(item.label,x+14,yy+ROW/2,16,"#ffffff",700,"left",item.time?420:W-2*M-DATE-28);if(item.time)txt(item.time,W-M-12,yy+ROW/2,13,"#ffffff",550,"right",230)});y+=h}y+=12}
+ txt("RoK Timeline Planer · Made by Vinc69cmAløT#1689",M,height-20,14,C.muted);
+ canvas.toBlob(blob=>{if(!blob){alert("PNG export failed");return}const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="Training_Buff_Plan_"+new Date(data.start).toISOString().slice(0,10)+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);canvas.width=canvas.height=1},"image/png");
+ }catch(err){alert("PNG export failed: "+err.message)}
+}
+buffPlanButton.addEventListener("click",()=>{renderBuffPlan();if(!buffPlanDialog.open)buffPlanDialog.showModal()});
+buffPlanDialog.querySelector("#buffPlanClose").addEventListener("click",()=>buffPlanDialog.close());
+buffPlanDialog.querySelector("#buffPlanExport").addEventListener("click",exportBuffPlan);
+buffPlanDialog.addEventListener("click",ev=>{if(ev.target===buffPlanDialog){const r=buffPlanDialog.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)buffPlanDialog.close()}});
+
 
 prepBtn.addEventListener("click",()=>{syncPrepCompare();if(prepBtn.disabled)return;renderPrep();if(!prepDialog.open)prepDialog.showModal()});
 if(compareProvider){window.addEventListener("rok:compare-training-change",()=>{syncPrepCompare();if(prepDialog.open)renderPrep()});syncPrepCompare()}
