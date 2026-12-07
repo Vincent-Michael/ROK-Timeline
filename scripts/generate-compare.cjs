@@ -13,3 +13,44 @@ if(html.split(start).length!==2||html.split(end).length!==2)throw Error('Missing
 const output=html.slice(0,html.indexOf(start)+start.length)+'\n'+generateEngines(name=>fs.readFileSync(name,'utf8'))+'\n'+html.slice(html.indexOf(end));
 for(const m of output.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new Function(m[1]);
 fs.writeFileSync(file,output);
+
+/* Rebuild the homepage milestone preview from the freshly generated Compare engines. */
+const buildStoryPreviews=function buildStoryPreviews(compare,home){
+ const engineStart=compare.indexOf("/* ENGINES:START */"),engineEnd=compare.indexOf("function titleLines",engineStart);
+ const storyStart=home.indexOf("const stories=["),storyEnd=home.indexOf("\nconst $=",storyStart);
+ if(engineStart<0||engineEnd<0||storyStart<0||storyEnd<0)throw Error("Missing story preview data source");
+ const stories=new Function(home.slice(storyStart,storyEnd)+"\nreturn stories;")();
+ return new Function("stories",compare.slice(engineStart,engineEnd)+`
+ const out={};
+ for(const story of stories){
+  const variants=VARIANTS.filter(v=>v.story===story.title);if(!variants.length){if(story.route)throw Error("Missing preview variant: "+story.title);continue}
+  const announced=(story.registrations||[]).filter(e=>e.date&&e.kvkStart);
+  let columns;
+  if(announced.length){
+   columns=announced.map(e=>{
+    const v=variants.find(v=>v.key===e.params?.schema||v.key===e.params?.mode)||variants.find(v=>v.label===e.params?.mode||v.label===e.label)||variants.find(v=>v.label==="Normal");
+    if(!v)throw Error("Missing announced variant: "+story.title+" "+e.label);
+    const slot={...defaultSlot(v.id),reg:e.date};
+    if(e.params?.first)slot.first=e.params.first;
+    if(e.params?.siege)slot.siege=e.params.siege;
+    const x=calculateSlot(slot);
+    if(x.base!==dateUTC(e.kvkStart))throw Error("Preview LK opening mismatch: "+story.title+" "+e.label);
+    return {x,label:e.label,reg:e.date,base:e.kvkStart,estimated:!e.kvkConfirmed,relative:false};
+   });
+  }else columns=variants.map(v=>({x:calculateSlot(defaultSlot(v.id)),label:v.label,relative:true}));
+  const results=columns.map(c=>c.x);
+  const rows=rowsFor(results).map(r=>({label:r.label,values:r.values.map((value,i)=>{
+   if(!value||!Number.isFinite(value.ms))return null;
+   const c=columns[i];return {value:c.relative?value.ms-c.x.base:pretty(value.ms),detail:value.detail||""};
+  })}));
+  out[story.id]={title:story.title,columns:columns.map(({x,...c})=>c),rows};
+ }
+ return out;
+ `)(stories);
+};
+const homeFile='index.html',home=fs.readFileSync(homeFile,'utf8'),ps='/* STORY-PASS-DATA:START */',pe='/* STORY-PASS-DATA:END */';
+if(home.split(ps).length!==2||home.split(pe).length!==2)throw Error('Missing story preview markers');
+const previewData=buildStoryPreviews(output,home);
+const homeOutput=home.slice(0,home.indexOf(ps)+ps.length)+'\nwindow.ROK_STORY_PASS_PREVIEWS='+JSON.stringify(previewData).replace(/</g,'\\u003c')+';\n'+home.slice(home.indexOf(pe));
+for(const m of homeOutput.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi))new Function(m[1]);
+fs.writeFileSync(homeFile,homeOutput);
