@@ -86,3 +86,100 @@
   .timeline-jump-target{scroll-margin-top:12px}
 }
 @media print{#jumpToTimelineControls{display:none!important}}
+
+/* Shared paged-media export: compact landscape pages; keep every week together.
+   Calendar data, screen layout and PNG/CSV export are deliberately unchanged. */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 9mm 8mm 10mm;
+    @bottom-left { content: "RoK Timeline Planer · Made by Vinc69cmAløT#1689"; font: 8pt Arial, sans-serif; color: #53647a; }
+    @bottom-right { content: "Page " counter(page) " / " counter(pages); font: 8pt Arial, sans-serif; color: #53647a; }
+  }
+  html:has(#output), body:has(#output) {
+    background: #fff !important; color-scheme: light; margin: 0 !important;
+    padding: 0 !important; width: auto !important; min-width: 0 !important;
+    height: auto !important; min-height: 0 !important; max-width: none !important;
+    overflow: visible !important; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  body:has(#output) main {
+    width: 100% !important; max-width: none !important; min-width: 0 !important;
+    margin: 0 !important; padding: 0 !important; background: transparent !important;
+    overflow: visible !important;
+  }
+  body:has(#output) > header {
+    min-height: 0 !important; height: auto !important; padding: 7px 10px !important;
+    margin: 0 0 5px !important; border-bottom-width: 2px !important;
+    break-inside: avoid; page-break-inside: avoid;
+  }
+  body:has(#output) > header .inside { max-width: none !important; gap: 8px !important; }
+  body:has(#output) > header :is(h1,#pageTitle) { font-size: 15pt !important; line-height: 1.15 !important; margin: 3px 0 !important; }
+  body:has(#output) > header :is(.eyebrow,.white-muted,small) { font-size: 8pt !important; line-height: 1.2 !important; }
+  body:has(#output) .timeline-beta-row { margin-top: 4px !important; }
+  body:has(#output) .timeline-beta { font-size: 8pt !important; padding: 3px 6px !important; gap: 5px !important; box-shadow: none !important; }
+  body:has(#output) .timeline-beta-title { font-size: 10pt !important; gap: 4px !important; }
+  body:has(#output) .timeline-beta-dot { width: 6px; height: 6px; box-shadow: none; }
+  body:has(#output) .timeline-beta-text { padding-left: 5px; }
+  body:has(#output) .metrics:not([hidden]) {
+    grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+    gap: 4px !important; margin: 0 0 5px !important;
+  }
+  body:has(#output) .metric { min-width: 0 !important; padding: 4px 6px !important; border-radius: 4px !important; }
+  body:has(#output) .metric .muted { font-size: 7pt !important; line-height: 1.2 !important; }
+  body:has(#output) .metric b { font-size: 9pt !important; line-height: 1.2 !important; white-space: normal !important; overflow-wrap: anywhere !important; }
+  body:has(#output) main > .panel:not(.no-print) {
+    padding: 0 !important; margin: 0 0 5px !important; border: 0 !important;
+    background: transparent !important; box-shadow: none !important; overflow: visible !important;
+  }
+  body:has(#output) #legend { margin: 0 0 5px !important; gap: 3px !important; break-inside: avoid; }
+  body:has(#output) #legend :is(.legend-filter,.pill) { font-size: 7.5pt !important; padding: 3px 5px !important; }
+  body:has(#output) :is(#output,.calendar-scroll,.tablewrap) { min-width: 0 !important; max-width: none !important; width: 100% !important; overflow: visible !important; }
+  /* Repeat weekday names inside every week rather than losing the header after page 1. */
+  #output .calendar-scroll > .weekday { display: none !important; }
+  #output .calendar-scroll > .week {
+    display: table !important; table-layout: fixed; border-collapse: separate; border-spacing: 3px 0;
+    width: 100% !important; min-width: 0 !important; margin: 0 0 5px !important;
+    padding: 0 !important; border: 0 !important; break-inside: avoid; page-break-inside: avoid;
+  }
+  #output .calendar-scroll .week > .day {
+    display: table-cell !important; width: 14.2857%; vertical-align: top;
+    min-width: 0 !important; min-height: 0 !important; height: auto !important;
+    overflow: visible !important; border-radius: 4px !important;
+  }
+  #output .calendar-scroll .date {
+    display: grid !important; grid-template-columns: minmax(0,1fr) auto; gap: 1px 3px !important;
+    align-items: baseline; padding: 3px 4px !important; font-size: 7.5pt !important;
+    line-height: 1.2 !important; border-radius: 3px 3px 0 0; overflow-wrap: anywhere;
+  }
+  #output .calendar-scroll .date::before {
+    grid-column: 1 / -1; display: block; font-size: 7pt; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .035em; opacity: .9;
+  }
+  #output .calendar-scroll .day:nth-child(1) .date::before { content: "Monday"; }
+  #output .calendar-scroll .day:nth-child(2) .date::before { content: "Tuesday"; }
+  #output .calendar-scroll .day:nth-child(3) .date::before { content: "Wednesday"; }
+  #output .calendar-scroll .day:nth-child(4) .date::before { content: "Thursday"; }
+  #output .calendar-scroll .day:nth-child(5) .date::before { content: "Friday"; }
+  #output .calendar-scroll .day:nth-child(6) .date::before { content: "Saturday"; }
+  #output .calendar-scroll .day:nth-child(7) .date::before { content: "Sunday"; }
+  #output .calendar-scroll .daybody { display: block !important; padding: 3px !important; min-width: 0 !important; }
+  #output .calendar-scroll .daybody:empty { min-height: 14px; }
+  #output .calendar-scroll .event {
+    display: block !important; min-height: 0 !important; min-width: 0 !important;
+    width: 100% !important; margin: 0 0 3px !important; padding: 3px 4px !important;
+    font-size: 8pt !important; line-height: 1.2 !important; white-space: normal !important;
+    overflow-wrap: anywhere !important; break-inside: avoid; page-break-inside: avoid;
+  }
+  #output .calendar-scroll .event:last-child { margin-bottom: 0 !important; }
+  #output .calendar-scroll .event small { font-size: 7pt !important; line-height: 1.15 !important; margin-top: 1px !important; }
+  body:has(#output) :is(.chapter-ended-label,.live-next-timer,#jumpToTimelineControls,.no-print,dialog,footer) { display: none !important; }
+  /* Table views keep repeatable headings and allow long content to wrap. */
+  #output table { width: 100% !important; min-width: 0 !important; border-collapse: collapse; }
+  #output thead { display: table-header-group; }
+  #output tfoot { display: table-footer-group; }
+  #output tr { break-inside: avoid; page-break-inside: avoid; }
+  #output :is(td,th) { white-space: normal !important; overflow-wrap: anywhere; padding: 4px 5px !important; font-size: 8pt !important; line-height: 1.25 !important; }
+  #output th { position: static !important; }
+  #comparisonPanel .heading { break-after: avoid; }
+  #comparisonPanel #output { overflow: visible !important; }
+}
