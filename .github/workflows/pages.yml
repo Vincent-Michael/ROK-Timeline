@@ -56,7 +56,13 @@ jobs:
           build_tooltip="$build_label · $(git rev-parse --short=8 HEAD)"
           rules_revision="$(sha256sum _site/assets/pre-kvk-rules.js | cut -c1-16)"
           print_revision="$(sha256sum _site/assets/mobile.css | cut -c1-16)"
+          node --check _site/assets/pdf-export.js
+          pdf_revision="$(sha256sum _site/assets/pdf-export.js | cut -c1-16)"
           for page in _site/*.html; do
+            if grep -Fq 'id="output"' "$page"; then
+              sed -i "s@</head>@<script defer src=\"./assets/pdf-export.js?v=$pdf_revision\"></script></head>@" "$page"
+              grep -Fq "assets/pdf-export.js?v=$pdf_revision" "$page"
+            fi
             sed -i -E "s@(assets/mobile\\.css\\?v=)[^\"]+@\\1$print_revision@g" "$page"
             sed -i -E "s@(assets/pre-kvk-rules\\.js\\?v=)[^\"]+@\\1$rules_revision@g" "$page"
             sed -i -E "s/data-site-version=\"[0-9.]+\"/data-site-version=\"$site_version\"/g; s/RoK Timeline Planer v[0-9.]+ · Build: development/RoK Timeline Planer v$site_version · $build_label/g; s/title=\"Build: development\"/title=\"$build_tooltip\"/g" "$page"
