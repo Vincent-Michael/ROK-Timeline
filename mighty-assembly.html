@@ -269,12 +269,11 @@ function chapterDetails(c){const wrap=text("div","","detail-card");detailMeta(wr
 
 function ingameMarkerText(e){
  if(!e||!['ruins','altar','altars'].includes(e.cat)||!Number.isFinite(e.ms)||e.dateOnly)return '';
- const iso=new Date(e.ms).toISOString(),stamp=iso.slice(0,e.ms%60000===0?16:19).replace('T',' ')+' UTC';
- const num=String(e.name||'').match(/#\s*(\d+)/),suffix=num?' #'+num[1]:'';
- const short=/spring of ra/i.test(e.name)?'Spring of Ra':/font of ra/i.test(e.name)?'Font of Ra':e.cat==='ruins'?'Ruins':'Altar';
- const name=String(e.name||short).trim();
- const tiny=/spring of ra/i.test(name)?'Spring':/font of ra/i.test(name)?'Font':e.cat==='ruins'?'Ruins':'Altar';
- return [name+' | '+stamp,name+' '+stamp,short+suffix+' | '+stamp,short+suffix+' '+stamp,tiny+suffix+' '+stamp].find(s=>s.length<=40)||'';
+ const d=new Date(e.ms),iso=d.toISOString(),month=['January','February','March','April','May','June','July','August','September','October','November','December'][d.getUTCMonth()];
+ const name=/spring of ra/i.test(e.name)?'Spring of Ra':/font of ra/i.test(e.name)?'Font of Ra':e.cat==='ruins'?'Ruins':'Altars';
+ const stamp=iso.slice(8,10)+' '+month+' '+iso.slice(11,16)+' utc';
+ const marker='Next '+name+': '+stamp;
+ return marker.length<=40?marker:'Next '+(e.cat==='ruins'?'Ruins':'Altars')+': '+stamp;
 }
 function appendIngameMarker(wrap,events,choose=false){
  const list=events.filter(e=>ingameMarkerText(e));
