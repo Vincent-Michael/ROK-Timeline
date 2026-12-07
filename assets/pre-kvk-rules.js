@@ -134,7 +134,7 @@ function prepExport(){
   const start=prepStart(),reg=prepReg(),kvk=prepKvkStart(),speed=prepCurrentSpeed();
   if(![start,reg,kvk].every(Number.isFinite))return;
   const btn=prepDialog.querySelector("#prepExportPng");btn.disabled=true;
-  const canvas=document.createElement("canvas"),W=1500,H=830,SCALE=2;canvas.width=W*SCALE;canvas.height=H*SCALE;
+  const canvas=document.createElement("canvas"),W=1500,H=750,SCALE=2;canvas.width=W*SCALE;canvas.height=H*SCALE;
   try{
     const ctx=canvas.getContext("2d");if(!ctx)throw Error("Canvas unavailable");ctx.scale(SCALE,SCALE);
     const C={bg:"#101923",panel:"#1b2939",cell:"#152231",line:"#43556a",gold:"#dfb767",ink:"#eef3fa",muted:"#aebed0"};
@@ -153,10 +153,8 @@ function prepExport(){
     let x=x0;columns.forEach((w,i)=>{rect(x,y0,w,head,C.panel,C.line);txt(labels[i],x+w/2,y0+head/2,24,750,C.gold,"center");x+=w});
     [12000,22000,52000].forEach((n,i)=>{const y=y0+head+i*rowH;let xx=x0;rect(xx,y,first,rowH,C.panel,C.line);rect(xx+24,y+rowH/2-23,first-48,46,["#355778","#466b5e","#87642e"][i]);txt(n/1000+"K",xx+first/2,y+rowH/2,28,800,"#ffffff","center");xx+=first;
       [120,80,40].forEach(base=>{const sec=prepSeconds(n,base,speed),parts=prepDateParts(start-sec*1000);rect(xx,y,other,rowH,base===120?"#19293d":base===80?"#192c2c":"#2c2926",C.line);txt(parts[0],xx+other/2,y+27,26,750,C.ink,"center");txt(parts[1],xx+other/2,y+58,27,800,C.gold,"center");rect(xx+other/2-102,y+83,204,29,C.panel,C.line);txt(prepDuration(sec),xx+other/2,y+97,18,650,C.ink,"center");xx+=other})});
-    txt("Start training at the displayed time; collect only after Stage 3 begins.",36,719,19,600,C.ink,"left",W-72);
-    txt("Per queue · Base: T5 120s / T4 80s · Upgrade 40s estimated; verify in-game.",36,749,17,500,C.muted,"left",W-72);
-    rect(36,776,W-72,1,C.line);
-    txt("RoK Timeline Planer · Made by Vinc69cmAløT#1689",36,803,18,650,C.gold,"left",W-72);
+    rect(36,710,W-72,1,C.line);
+    txt("RoK Timeline Planer · Made by Vinc69cmAløT#1689",36,731,18,650,C.gold,"left",W-72);
     const safeTitle=prepStoryTitle().replace(/[^a-zA-Z0-9_-]+/g,"_").replace(/^_+|_+$/g,"").slice(0,75)||"RoK";
     canvas.toBlob(blob=>{try{if(!blob)throw Error("PNG encoding failed");const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=safeTitle+"_Training_Prep_"+new Date(reg).toISOString().slice(0,10)+".png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}catch(err){alert("PNG export failed: "+err.message)}finally{canvas.width=canvas.height=1;renderPrep()}},"image/png");
   }catch(err){canvas.width=canvas.height=1;renderPrep();alert("PNG export failed: "+err.message)}
