@@ -92,3 +92,166 @@ new MutationObserver(()=>{field.disabled=start.disabled||reg.disabled})
   .observe(reg,{attributes:true,attributeFilter:["disabled"]});
 syncTime();
 })();
+
+/* Shared responsive site navigation. Existing controls remain authoritative. */
+(()=>{
+"use strict";
+if(document.getElementById("rokSiteNav"))return;
+const stories=[
+ ["march-of-the-legions.html","March of the Legions"],
+ ["heroic-anthem.html","Heroic Anthem"],
+ ["tides-of-war.html","Tides of War"],
+ ["mighty-assembly.html","Mighty Assembly"],
+ ["song-of-troy.html","Song of Troy"],
+ ["king-of-all-britain.html","King of All Britain"],
+ ["siege-of-orleans.html","Siege of Orléans"],
+ ["king-of-the-nile.html","King of the Nile"],
+ ["warriors-unbound.html","Warriors Unbound"],
+ ["storm-of-stratagems.html","Storm of Stratagems"],
+ ["keener-blades.html","Keener Blades"]
+];
+const file=location.pathname.split("/").pop()||"index.html";
+const story=stories.find(s=>s[0]===file),home=file==="index.html",compare=file==="compare.html";
+if(!home&&!compare&&!story)return;
+const get=id=>document.getElementById(id);
+const make=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};
+const iconPaths={
+ home:'<path d="M3 10 12 3l9 7v10H3zM9 20v-7h6v7"/>',
+ timelines:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m4 5h3m4 0h3m-10 3h3"/>',
+ compare:'<path d="M4 20V4m0 16h17M8 16v-5m5 5V7m5 9v-8"/>',
+ pre:'<path d="m3 3 6 2 9 9-4 4-9-9zM15 5l6-2-2 6-4 4M3 21l5-5m8 0 5 5M3 17l4 4m10 0 4-4"/>',
+ crystal:'<path d="m12 2 8 6-2 10-6 4-6-4L4 8zM4 8l8 3 8-3m-8 3v11m-6-4 6-7 6 7"/>',
+ more:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>'
+};
+function icon(kind){
+ const box=make("span","rok-nav-icon");box.setAttribute("aria-hidden","true");
+ box.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+iconPaths[kind]+'</svg>';return box
+}
+const style=make("style");style.id="rokSiteNavStyle";
+style.textContent=`
+#rokSiteNav[hidden],#rokSiteNav [hidden]{display:none!important}
+@media screen{
+ #rokSiteNav{position:sticky;top:0;z-index:110;box-sizing:border-box;width:100%;margin:0;padding:0 12px;color:var(--ink,#e8eef8);background:var(--panel,#172231);border-bottom:1px solid var(--line,#405168);box-shadow:0 3px 14px #0002;font:650 13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;isolation:isolate}
+ #rokSiteNav *{box-sizing:border-box}
+ #rokSiteNav .rok-nav-inner{max-width:1600px;margin:auto;display:flex;align-items:center;gap:6px;min-height:54px}
+ #rokSiteNav .rok-nav-brand{font-size:14px;font-weight:800;letter-spacing:.1px;color:var(--gold,#f3d398);text-decoration:none;margin-right:auto;padding:8px;white-space:nowrap}
+ #rokSiteNav .rok-nav-items{display:flex;align-items:center;justify-content:center;gap:5px}
+ #rokSiteNav .rok-nav-item{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:8px 11px;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
+ #rokSiteNav .rok-nav-item:hover,#rokSiteNav .rok-nav-item[aria-expanded=true]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
+ #rokSiteNav .rok-nav-item.rok-nav-active{color:var(--gold,#f3d398);border-color:var(--line,#405168);background:var(--soft,#24364b)}
+ #rokSiteNav .rok-nav-icon{display:inline-flex;flex:none;width:19px;height:19px}
+ #rokSiteNav .rok-nav-icon svg{display:block;width:100%;height:100%}
+ #rokSiteNav .rok-nav-caret{font-size:10px;opacity:.8}
+ #rokSiteNav .rok-nav-popup{position:absolute;top:calc(100% + 6px);right:12px;width:min(350px,calc(100vw - 24px));max-height:min(70vh,580px);max-height:min(70dvh,580px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--panel,#172231);color:var(--ink,#e8eef8);border:1px solid var(--line,#405168);border-radius:11px;padding:8px;box-shadow:0 14px 40px #0005}
+ #rokSiteNav .rok-nav-popup-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a8b7cc);padding:8px 9px 5px}
+ #rokSiteNav .rok-nav-popup-item{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;min-height:43px;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid transparent;border-radius:7px;padding:10px;margin:1px 0;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;line-height:1.3}
+ #rokSiteNav .rok-nav-popup-item:hover,#rokSiteNav .rok-nav-popup-item[aria-current=page]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
+ #rokSiteNav .rok-nav-popup-item[aria-current=page]{color:var(--gold,#f3d398)}
+ #rokSiteNav .rok-nav-popup-item:disabled{opacity:.5;cursor:not-allowed}
+ #rokSiteNav :is(button,a):focus-visible{outline:2px solid var(--gold,#f3d398);outline-offset:1px}
+ #rokSiteNav .rok-nav-mobile-only{display:none}
+ html:has(#rokSiteNav){scroll-padding-top:68px}
+ html:has(dialog[open]) #rokSiteNav{pointer-events:none}
+ :root[data-theme=light] #rokSiteNav{--rok-nav-light:#fff;background:var(--panel,#fff)}
+ :root[data-theme=light] #rokSiteNav .rok-nav-brand,:root[data-theme=light] #rokSiteNav .rok-nav-item.rok-nav-active,:root[data-theme=light] #rokSiteNav .rok-nav-popup-item[aria-current=page]{color:#805b1a}
+}
+@media screen and (max-width:850px){
+ #rokSiteNav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));border-bottom:0;border-top:1px solid var(--line,#405168);box-shadow:0 -4px 20px #0003}
+ #rokSiteNav .rok-nav-inner{display:block;min-height:0}
+ #rokSiteNav .rok-nav-brand,#rokSiteNav .rok-nav-caret,#rokSiteNav .rok-nav-desktop-only{display:none}
+ #rokSiteNav .rok-nav-mobile-only{display:block}
+ #rokSiteNav .rok-nav-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}
+ #rokSiteNav .rok-nav-item{flex-direction:column;gap:4px;padding:5px 2px;min-height:51px;font-size:10px;white-space:normal;text-align:center;overflow-wrap:anywhere}
+ #rokSiteNav .rok-nav-icon{width:21px;height:21px}
+ #rokSiteNav .rok-nav-popup{top:auto;bottom:calc(100% + 6px);left:8px;right:8px;width:auto;max-height:calc(100vh - 100px);max-height:min(70dvh,calc(100dvh - 88px - env(safe-area-inset-bottom,0px)));padding:8px}
+ #rokSiteNav .rok-nav-popup-item{min-height:46px;font-size:14px}
+ body:has(#rokSiteNav){padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ html:has(#rokSiteNav){scroll-padding-top:12px;scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+ body:has(#rokSiteNav) #jumpToTimelineControls{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+@media print{#rokSiteNav{display:none!important}body:has(#rokSiteNav){padding-bottom:0!important}}
+`;
+document.head.append(style);
+const nav=make("nav","no-print");nav.id="rokSiteNav";nav.setAttribute("aria-label","Main navigation");
+const inner=make("div","rok-nav-inner"),brand=make("a","rok-nav-brand","RoK Timeline Planer");brand.href="./index.html";
+const items=make("div","rok-nav-items"),popup=make("div","rok-nav-popup");popup.id="rokNavPopup";popup.hidden=true;
+inner.append(brand,items);nav.append(inner,popup);document.body.prepend(nav);
+let active=null,openKind=null;
+function close(restore=false){const prev=active;popup.hidden=true;popup.replaceChildren();if(prev)prev.setAttribute("aria-expanded","false");active=null;openKind=null;if(restore&&prev)prev.focus({preventScroll:true})}
+function heading(t,cls=""){popup.append(make("div","rok-nav-popup-title "+cls,t))}
+function link(t,url,selected=false,external=false){const a=make("a","rok-nav-popup-item",t);a.href=url;if(selected)a.setAttribute("aria-current","page");if(external){a.target="_blank";a.rel="noopener noreferrer";a.append(make("span","","↗"))}else if(selected)a.append(make("span","","✓"));popup.append(a);return a}
+function action(t,fn,disabled=false){const b=make("button","rok-nav-popup-item",t);b.type="button";b.disabled=disabled;b.addEventListener("click",()=>{close();fn()});popup.append(b);return b}
+function control(ids){return ids.map(get).find(Boolean)}
+function clickControl(ids){const b=control(ids);if(b&&!b.disabled){b.click();return true}return false}
+function bound(t,ids){const b=control(ids);if(b)action(t,()=>clickControl(ids),b.disabled)}
+function homeAction(t,id){if(home)bound(t,[id]);else link(t,"./index.html?navAction="+encodeURIComponent(id))}
+function preItems(){
+ const prep=get("preKvkPrepButton"),rules=get("preKvkRulesButton");
+ if(prep){
+   bound("Training Preparation",["preKvkPrepButton"]);
+   action("Training Buff Plan",()=>{if(clickControl(["preKvkPrepButton"])){const b=get("prepBuffPlanButton");if(b&&!b.disabled)b.click()}},prep.disabled);
+   if(rules)bound("Rules & Rewards",["preKvkRulesButton"]);
+   else link("Rules & Rewards · select a story","./index.html");
+ }else{
+   link("Select a KvK story","./index.html");
+   link("Compare & Training Preparation","./compare.html");
+ }
+}
+function menu(kind){
+ if(kind==="timelines"){heading("KvK timelines");for(const [url,t] of stories)link(t,"./"+url,file===url)}
+ if(kind==="pre"){heading("Pre-KvK");preItems()}
+ if(kind==="crystal"){
+   heading("Crystal Technology");
+   link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
+   link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
+   heading("Crystal information");homeAction("Crystal Bundles","crystalBundlesButton");homeAction("Kau Karuak · Crystals & Coins","crystalKaruakButton");
+ }
+ if(kind==="more"){
+   if(matchMedia("(max-width:850px)").matches){heading("Pre-KvK");preItems()}
+   heading("Display");const theme=control(["theme","themeToggle"]);if(theme)bound(document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode",["theme","themeToggle"]);
+   const panel=get("settingsPanel");if(panel&&getComputedStyle(panel).display!=="none"&&!panel.hidden)action("Timeline settings",()=>panel.scrollIntoView({block:"start",behavior:"auto"}));
+   if(story||compare){
+     heading("Export & share");
+     bound("PNG Export",["png"]);bound("PDF / Print",["pdf","print"]);bound("CSV Export",["csv"]);
+     bound("Discord Export",["discord"]);bound("All Calendars · PNG",["allCalendars"]);bound("Share Timeline",["shareTimeline","share"]);
+   }
+ }
+}
+function toggle(b,kind){
+ if(active===b){close(true);return}close();active=b;openKind=kind;b.setAttribute("aria-expanded","true");menu(kind);popup.hidden=false;
+ if(!matchMedia("(max-width:850px)").matches){
+   const r=b.getBoundingClientRect(),n=nav.getBoundingClientRect(),w=popup.offsetWidth;
+   popup.style.right="auto";popup.style.left=Math.max(8,Math.min(r.left-n.left,n.width-w-8))+"px";
+ }else{popup.style.left="";popup.style.right=""}
+}
+function item(kind,t,url,selected=false,desktopOnly=false){
+ const b=make(url?"a":"button","rok-nav-item"+(selected?" rok-nav-active":"")+(desktopOnly?" rok-nav-desktop-only":""));
+ b.append(icon(kind),make("span","",t));
+ if(url){b.href=url;if(selected)b.setAttribute("aria-current","page")}
+ else{b.type="button";b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls",popup.id);b.append(make("span","rok-nav-caret","▾"));b.addEventListener("click",()=>toggle(b,kind))}
+ items.append(b);return b;
+}
+item("home","Home","./index.html",home);
+item("timelines","Timelines",null,!!story);
+item("compare","Compare","./compare.html",compare);
+item("pre","Pre-KvK",null,false,true);
+item("crystal","Crystal Tech",null);
+item("more","More",null);
+document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&active){e.preventDefault();close(true)}
+ if(active&&e.key==="Tab"&&!nav.contains(document.activeElement))close();
+});
+nav.addEventListener("focusout",()=>queueMicrotask(()=>{if(active&&!nav.contains(document.activeElement))close()}));
+window.addEventListener("resize",()=>{if(active)close()},{passive:true});
+window.addEventListener("pageshow",()=>close());
+document.addEventListener("click",e=>{if(active&&e.target.closest?.("dialog"))close()});
+new MutationObserver(()=>{if(active&&document.querySelector("dialog[open]"))close()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
+if(home){
+ const url=new URL(location.href),id=url.searchParams.get("navAction");
+ if(["crystalBundlesButton","crystalKaruakButton"].includes(id)){
+   const open=()=>{url.searchParams.delete("navAction");history.replaceState(null,"",url);clickControl([id])};
+   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",open,{once:true});else open();
+ }
+}
+})();
