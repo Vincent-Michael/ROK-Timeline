@@ -442,3 +442,5 @@
   .calendar-scroll .daybody > .event { font-size:12px; }
   .calendar-scroll .daybody > .event > small { font-size:11px; }
 }
+
+@media screen { .exports > #discord { display:none !important; } }
