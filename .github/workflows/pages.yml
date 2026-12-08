@@ -59,6 +59,8 @@ jobs:
           nav_revision="$(sha256sum _site/assets/top-navigation.js | cut -c1-16)"
           node --check _site/assets/next-timers.js
           timers_revision="$(sha256sum _site/assets/next-timers.js | cut -c1-16)"
+          node --check _site/assets/png-resolution.js
+          png_revision="$(sha256sum _site/assets/png-resolution.js | cut -c1-16)"
           print_revision="$(sha256sum _site/assets/mobile.css | cut -c1-16)"
           node --check _site/assets/pdf-export.js
           pdf_revision="$(sha256sum _site/assets/pdf-export.js | cut -c1-16)"
@@ -68,6 +70,7 @@ jobs:
               grep -Fq "assets/pdf-export.js?v=$pdf_revision" "$page"
             fi
             sed -i -E "s@(assets/mobile\\.css\\?v=)[^\"]+@\\1$print_revision@g" "$page"
+            sed -i -E "s@(assets/png-resolution\\.js\\?v=)[^\"]+@\\1$png_revision@g" "$page"
             sed -i -E "s@(assets/top-navigation\\.js\\?v=)[^\"]+@\\1$nav_revision@g" "$page"
             sed -i -E "s@(assets/pre-kvk-rules\\.js\\?v=)[^\"]+@\\1$rules_revision@g" "$page"
             sed -i -E "s@(assets/next-timers\\.js\\?v=)[^\"]+@\\1$timers_revision@g" "$page"

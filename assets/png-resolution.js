@@ -45,16 +45,21 @@ function openingSchedule(data,orientation){
  const intro=lines(story,"bold 17px Arial",inner);
  const settings=lines(data.subtitle,"15px Arial",inner);
  const endColumn=data.headers.indexOf("End UTC");
+ const dayMonth=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"long",timeZone:"UTC"});
+ const weekday=new Intl.DateTimeFormat("en-GB",{weekday:"long",timeZone:"UTC"});
+ const dateFont="bold 24px Arial";
  const entries=data.rows.map(row=>{
    const name=String(row[0]), number=name.match(/#\d+$/);
    const start=String(row[1]), stamp=start.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? UTC$/);
-   const day=stamp?new Date(stamp[1]+"T00:00:00Z").toLocaleDateString("en-GB",{weekday:"short",day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}):start;
+   const date=stamp?new Date(stamp[1]+"T00:00:00Z"):null;
+   const day=date?dayMonth.format(date):start;
+   const context=date?weekday.format(date)+" · "+date.getUTCFullYear():"";
    const clock=stamp?stamp[2]+(stamp[3]&&stamp[3]!=="00"?":"+stamp[3]:""):"";
    const standard=/^(?:Ancient Ruins|Altars? of Darkness|Altars?)\s*#\d+$/i.test(name);
    const extra=standard?[]:lines(name,"bold 16px Arial",panelWidth-20);
    if(endColumn>=0&&row[endColumn]&&row[endColumn]!=="—")extra.push(...lines("End: "+row[endColumn],"15px Arial",panelWidth-20));
-   const dateLines=lines(day,"17px Arial",panelWidth-90-(clock?88:0));
-   return {id:number?.[0]||"",clock,dateLines,extra,height:Math.max(44,14+dateLines.length*21)+extra.length*21};
+   const dateLines=lines(day,dateFont,panelWidth-90-(clock?100:0));
+   return {id:number?.[0]||"",clock,dateLines,context,extra,height:14+dateLines.length*29+(context?21:0)+extra.length*21};
  });
  const perColumn=Math.max(1,Math.ceil(entries.length/columns));
  const groups=Array.from({length:columns},(_,i)=>entries.slice(i*perColumn,(i+1)*perColumn));
@@ -76,7 +81,8 @@ function openingSchedule(data,orientation){
      ctx.fillStyle=i%2?(dark?"#202f43":"#e7edf4"):(dark?"#192639":"#fff");
      ctx.fillRect(x,top,panelWidth,e.height-1);
      write(e.id,x+8,top+28,"bold 20px Arial",accent);
-     e.dateLines.forEach((line,j)=>write(line,x+70,top+27+j*21,"17px Arial",ink));
+     e.dateLines.forEach((line,j)=>write(line,x+70,top+30+j*29,dateFont,ink));
+     if(e.context)write(e.context,x+70,top+23+e.dateLines.length*29,"16px Arial",muted);
      write(e.clock,x+panelWidth-9,top+28,"bold 22px Arial",ink,"right");
      e.extra.forEach((line,j)=>write(line,x+9,top+e.height-(e.extra.length-j-1)*21-6,"15px Arial",muted));
      top+=e.height;
