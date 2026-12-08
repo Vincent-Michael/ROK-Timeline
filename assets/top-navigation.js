@@ -376,6 +376,8 @@ function localShort(ms,seconds=true){const d=new Date(ms),date=new Intl.DateTime
 function parseShort(day,month,year,hour,minute,second){const m=months[String(month).slice(0,3).toLowerCase()];return m===undefined?NaN:Date.UTC(+year,m,+day,+hour,+minute,+(second||0))}
 function associatedDate(node){
  const day=node.parentElement?.closest(".day");
+ const calendarDay=Number(day?.dataset.calendarDay);
+ if(Number.isFinite(calendarDay))return calendarDay;
  const row=node.parentElement?.closest("tr");
  const stage=node.parentElement?.closest(".pre-event-stage");
  const text=day?.querySelector(".date")?.textContent||row?.textContent||stage?.textContent||"";
@@ -394,9 +396,15 @@ function convert(text,node){
    return pad(p.h)+":"+pad(p.min)+(s?":"+pad(p.s):"")+" Local";
  });
  if(mode==="local"&&node.parentElement?.closest(".date")){
+   const dateNode=node.parentElement.closest(".date");
+   const day=Number(dateNode.closest(".day")?.dataset.calendarDay);
    out=out.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,(_,y,mo,d)=>{
      const p=localParts(Date.UTC(+y,+mo-1,+d));return p.y+"-"+pad(p.m)+"-"+pad(p.d);
    });
+   if(Number.isFinite(day)&&/^\s*\d{1,2}\s+[A-Za-z]{3}(?:\s+\d{4})?\s*$/.test(out)){
+     const hasYear=/\b\d{4}\b/.test(out);
+     out=new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",...(hasYear?{year:"numeric"}:{})}).format(new Date(day));
+   }
  }
  out=out.replace(/\b(Start|End) UTC\b/g,"$1 Local").replace(/\bUTC date & time\b/g,"Local date & time");
  out=out.replace(/All dates & times in UTC/g,"All dates & times in Local Time").replace(/All dates and times use UTC/g,"All dates and times use Local Time");
