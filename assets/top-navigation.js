@@ -209,7 +209,7 @@ function menu(kind){
    heading("Crystal Technology");
    link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
    link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
-   heading("Crystal information");homeAction("Crystal Bundles","crystalBundlesButton");homeAction("Kau Karuak · Crystals & Coins","crystalKaruakButton");
+
  }
  if(kind==="more"){
    heading("Pre-KvK");preItems()
@@ -247,8 +247,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&active){e.preventDefault();close(true)}
  if(active&&e.key==="Tab"&&!nav.contains(document.activeElement))close();
 });
-nav.addEventListener("focusout",()=>queueMicrotask(()=>{if(active&&!nav.contains(document.activeElement))close()}));
-window.addEventListener("resize",()=>{if(active)close()},{passive:true});
+document.addEventListener("focusin",e=>{if(active&&!nav.contains(e.target))close()});
+const navBreakpoint=matchMedia("(max-width:850px)");navBreakpoint.addEventListener("change",()=>{if(active)close()});
 window.addEventListener("pageshow",()=>close());
 document.addEventListener("click",e=>{if(active&&e.target.closest?.("dialog"))close()});
 new MutationObserver(()=>{if(active&&document.querySelector("dialog[open]"))close()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
