@@ -513,3 +513,20 @@
 :root[data-theme="light"] .event:hover { filter:brightness(.96); }
 :root[data-theme="light"] .status { color:#704915; }
 :root[data-theme="light"] .unknown { color:#43536a; }
+
+/* Stack the UTC/local time control directly beneath the theme toggle. */
+@media screen {
+  .time-control-host {
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) max-content;
+    align-items:center;
+    gap:6px 12px;
+  }
+  .time-control-host > :first-child:not(button) { grid-column:1; grid-row:1/3; }
+  .time-control-host > :is(#theme,#themeToggle) { grid-column:2; grid-row:1; }
+  .time-control-host > #utcLocalToggle {
+    grid-column:2; grid-row:2; min-width:110px; min-height:36px;
+    font-size:12px; white-space:nowrap;
+  }
+}
+@media print { #utcLocalToggle { display:none!important; } }
