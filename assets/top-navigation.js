@@ -212,7 +212,7 @@ function menu(kind){
    heading("Crystal information");homeAction("Crystal Bundles","crystalBundlesButton");homeAction("Kau Karuak · Crystals & Coins","crystalKaruakButton");
  }
  if(kind==="more"){
-   if(matchMedia("(max-width:850px)").matches){heading("Pre-KvK");preItems()}
+   heading("Pre-KvK");preItems()
    heading("Display");const theme=control(["theme","themeToggle"]);if(theme)bound(document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode",["theme","themeToggle"]);
    const panel=get("settingsPanel");if(panel&&getComputedStyle(panel).display!=="none"&&!panel.hidden)action("Timeline settings",()=>panel.scrollIntoView({block:"start",behavior:"auto"}));
    if(story||compare){
@@ -239,7 +239,7 @@ function item(kind,t,url,selected=false,desktopOnly=false){
 item("home","Home","./index.html",home);
 item("timelines","Timelines",null,!!story);
 item("compare","Compare","./compare.html",compare);
-item("pre","Pre-KvK",null,false,true);
+
 item("crystal","Crystal Tech",null);
 item("more","More",null);
 document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
