@@ -206,12 +206,52 @@ buffPlanCss.textContent=`
 @media(max-width:550px){#preKvkBuffPlanDialog .buff-dates{gap:5px}#preKvkBuffPlanDialog .buff-date-card{padding:7px;font-size:11px}#preKvkBuffPlanDialog .buff-date-card strong{font-size:12px}}
 #preKvkBuffPlanDialog .buff-footer{margin:14px 0 0;color:var(--muted,#a9b5c6);font-size:11px;text-align:right}
 @media(max-width:550px){#preKvkBuffPlanDialog .buff-body{padding:10px}#preKvkBuffPlanDialog .buff-head{padding:10px}#preKvkBuffPlanDialog .buff-day{grid-template-columns:65px minmax(0,1fr)}#preKvkBuffPlanDialog .buff-date{grid-template-columns:25px 1fr;padding:4px;font-size:12px}#preKvkBuffPlanDialog .buff-block{flex-wrap:wrap;gap:2px;padding:5px 6px;font-size:12px}#preKvkBuffPlanDialog .buff-calendar{grid-template-columns:repeat(var(--buff-months,1),minmax(300px,1fr))}}
+#preKvkBuffPlanDialog .buff-mobile-nav{display:none}
+@media screen and (max-width:760px){
+ #preKvkBuffPlanDialog{width:calc(100% - 12px);max-width:calc(100% - 12px);max-height:calc(100dvh - 16px);border-radius:11px;overflow-x:hidden;overscroll-behavior:contain}
+ #preKvkBuffPlanDialog .buff-head{padding:9px 10px;gap:6px;flex-wrap:nowrap}
+ #preKvkBuffPlanDialog h2{font-size:clamp(14px,4.2vw,19px);line-height:1.2}
+ #preKvkBuffPlanDialog .buff-actions{gap:5px;flex-wrap:nowrap;flex:none}
+ #preKvkBuffPlanDialog .buff-actions button{font-size:12px;padding:7px 9px;min-height:36px;margin:0;white-space:nowrap;min-width:0}
+ #preKvkBuffPlanDialog .buff-body{padding:9px;min-width:0;box-sizing:border-box}
+ #preKvkBuffPlanDialog .buff-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-bottom:8px}
+ #preKvkBuffPlanDialog .buff-date-card{padding:6px 8px;font-size:11px;line-height:1.3}
+ #preKvkBuffPlanDialog .buff-date-card strong{font-size:13px;margin-top:3px}
+ #preKvkBuffPlanDialog .buff-date-card:last-child{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+ #preKvkBuffPlanDialog .buff-date-card:last-child strong{margin:0}
+ #preKvkBuffPlanDialog .buff-meta{font-size:12px;margin:0 0 5px}
+ #preKvkBuffPlanDialog .buff-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:5px 0 9px}
+ #preKvkBuffPlanDialog .buff-filter{display:flex;justify-content:center;gap:4px;min-width:0;min-height:34px;padding:4px 3px;font-size:11px;font-weight:650;line-height:1.2;white-space:nowrap;box-sizing:border-box}
+ #preKvkBuffPlanDialog .buff-filter input{appearance:auto;-webkit-appearance:checkbox;width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;max-width:14px;padding:0!important;margin:0!important;flex:0 0 14px;accent-color:#33824a}
+ #preKvkBuffPlanDialog .buff-mobile-nav{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:6px;align-items:center;margin:0 0 6px}
+ #preKvkBuffPlanDialog .buff-mobile-nav[hidden]{display:none}
+ #preKvkBuffPlanDialog .buff-mobile-nav button{padding:4px;margin:0;min-width:0;min-height:38px;font-size:20px;line-height:1}
+ #preKvkBuffPlanDialog .buff-mobile-nav button:disabled{opacity:.35}
+ #preKvkBuffPlanDialog .buff-month-select{width:100%;min-width:0;max-width:100%;height:38px;box-sizing:border-box;font-size:16px;padding:4px 6px;background:var(--bg,#101a27);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:6px}
+ #preKvkBuffPlanDialog .buff-mobile-nav .buff-all-days{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:11px;color:var(--muted,#a9b5c6)}
+ #preKvkBuffPlanDialog .buff-all-days input{appearance:auto;-webkit-appearance:checkbox;width:14px!important;height:14px!important;min-width:14px!important;min-height:14px!important;padding:0!important;margin:0!important;accent-color:#33824a}
+ #preKvkBuffPlanDialog .buff-calendar{display:block;overflow:visible;padding:0}
+ #preKvkBuffPlanDialog .buff-month:not(.buff-mobile-active){display:none}
+ #preKvkBuffPlanDialog .buff-month-title{font-size:15px;padding:7px}
+ #preKvkBuffPlanDialog .buff-day{grid-template-columns:48px minmax(0,1fr);height:auto;min-height:25px}
+ #preKvkBuffPlanDialog .buff-day.empty{display:none}
+ #preKvkBuffPlanDialog .buff-calendar.buff-compact-days .buff-day.buff-outside-active{display:none}
+ #preKvkBuffPlanDialog .buff-date{grid-template-columns:18px 1fr;padding:3px 4px;font-size:12px}
+ #preKvkBuffPlanDialog .buff-content{gap:2px;padding:2px}
+ #preKvkBuffPlanDialog .buff-block{height:auto;min-height:24px;max-height:none;white-space:normal;overflow-wrap:anywhere;line-height:1.25;font-size:12px;padding:4px 5px}
+ #preKvkBuffPlanDialog .buff-footer{margin:8px 0 0;font-size:10px}
+}
+@media screen and (max-width:350px){
+ #preKvkBuffPlanDialog .buff-head{flex-wrap:wrap}
+ #preKvkBuffPlanDialog .buff-actions{margin-left:auto}
+ #preKvkBuffPlanDialog .buff-filter{font-size:10px;gap:3px}
+}
 @media print{#preKvkBuffPlanDialog{display:none!important}}
 `;document.head.append(buffPlanCss);
 const buffPlanButton=document.createElement("button");buffPlanButton.type="button";buffPlanButton.id="prepBuffPlanButton";buffPlanButton.textContent="Create Training Buff Plan";
 prepDialog.querySelector("#prepExportPng").before(buffPlanButton);
 const buffPlanDialog=document.createElement("dialog");buffPlanDialog.id="preKvkBuffPlanDialog";buffPlanDialog.className="no-print";buffPlanDialog.setAttribute("aria-labelledby","buffPlanTitle");
-buffPlanDialog.innerHTML='<div class="buff-head"><h2 id="buffPlanTitle">Training Buff Plan</h2><div class="buff-actions"><button type="button" id="buffPlanExport">Export PNG</button><button type="button" id="buffPlanClose">Close</button></div></div><div class="buff-body"><div class="buff-dates" aria-label="KvK dates (UTC)"></div><p class="buff-meta"></p><div class="buff-filters" aria-label="Training filters"></div><div class="buff-calendar"></div><p class="buff-footer">Made by Vinc69cmAløT#1689</p></div>';
+buffPlanDialog.innerHTML='<div class="buff-head"><h2 id="buffPlanTitle">Training Buff Plan</h2><div class="buff-actions"><button type="button" id="buffPlanExport">Export PNG</button><button type="button" id="buffPlanClose">Close</button></div></div><div class="buff-body"><div class="buff-dates" aria-label="KvK dates (UTC)"></div><p class="buff-meta"></p><div class="buff-filters" aria-label="Training filters"></div><div class="buff-mobile-nav" hidden><button type="button" class="buff-prev-month" aria-label="Previous month">‹</button><select class="buff-month-select" aria-label="Select month"></select><button type="button" class="buff-next-month" aria-label="Next month">›</button><label class="buff-all-days"><input type="checkbox"> Show all days</label></div><div class="buff-calendar"></div><p class="buff-footer">Made by Vinc69cmAløT#1689</p></div>';
 document.body.append(buffPlanDialog);
 const BUFF_DAY=86400000,BUFF_AMOUNTS=[12000,22000,52000],BUFF_TYPES=[[120,"T5"],[80,"T4"],[40,"T4 → T5"]],BUFF_LABELS=["Pre-KvK · Marauders","Pre-KvK · Forts","Pre-KvK · Training"];
 const buffSelected=new Set(BUFF_AMOUNTS.flatMap(n=>BUFF_TYPES.map(([base])=>n+":"+base)));
@@ -229,16 +269,32 @@ function buffPlanData(){
  const cursor=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth(),1));const monthFmt=new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
  while(cursor<=last){const y=cursor.getUTCFullYear(),m=cursor.getUTCMonth(),days=[];const count=new Date(Date.UTC(y,m+1,0)).getUTCDate();
  for(let d=1;d<=count;d++){const t=Date.UTC(y,m,d),entries=items.filter(x=>x.start<t+BUFF_DAY&&x.end>t);days.push({number:d,weekday:["Su","Mo","Tu","We","Th","Fr","Sa"][new Date(t).getUTCDay()],entries})}
- while(days.length<31)days.push({number:days.length+1,weekday:"",entries:[],empty:true});months.push({title:monthFmt.format(cursor),days});cursor.setUTCMonth(m+1);
+ while(days.length<31)days.push({number:days.length+1,weekday:"",entries:[],empty:true});months.push({key:cursor.toISOString().slice(0,7),title:monthFmt.format(cursor),days});cursor.setUTCMonth(m+1);
  }
  const rowCounts=Array.from({length:31},(_,i)=>Math.max(1,...months.map(m=>m.days[i]?.entries.length||0)));return {months,rowCounts,speed,reg,kvk,start:stage.start,end:stage.end};
 }
 function buffDateCards(data){return [["KvK Registration",prepDateLabel(data.reg,false)],["KvK Start",prepDateLabel(data.kvk,false)],["Stage 3 · Troop Training",prepDateLabel(data.start,false)+" – "+prepDateLabel(data.end-1,false)]]}
+const buffMonthNav=buffPlanDialog.querySelector(".buff-mobile-nav"),buffMonthSelect=buffMonthNav.querySelector(".buff-month-select"),buffPrevMonth=buffMonthNav.querySelector(".buff-prev-month"),buffNextMonth=buffMonthNav.querySelector(".buff-next-month"),buffAllDays=buffMonthNav.querySelector(".buff-all-days input");
+let buffActiveMonth="";
+function buffMonthIndex(months,key){const i=months.findIndex(m=>m.key===key);return i>=0?i:0}
+function buffActiveBounds(days){const active=days.filter(d=>!d.empty&&d.entries.length).map(d=>d.number);return active.length?[active[0],active[active.length-1]]:[1,31]}
+function syncBuffMobileMonth(){
+ const calendar=buffPlanDialog.querySelector(".buff-calendar"),months=[...calendar.querySelectorAll(".buff-month")],i=buffMonthSelect.selectedIndex;
+ buffActiveMonth=buffMonthSelect.value;
+ months.forEach((m,j)=>m.classList.toggle("buff-mobile-active",j===i));
+ buffPrevMonth.disabled=i<=0;buffNextMonth.disabled=i<0||i>=months.length-1;
+ calendar.classList.toggle("buff-compact-days",!buffAllDays.checked);
+}
+buffMonthSelect.addEventListener("change",syncBuffMobileMonth);
+buffPrevMonth.addEventListener("click",()=>{if(buffMonthSelect.selectedIndex>0){buffMonthSelect.selectedIndex--;syncBuffMobileMonth()}});
+buffNextMonth.addEventListener("click",()=>{if(buffMonthSelect.selectedIndex<buffMonthSelect.options.length-1){buffMonthSelect.selectedIndex++;syncBuffMobileMonth()}});
+buffAllDays.addEventListener("change",syncBuffMobileMonth);
 function renderBuffPlan(){
  const data=buffPlanData(),calendar=buffPlanDialog.querySelector(".buff-calendar"),meta=buffPlanDialog.querySelector(".buff-meta");calendar.replaceChildren();const dates=buffPlanDialog.querySelector(".buff-dates");dates.replaceChildren();buffPlanDialog.querySelector("#buffPlanExport").disabled=!data;
- if(!data){meta.textContent="Select valid KvK dates first.";return}
+ if(!data){buffMonthNav.hidden=true;meta.textContent="Select valid KvK dates first.";return}
  calendar.style.setProperty("--buff-months",String(data.months.length));meta.textContent="Training Speed: "+data.speed+"% · UTC";for(const [label,value] of buffDateCards(data)){const card=buffNode("div","buff-date-card",label);card.append(buffNode("strong","",value));dates.append(card)}
- for(const month of data.months){const section=buffNode("section","buff-month");section.append(buffNode("h3","buff-month-title",month.title));for(const day of month.days){const row=buffNode("div","buff-day"),date=buffNode("div","buff-date"),content=buffNode("div","buff-content");row.style.setProperty("--buff-row-height",Math.max(31,data.rowCounts[day.number-1]*28+5)+"px");if(day.empty){row.classList.add("empty");row.setAttribute("aria-hidden","true")}date.append(buffNode("span","",day.number),buffNode("span","",day.weekday));for(const item of day.entries){const block=buffNode("div","buff-block "+item.type);block.append(buffNode("span","",item.label));content.append(block)}row.append(date,content);section.append(row)}calendar.append(section)}
+ buffMonthSelect.replaceChildren();for(const month of data.months){const opt=buffNode("option","",month.title);opt.value=month.key;buffMonthSelect.append(opt);const [firstActive,lastActive]=buffActiveBounds(month.days);const section=buffNode("section","buff-month");section.append(buffNode("h3","buff-month-title",month.title));for(const day of month.days){const row=buffNode("div","buff-day"),date=buffNode("div","buff-date"),content=buffNode("div","buff-content");row.style.setProperty("--buff-row-height",Math.max(31,data.rowCounts[day.number-1]*28+5)+"px");if(day.empty){row.classList.add("empty");row.setAttribute("aria-hidden","true")}else if(day.number<firstActive||day.number>lastActive)row.classList.add("buff-outside-active");date.append(buffNode("span","",day.number),buffNode("span","",day.weekday));for(const item of day.entries){const block=buffNode("div","buff-block "+item.type);block.append(buffNode("span","",item.label));content.append(block)}row.append(date,content);section.append(row)}calendar.append(section)}
+ buffMonthNav.hidden=false;buffMonthSelect.selectedIndex=buffMonthIndex(data.months,buffActiveMonth);syncBuffMobileMonth();
 }
 function exportBuffPlan(){
  const data=buffPlanData();if(!data)return;
