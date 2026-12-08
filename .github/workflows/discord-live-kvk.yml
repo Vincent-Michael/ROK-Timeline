@@ -1,5 +1,11 @@
 name: Discord Live KvK Dashboard
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'discord-dashboard/dashboard.mjs'
+      - '.github/workflows/discord-live-kvk.yml'
+      - 'assets/discord-overview.js'
   workflow_dispatch:
     inputs:
       action:
@@ -21,7 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   dashboard:
-    if: github.event_name == 'workflow_dispatch' || (vars.KVK_TIMELINE_URL != '' && vars.DISCORD_MESSAGE_ID != '')
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (vars.KVK_TIMELINE_URL != '' && vars.DISCORD_MESSAGE_ID != '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -46,5 +52,5 @@ jobs:
           KVK_TIMELINE_URL: ${{ vars.KVK_TIMELINE_URL }}
           DISCORD_MESSAGE_ID: ${{ vars.DISCORD_MESSAGE_ID }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-          DASHBOARD_ACTION: ${{ github.event_name == 'schedule' && 'update' || inputs.action }}
+          DASHBOARD_ACTION: ${{ github.event_name == 'push' && 'test' || github.event_name == 'schedule' && 'update' || inputs.action }}
         run: node discord-dashboard/dashboard.mjs
