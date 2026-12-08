@@ -256,3 +256,51 @@ if(home){
  }
 }
 })();
+
+/* Keep the opening time and copy action together in mobile event details. */
+(() => {
+  const dialog = document.querySelector('#modal');
+  const body = dialog?.querySelector('#modalBody');
+  const title = dialog?.querySelector('#modalTitle');
+  if (!body || !title) return;
+  const mobile = matchMedia('(max-width:760px), (max-height:500px) and (hover:none)');
+
+  function update() {
+    if (!dialog.open) return;
+    const marker = body.querySelector('.detail-card > .ingame-marker-box');
+    if (!marker || !marker.parentElement.querySelector('.detail-meta')) return;
+    const card = marker.parentElement;
+    const existing = card.querySelector('.mobile-event-rules');
+    if (!mobile.matches) {
+      if (existing) {
+        const description = existing.querySelector('.detail-box');
+        description.firstElementChild.hidden = false;
+        marker.before(description);
+        existing.remove();
+      }
+      return;
+    }
+    if (!existing) {
+      const description = marker.previousElementSibling;
+      if (description?.matches('.detail-box') && description.querySelector('.detailbody')) {
+        const details = document.createElement('details');
+        details.className = 'mobile-event-rules';
+        const summary = document.createElement('summary');
+        const label = description.firstElementChild;
+        summary.textContent = label.textContent;
+        label.hidden = true;
+        details.append(summary, description);
+        marker.after(details);
+      }
+    }
+    title.tabIndex = -1;
+    title.focus({preventScroll:true});
+    body.scrollTop = 0;
+  }
+  dialog.addEventListener('close', () => {
+    if (!dialog.open && title.getAttribute('tabindex') === '-1') title.removeAttribute('tabindex');
+  });
+  new MutationObserver(update).observe(dialog, {attributes:true, attributeFilter:['open']});
+  new MutationObserver(update).observe(body, {childList:true});
+  mobile.addEventListener('change', update);
+})();
