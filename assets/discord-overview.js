@@ -15,6 +15,9 @@
       .discord-overview-mode { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 12px; }
       .discord-overview-mode select { flex:1; min-width:0; }
       .discord-overview-mode[hidden] { display:none; }
+      .ics-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 16px; }
+      .ics-options label { display:flex; align-items:center; gap:7px; font-size:14px; }
+      @media(max-width:600px) { .ics-options { grid-template-columns:1fr; } }
       .discord-overview-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:12px; }
       .discord-overview-actions button { min-height:40px; }
       @media(max-width:600px) { .discord-overview-dialog { padding:14px; } .discord-overview-dialog textarea { min-height:48vh; font-size:13px; } }
@@ -28,6 +31,140 @@
     btn.textContent = "Discord Summary";
     btn.setAttribute("aria-label", "Create a readable Discord timeline summary");
     share.insertAdjacentElement("afterend", btn);
+
+
+    // Calendar export shares the existing timeline engine and its UTC values.
+    const calendarBtn = document.createElement("button");
+    calendarBtn.type = "button";
+    calendarBtn.id = "calendarIcsExport";
+    calendarBtn.textContent = "Calendar Export (.ics)";
+    btn.insertAdjacentElement("afterend",calendarBtn);
+    const calendarDialog = document.createElement("dialog");
+    calendarDialog.className = "discord-overview-dialog";
+    calendarDialog.setAttribute("aria-labelledby","calendarIcsTitle");
+    calendarDialog.innerHTML = '<h2 id="calendarIcsTitle">Calendar Export (.ics)</h2><p>Import the selected KvK timeline into Google Calendar, Outlook or Apple Calendar. Times are exported in UTC and displayed in your calendar’s local time zone.</p><fieldset style="border:1px solid var(--line,#465a76);border-radius:8px;padding:12px;margin:0 0 12px"><legend>Include events</legend><div class="ics-options"><label><input type="checkbox" value="reg" checked> Registration &amp; Matchmaking</label><label><input type="checkbox" value="pre" checked> KvK Start / End &amp; Pre-KvK</label><label><input type="checkbox" value="pass" checked> Pass Openings</label><label><input type="checkbox" value="ruins" checked> Ancient Ruins / Spring of Ra</label><label><input type="checkbox" value="altar" checked> Altars / Font of Ra</label><label><input type="checkbox" value="special" checked> Holy Sites &amp; Special Milestones</label><label><input type="checkbox" value="chapter"> Chronicles</label><label><input type="checkbox" value="other"> Other Events &amp; Bundles</label></div></fieldset><div class="discord-overview-mode"><label for="icsReminder">Reminder</label><select id="icsReminder"><option value="0">No reminder</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="360">6 hours before</option><option value="1440">24 hours before</option></select></div><p data-ics-count aria-live="polite"></p><p>Calculated schedule, not live game data. Re-export if dates change. Import into a separate calendar to avoid duplicate entries.</p><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-download>Download .ics</button></div>';
+    document.body.append(calendarDialog);
+    const calendarCount = calendarDialog.querySelector("[data-ics-count]");
+    const calendarDownload = calendarDialog.querySelector("[data-download]");
+    const calendarOptions = () => new Set([...calendarDialog.querySelectorAll(".ics-options input:checked")].map(e=>e.value));
+    const icsDate = ms => new Date(ms).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+    const icsEscape = value => String(value??"").replace(/\\/g,"\\\\").replace(/\r\n|\r|\n/g,"\\n").replace(/;/g,"\\;").replace(/,/g,"\\,");
+    // RFC 5545: fold each content line to at most 75 UTF-8 octets.
+    const icsFold = line => {
+      const result=[]; let current="", bytes=0;
+      for(const ch of line){
+        const n=ch.codePointAt(0), size=n<=0x7f?1:n<=0x7ff?2:n<=0xffff?3:4;
+        if(bytes+size>75){result.push(current);current=" ";bytes=1;}
+        current+=ch;bytes+=size;
+      }
+      result.push(current);return result.join("\r\n");
+    };
+    const icsHash = value => {
+      let h=2166136261;
+      for(const ch of value){h^=ch.codePointAt(0);h=Math.imul(h,16777619);}
+      return (h>>>0).toString(16).padStart(8,"0");
+    };
+    function calendarData(selected){
+      const march=!!document.querySelector("#registration");
+      const reg=Date.parse(document.querySelector("#reg, #registration")?.value+"T00:00:00Z");
+      const start=Date.parse(document.querySelector("#start")?.value+"Z");
+      const variant=document.querySelector("#schema, #mode");
+      if(!Number.isFinite(reg)||!Number.isFinite(start)||reg>start||document.querySelector("#error")?.textContent.trim()||typeof state==="undefined"||!state?.events?.length||state.chapters?.[0]?.start!==start)throw Error("Set valid timeline dates first.");
+      const end=march?kvkEnd(start):kvkEnd(start,variant?.value);
+      if(!Number.isFinite(end)||end<=start)throw Error("Invalid KvK end date.");
+      const title=document.querySelector("#pageTitle")?.textContent.trim()||"RoK Timeline";
+      const subtitle=document.querySelector("#schemaSubtitle, #storySubtitle")?.textContent.trim()||variant?.selectedOptions[0]?.textContent.trim()||"";
+      const link=new URL(timelineURL(true));
+      link.searchParams.set("view","calendar");link.searchParams.set("allWeeks","true");
+      for(const key of ["q","cat","search","categories"])link.searchParams.delete(key);
+      const events=[],seen=new Set();
+      const push=(name,ms,finish,cat,note="")=>{
+        if(!Number.isFinite(ms)||ms<reg||ms>end||!name)return;
+        const key=name+"|"+ms;
+        if(seen.has(key))return;
+        seen.add(key);
+        events.push({name,ms,finish:Number.isFinite(finish)&&finish>ms?Math.min(finish,end):ms,cat,note});
+      };
+      if(selected.has("pre")){
+        push("KvK Start",start,start,"pre");
+        for(const stage of preEventRanges(start))push("Pre-KvK · "+stage.name,stage.start,stage.end,"pre");
+        push("Pre-KvK ends",start+6*86400000,start+6*86400000,"pre");
+        push("KvK End",end,end,"pre");
+      }
+      const source=state.events.slice().sort((a,b)=>a.ms-b.ms);
+      // Registration phases may be repeated on adjacent days: merge contiguous ranges.
+      if(selected.has("reg")){
+        const phases=[];
+        for(const e of source.filter(e=>e.cat==="reg"&&Number.isFinite(e.ms)&&e.ms<start)){
+          const finish=Math.min(start,eventProgress(e)?.end??e.ms+86400000);
+          const last=phases.at(-1);
+          if(last&&last.name===e.name&&last.finish===e.ms)last.finish=finish;
+          else phases.push({name:e.name,ms:e.ms,finish,note:e.note});
+        }
+        if(!phases.length)push("Registration",reg,Math.min(reg+86400000,start),"reg");
+        for(const p of phases)push(p.name,p.ms,p.finish,"reg",p.note);
+      }
+      if(selected.has("chapter")){
+        for(const c of state.chapters||[])push("Chronicle · "+(c.name||c.EnglishTitle),c.start,c.end,"chapter");
+      }
+      const specialNames=new Set([...document.querySelectorAll("#metrics .metric .muted")].map(e=>e.textContent.replace(/\s+/g," ").trim().replace(/^Stratagems - /,"Stratagems · ")));
+      const specialAliases={"2nd Auxiliary Slot":"Auxiliary Skill 3-Slot","3rd Auxiliary Slot":"Auxiliary Skill 4-Slot","Megingjörð (Artifact)":"Megingjörð"};
+      for(const name of [...specialNames])if(specialAliases[name])specialNames.add(specialAliases[name]);
+      for(const e of source){
+        if(!Number.isFinite(e.ms)||e.dateOnly||e.status==="faq"||["reg","pre","chapter"].includes(e.cat))continue;
+        let group;
+        if(e.cat==="pass"||/\bpass\s+\d+|\blv\.\s*\d+\s+pass/i.test(e.name))group="pass";
+        else if(e.cat==="ruins"||/^Ancient Ruins|^Spring of Ra/i.test(e.name))group="ruins";
+        else if(e.cat==="altar"||/^Altar of Darkness|^Font of Ra/i.test(e.name))group="altar";
+        else if(["holy","civitas","strategy"].includes(e.cat)||specialNames.has(e.name)||/ziggurat|king.?s?\s*land|artifact|stratagem|auxiliary|seasonal strategies/i.test(e.name))group="special";
+        else group="other";
+        if(selected.has(group))push(e.name,e.ms,eventProgress(e)?.end??e.ms,group,e.note);
+      }
+      events.sort((a,b)=>a.ms-b.ms||a.name.localeCompare(b.name));
+      return {events,title,subtitle,reg,start,link:link.href,map:link.pathname,variant:variant?.value||""};
+    }
+    function makeCalendar(data,reminder=0,now=Date.now()){
+      const lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RoK Timeline Planer//KvK Calendar Export//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:"+icsEscape(data.title)];
+      const occurrence=new Map();
+      for(const e of data.events){
+        const key=e.cat+"|"+e.name;
+        const index=(occurrence.get(key)||0)+1;occurrence.set(key,index);
+        const uid=icsHash([data.map,data.variant,data.reg,key,index].join("|"))+"-"+icsHash([data.start,key,index].join("|"))+"@rok-timeline";
+        const desc=[data.title,data.subtitle,e.note,"Calculated timeline; actual in-game schedule may differ.",data.link].filter(Boolean).join("\n");
+        lines.push("BEGIN:VEVENT","UID:"+uid,"DTSTAMP:"+icsDate(now),"DTSTART:"+icsDate(e.ms));
+        if(e.finish>e.ms)lines.push("DTEND:"+icsDate(e.finish));
+        lines.push("SUMMARY:"+icsEscape(e.name),"DESCRIPTION:"+icsEscape(desc),"CATEGORIES:"+icsEscape(e.cat),"TRANSP:TRANSPARENT","URL:"+data.link);
+        if(reminder>0)lines.push("BEGIN:VALARM","TRIGGER:-PT"+reminder+"M","ACTION:DISPLAY","DESCRIPTION:"+icsEscape(e.name),"END:VALARM");
+        lines.push("END:VEVENT");
+      }
+      lines.push("END:VCALENDAR");
+      return lines.map(icsFold).join("\r\n")+"\r\n";
+    }
+    function refreshCalendar(){
+      try{
+        const data=calendarData(calendarOptions());
+        calendarCount.textContent=data.events.length+" events ready to export.";
+        calendarDownload.disabled=!data.events.length;
+      }catch(error){calendarCount.textContent=error.message;calendarDownload.disabled=true;}
+    }
+    calendarBtn.addEventListener("click",()=>{refreshCalendar();calendarDialog.showModal();});
+    calendarDialog.addEventListener("change",refreshCalendar);
+    calendarDialog.querySelector("[data-close]").addEventListener("click",()=>calendarDialog.close());
+    calendarDialog.addEventListener("click",event=>{if(event.target===calendarDialog)calendarDialog.close();});
+    calendarDownload.addEventListener("click",()=>{
+      try{
+        const data=calendarData(calendarOptions());
+        if(!data.events.length)return;
+        const reminder=Number(calendarDialog.querySelector("#icsReminder").value);
+        const blob=new Blob([makeCalendar(data,reminder)],{type:"text/calendar;charset=utf-8"});
+        const url=URL.createObjectURL(blob);
+        const anchor=document.createElement("a");
+        anchor.href=url;
+        anchor.download=(data.title.normalize("NFKD").replace(/[^a-zA-Z0-9]+/g,"_").replace(/^_|_$/g,"")||"RoK_Timeline")+"_"+new Date(data.start).toISOString().slice(0,10)+".ics";
+        document.body.append(anchor);anchor.click();anchor.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }catch(error){calendarCount.textContent=error.message;}
+    });
 
     const dialog = document.createElement("dialog");
     dialog.className = "discord-overview-dialog";
