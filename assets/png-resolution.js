@@ -47,7 +47,7 @@ function openingSchedule(data,orientation){
  const endColumn=data.headers.indexOf("End UTC");
  const monthName=new Intl.DateTimeFormat("en-GB",{month:"long",year:"numeric",timeZone:"UTC"});
  const weekday=new Intl.DateTimeFormat("en-GB",{weekday:"long",timeZone:"UTC"});
- const dateLabel=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",timeZone:"UTC"});
+ const dateLabel=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"});
  const entries=data.rows.map(row=>{
    const name=String(row[0]), number=name.match(/#\d+$/);
    const start=String(row[1]), stamp=start.match(/^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})(?::(\d{2}))? UTC$/);
@@ -59,7 +59,7 @@ function openingSchedule(data,orientation){
    if(endColumn>=0&&row[endColumn]&&row[endColumn]!=="-")notes.push("End: "+row[endColumn]);
    const extra=notes.flatMap(note=>lines(note,"15px Arial",panelWidth-20));
    return {id:number?.[0]||"",month:date?monthName.format(date):"Opening details",
-     day:date?dateLabel.format(date).replace("Sept","Sep"):"",weekday:date?weekday.format(date):"",clock,extra,height:43+extra.length*20};
+     day:date?dateLabel.format(date).replace("Sept","Sep"):"",weekday:date?weekday.format(date):"",clock,extra,height:(date?57:43)+extra.length*20};
  });
  const perColumn=Math.max(1,Math.ceil(entries.length/columns));
  const groups=Array.from({length:columns},(_,i)=>entries.slice(i*perColumn,(i+1)*perColumn));
@@ -84,9 +84,9 @@ function openingSchedule(data,orientation){
      }
      write(e.id,x+9,top+27,"15px Arial",muted);
      write(e.day,x+56,top+29,"bold 23px Arial",ink);
-     write(e.weekday,x+153,top+27,"16px Arial",muted);
+     if(e.weekday)write(e.weekday,x+56,top+47,"15px Arial",muted);
      write(e.clock,x+panelWidth-10,top+29,"bold 23px Arial",ink,"right");
-     e.extra.forEach((line,j)=>write(line,x+9,top+50+j*20,"15px Arial",muted));
+     e.extra.forEach((line,j)=>write(line,x+9,top+e.height-(e.extra.length-j-1)*20-13,"15px Arial",muted));
      top+=e.height;
      ctx.fillStyle=dark?"#31404b":"#d6ddd9";ctx.fillRect(x,top-1,panelWidth,1);
    });
