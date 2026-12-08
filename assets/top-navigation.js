@@ -412,7 +412,7 @@ function visit(root){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
  let node;
  while((node=walker.nextNode())){
-   if(node.parentElement?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+   if(node.parentElement?.closest("script,style,textarea,input,select,#utcLocalToggle,#theme,#themeToggle,#ingameMarker,.ingame-marker"))continue;
    if(!original.has(node))original.set(node,node.nodeValue);
    const base=original.get(node);
    const next=mode==="local"?convert(base,node):base;
@@ -433,11 +433,11 @@ const observer=new MutationObserver(records=>{
      if(rendered.get(record.target)===record.target.nodeValue)continue;
      original.set(record.target,record.target.nodeValue);
      const node=record.target,parent=node.parentElement;
-     if(parent?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+     if(parent?.closest("script,style,textarea,input,select,#utcLocalToggle,#theme,#themeToggle,#ingameMarker,.ingame-marker"))continue;
      const next=mode==="local"?convert(record.target.nodeValue,node):record.target.nodeValue;
      if(next!==record.target.nodeValue){rendered.set(record.target,next);record.target.nodeValue=next}else rendered.set(record.target,next);
    }else for(const added of record.addedNodes)if(added.nodeType===Node.ELEMENT_NODE)visit(added);else if(added.nodeType===Node.TEXT_NODE){
-     const node=added;if(node.parentElement?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+     const node=added;if(node.parentElement?.closest("script,style,textarea,input,select,#utcLocalToggle,#theme,#themeToggle,#ingameMarker,.ingame-marker"))continue;
      original.set(node,node.nodeValue);const next=mode==="local"?convert(node.nodeValue,node):node.nodeValue;
      if(next!==node.nodeValue){rendered.set(node,next);node.nodeValue=next}else rendered.set(node,next);
    }
