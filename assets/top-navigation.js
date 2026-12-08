@@ -98,18 +98,20 @@ syncTime();
 "use strict";
 if(document.getElementById("rokSiteNav"))return;
 const stories=[
- ["march-of-the-legions.html","March of the Legions"],
- ["heroic-anthem.html","Heroic Anthem"],
- ["tides-of-war.html","Tides of War"],
- ["mighty-assembly.html","Mighty Assembly"],
- ["song-of-troy.html","Song of Troy"],
- ["king-of-all-britain.html","King of All Britain"],
- ["siege-of-orleans.html","Siege of Orléans"],
- ["king-of-the-nile.html","King of the Nile"],
- ["warriors-unbound.html","Warriors Unbound"],
- ["storm-of-stratagems.html","Storm of Stratagems"],
- ["keener-blades.html","Keener Blades"]
+ ["march-of-the-legions.html","March of the Legions",4],
+ ["heroic-anthem.html","Heroic Anthem",4],
+ ["tides-of-war.html","Tides of War",4],
+ ["mighty-assembly.html","Mighty Assembly",4],
+ ["song-of-troy.html","Song of Troy",4],
+ ["king-of-all-britain.html","King of All Britain",4],
+ ["siege-of-orleans.html","Siege of Orléans",6],
+ ["warriors-unbound.html","Warriors Unbound",6],
+ ["storm-of-stratagems.html","Storm of Stratagems",6],
+ ["keener-blades.html","Keener Blades",6],
+ ["king-of-the-nile.html","King of the Nile",2],
+ ["strife-of-the-eight.html","Strife of the Eight",8]
 ];
+const CAMP_ORDER=[4,6,2,8];
 const file=location.pathname.split("/").pop()||"index.html";
 const story=stories.find(s=>s[0]===file),home=file==="index.html",compare=file==="compare.html";
 if(!home&&!compare&&!story)return;
@@ -144,6 +146,9 @@ style.textContent=`
  #rokSiteNav .rok-nav-caret{font-size:10px;opacity:.8}
  #rokSiteNav .rok-nav-popup{position:absolute;top:calc(100% + 6px);right:12px;width:min(350px,calc(100vw - 24px));max-height:min(70vh,580px);max-height:min(70dvh,580px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;background:var(--panel,#172231);color:var(--ink,#e8eef8);border:1px solid var(--line,#405168);border-radius:11px;padding:8px;box-shadow:0 14px 40px #0005}
  #rokSiteNav .rok-nav-popup-title{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#a8b7cc);padding:8px 9px 5px}
+ #rokSiteNav .rok-nav-camp-heading{color:var(--gold,#f3d398);font-weight:800;font-size:12px;letter-spacing:.04em;border-top:1px solid var(--line,#405168);margin-top:5px;padding-top:10px}
+ #rokSiteNav .rok-nav-camp-heading:first-child{border-top:0;margin-top:0;padding-top:5px}
+ :root[data-theme=light] #rokSiteNav .rok-nav-camp-heading{color:#805b1a}
  #rokSiteNav .rok-nav-popup-item{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;min-height:43px;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid transparent;border-radius:7px;padding:10px;margin:1px 0;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;line-height:1.3}
  #rokSiteNav .rok-nav-popup-item:hover,#rokSiteNav .rok-nav-popup-item[aria-current=page]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
  #rokSiteNav .rok-nav-popup-item[aria-current=page]{color:var(--gold,#f3d398)}
@@ -198,7 +203,7 @@ function preItems(){
  }
 }
 function menu(kind){
- if(kind==="timelines"){heading("KvK timelines");for(const [url,t] of stories)link(t,"./"+url,file===url)}
+ if(kind==="timelines"){for(const camps of CAMP_ORDER){heading(camps+" Camp","rok-nav-camp-heading");for(const [url,t,count] of stories)if(count===camps)link(t,"./"+url,file===url)}}
  if(kind==="pre"){heading("Pre-KvK");preItems()}
  if(kind==="crystal"){
    heading("Crystal Technology");
