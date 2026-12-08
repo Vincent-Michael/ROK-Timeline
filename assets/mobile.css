@@ -290,7 +290,7 @@
   #preKvkRulesDialog[open] .pre-rules-head h2{font-size:15px}
 }
 
-.crystal-mobile-view { display: none; }
+.crystal-mobile-view, .crystal-pioneer-label { display: none; }
 @media screen and (max-width: 700px) {
   .crystal-info-dialog .crystal-wide-view { display: none; }
   .crystal-info-dialog .crystal-mobile-view { display: block; }
@@ -299,10 +299,13 @@
   .crystal-info-dialog .ci-scroll table { width: 100%; min-width: 0; table-layout: fixed; }
   .crystal-info-dialog .ci-scroll :is(th,td) { white-space: normal; overflow-wrap: anywhere; padding: 6px 4px; font-size: 13px; }
   .crystal-info-dialog .crystal-mobile-view small { display: block; font-size: .85em; font-weight: 600; color: var(--gold); }
+  .crystal-mobile-view .kk-icon-label, .crystal-mobile-view .bundle-crystal-label { max-width: 100%; }
+  .crystal-info-dialog .crystal-mobile-view small .kk-icon-label { display: inline; }
+  .crystal-info-dialog .crystal-mobile-view small .kk-icon { width: 15px; height: 15px; vertical-align: middle; margin-right: 2px; }
   .crystal-info-dialog .crystal-pioneer thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .crystal-info-dialog .crystal-pioneer :is(tbody,tr) { display: block; }
   .crystal-info-dialog .crystal-pioneer tr { margin-bottom: .5rem; border: 1px solid var(--line); }
   .crystal-info-dialog .crystal-pioneer td { display: flex; justify-content: space-between; gap: .5rem; border: 0; }
   .crystal-info-dialog .crystal-pioneer td:first-child { background: var(--soft); font-weight: 700; }
-  .crystal-info-dialog .crystal-pioneer td:not(:first-child)::before { content: attr(data-label); text-align: left; color: var(--muted); }
+  .crystal-info-dialog .crystal-pioneer-label { display: inline-block; text-align: left; color: var(--muted); }
 }

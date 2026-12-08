@@ -8,7 +8,20 @@
       const field = document.createElement('label');
       field.append(label);
       const select = document.createElement('select');
-      for (const name of options) select.add(new Option(name));
+      for (const option of options) {
+        select.add(new Option(typeof option === 'string' ? option : option.textContent.trim()));
+      }
+      if (typeof options[0] !== 'string') {
+        const badge = document.createElement('span');
+        badge.setAttribute('aria-hidden', 'true');
+        const updateBadge = () => {
+          const icon = options[select.selectedIndex].querySelector('img');
+          badge.replaceChildren(...(icon ? [icon.cloneNode(true)] : []));
+        };
+        updateBadge();
+        select.addEventListener('change', updateBadge);
+        field.append(badge);
+      }
       select.addEventListener('change', () => render(result, select.selectedIndex));
       field.append(select);
       view.append(field);
@@ -25,7 +38,8 @@
     for (const title of headers) {
       const cell = document.createElement('th');
       cell.scope = 'col';
-      cell.textContent = title;
+      if (typeof title === 'string') cell.textContent = title;
+      else cell.append(...Array.from(title.childNodes, node => node.cloneNode(true)));
       head.append(cell);
     }
     const body = result.createTBody();
@@ -50,13 +64,19 @@
   if (bundles) {
     const [building, pioneer] = bundles.querySelectorAll('.bundle-popup-details table');
     if (building) addView(building, 'Building', ['Crystal Mine', 'Research Center'], (result, i) => {
-      buildTable(result, ['Level', 'Price', 'Crystals'], building.tBodies[0].rows,
+      buildTable(result, ['Level', 'Price', building.tHead.rows[0].cells[2 + i * 2]], building.tBodies[0].rows,
         row => [row.cells[0], row.cells[1 + i * 2], row.cells[2 + i * 2]]);
     });
     if (pioneer) {
-      const headings = Array.from(pioneer.tHead.rows[0].cells, cell => cell.textContent);
+      const headings = pioneer.tHead.rows[0].cells;
       for (const row of pioneer.tBodies[0].rows) {
-        Array.from(row.cells).forEach((cell, i) => cell.dataset.label = headings[i]);
+        Array.from(row.cells).slice(1).forEach((cell, index) => {
+          const label = document.createElement('span');
+          label.className = 'crystal-pioneer-label';
+          label.setAttribute('aria-hidden', 'true');
+          label.append(...Array.from(headings[index + 1].childNodes, node => node.cloneNode(true)));
+          cell.prepend(label);
+        });
       }
       pioneer.classList.add('crystal-pioneer');
     }
@@ -71,16 +91,17 @@
 
   const karuak = document.querySelector('#crystalKaruakDialog .kk-scroll table');
   if (karuak) {
-    const difficulties = Array.from(karuak.tHead.querySelectorAll('[scope="colgroup"]'), cell => cell.textContent.trim());
+    const difficulties = Array.from(karuak.tHead.querySelectorAll('[scope="colgroup"]'));
     const rows = [...karuak.tBodies[0].rows, ...karuak.tFoot.rows];
     addView(karuak, 'Difficulty', difficulties, (result, i) => {
-      buildTable(result, ['Level', 'Crystals', 'Coins'], rows,
+      const resources = karuak.tHead.rows[1].cells;
+      buildTable(result, ['Level', resources[2 * i], resources[2 * i + 1]], rows,
         row => [row.cells[0], row.cells[2 + i * 2], row.cells[3 + i * 2]]);
       rows.forEach((source, index) => {
         const production = source.cells[1].textContent.trim();
         if (production === '—') return;
         const boost = document.createElement('small');
-        boost.textContent = production;
+        boost.append(...Array.from(source.cells[1].childNodes, node => node.cloneNode(true)));
         boost.title = 'Crystal production';
         result.tBodies[0].rows[index].cells[0].append(boost);
       });
