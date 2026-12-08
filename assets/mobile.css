@@ -404,3 +404,15 @@
     & #output td:nth-child(4) { grid-column:1/-1; text-align:left; }
   }
 }
+
+/* Chapter category in the legend, calendar and event lists. */
+:is(.legend-filter,.event).chapter {
+  background:#e3e7fb;
+  color:#303e86;
+  border-color:#8795d9!important;
+}
+:root:not([data-theme=light]) :is(.legend-filter.chapter,.event.chapter) {
+  background:#303b79;
+  color:#e4e9ff;
+  border-color:#899af0!important;
+}
