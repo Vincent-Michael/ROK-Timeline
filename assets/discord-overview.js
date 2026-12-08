@@ -22,14 +22,14 @@
     btn.type = "button";
     btn.id = "discordOverview";
     btn.className = "primary";
-    btn.textContent = "Discord (Übersichtlich)";
+    btn.textContent = "Discord Summary";
     btn.setAttribute("aria-label", "Create a readable Discord timeline summary");
     share.insertAdjacentElement("afterend", btn);
 
     const dialog = document.createElement("dialog");
     dialog.className = "discord-overview-dialog";
     dialog.setAttribute("aria-labelledby", "discordOverviewTitle");
-    dialog.innerHTML = '<h2 id="discordOverviewTitle">Discord (Übersichtlich)</h2><p>Copy-ready overview using the dates currently selected on this timeline.</p><textarea readonly aria-label="Discord message"></textarea><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-copy>Copy for Discord</button></div>';
+    dialog.innerHTML = '<h2 id="discordOverviewTitle">Discord Summary</h2><p>Copy-ready overview using the dates currently selected on this timeline.</p><textarea readonly aria-label="Discord message"></textarea><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-copy>Copy for Discord</button></div>';
     document.body.append(dialog);
 
     const textarea = dialog.querySelector("textarea");
