@@ -26,6 +26,42 @@
     btn.setAttribute("aria-label", "Create a readable Discord timeline summary");
     share.insertAdjacentElement("afterend", btn);
 
+
+    // Single-map dashboard setup; credentials never enter the browser.
+    const live = document.createElement("button");
+    live.type = "button";
+    live.id = "discordLiveDashboard";
+    live.className = "primary";
+    live.textContent = "Discord Live Dashboard";
+    btn.insertAdjacentElement("afterend", live);
+    const setup = document.createElement("dialog");
+    setup.className = "discord-overview-dialog";
+    setup.setAttribute("aria-labelledby","discordLiveTitle");
+    setup.innerHTML = '<h2 id="discordLiveTitle">Discord Live Dashboard</h2><p>Single map · Current story variant and dates · Updates every 15 minutes via GitHub Actions.</p><label for="discordLiveURL">Timeline configuration URL</label><textarea id="discordLiveURL" readonly style="min-height:90px" aria-label="Timeline configuration URL"></textarea><p style="margin-top:12px">Copy this URL to the repository variable <b>KVK_TIMELINE_URL</b>. Set <b>DISCORD_WEBHOOK_URL</b> as a GitHub Actions secret. Run the workflow with <b>preview</b> first, then <b>create</b>. Save the returned message ID as <b>DISCORD_MESSAGE_ID</b> to enable automatic updates. Never paste your webhook into this website.</p><p><a href="https://github.com/Vincent-Michael/ROK-Timeline/blob/main/discord-dashboard/README.md" target="_blank" rel="noopener noreferrer">Setup guide</a> · <a href="https://github.com/Vincent-Michael/ROK-Timeline/actions/workflows/discord-live-kvk.yml" target="_blank" rel="noopener noreferrer">Open GitHub Actions</a> · <a href="https://github.com/Vincent-Michael/ROK-Timeline/settings/variables/actions" target="_blank" rel="noopener noreferrer">Variables</a></p><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-copy>Copy Configuration URL</button></div>';
+    document.body.append(setup);
+    const liveURL = setup.querySelector("textarea");
+    live.addEventListener("click", () => {
+      if (typeof timelineURL !== "function") return;
+      liveURL.value = timelineURL(true);
+      setup.showModal();
+      liveURL.focus();
+      liveURL.setSelectionRange(0,0);
+    });
+    setup.querySelector("[data-close]").addEventListener("click", () => setup.close());
+    setup.addEventListener("click", event => { if (event.target === setup) setup.close(); });
+    setup.querySelector("[data-copy]").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      try {
+        await navigator.clipboard.writeText(liveURL.value);
+        button.textContent = "Copied";
+        window.setTimeout(() => {button.textContent = "Copy Configuration URL";},1600);
+      } catch {
+        liveURL.focus();
+        liveURL.select();
+        button.textContent = "Select and copy";
+      }
+    });
+
     const dialog = document.createElement("dialog");
     dialog.className = "discord-overview-dialog";
     dialog.setAttribute("aria-labelledby", "discordOverviewTitle");
