@@ -530,3 +530,8 @@
   }
 }
 @media print { #utcLocalToggle { display:none!important; } }
+
+
+/* High contrast metadata badge over the KvK banner artwork. */
+.kvk-banner-header .theme-control > .white-muted{display:inline-block;max-width:min(100%,300px);padding:8px 11px;border:1px solid rgba(255,255,255,.42);border-radius:8px;background:rgba(7,14,26,.86);color:#fff!important;font-size:13px;font-weight:650;line-height:1.55;text-shadow:none!important;box-shadow:0 3px 12px rgba(0,0,0,.38);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+@media screen and (max-width:760px){.kvk-banner-header .theme-control > .white-muted{max-width:100%;padding:7px 9px;font-size:12px}}
