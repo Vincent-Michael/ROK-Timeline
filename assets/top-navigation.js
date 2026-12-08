@@ -304,3 +304,49 @@ if(home){
   new MutationObserver(update).observe(body, {childList:true});
   mobile.addEventListener('change', update);
 })();
+
+/* Preserve the published table text while giving mobile chapter cards structure. */
+(() => {
+  const output = document.getElementById('output');
+  if (!output) return;
+  const mobile = matchMedia('(max-width:760px)');
+  const stamp = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}(?::\d{2})? UTC)$/;
+  function span(className, value) {
+    const node = document.createElement('span');
+    node.className = className;
+    node.textContent = value;
+    return node;
+  }
+  function formatCards() {
+    if (!mobile.matches || !output.closest('.panel')?.querySelector('[data-view="chapters"].active')) return;
+    for (const row of output.querySelectorAll('.tablewrap tbody tr')) {
+      const cells = Array.from(row.cells);
+      const unlocks = cells.at(-1);
+      if (cells.length < 6 || unlocks.childElementCount) continue;
+      for (const cell of cells.slice(-4,-2)) {
+        const parts = stamp.exec(cell.textContent);
+        if (parts) cell.replaceChildren(span('chapter-date', parts[1]), ' ', span('chapter-clock', parts[2]));
+      }
+      const lines = unlocks.textContent.split('\n');
+      const fragment = document.createDocumentFragment();
+      lines.forEach((line, index) => {
+        if (index) fragment.append('\n');
+        const entry = span('chapter-unlock-entry', '');
+        const fields = line.split(' · ');
+        const when = fields.findIndex(field => stamp.test(field) || /^\d{4}-\d{2}-\d{2}$/.test(field));
+        if (when < 1) entry.textContent = line;
+        else {
+          entry.append(span('chapter-unlock-name', fields.slice(0, when).join(' · ')),
+            span('chapter-unlock-separator', ' · '), span('chapter-unlock-time', fields[when]));
+          if (when + 1 < fields.length) entry.append(span('chapter-unlock-separator', ' · '),
+            span('chapter-unlock-note', fields.slice(when + 1).join(' · ')));
+        }
+        fragment.append(entry);
+      });
+      unlocks.replaceChildren(fragment);
+    }
+  }
+  new MutationObserver(formatCards).observe(output, {childList:true});
+  mobile.addEventListener('change', formatCards);
+  formatCards();
+})();

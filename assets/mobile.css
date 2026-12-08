@@ -340,12 +340,12 @@
     & #output tbody { display:grid; gap:10px; }
     & #output tbody tr {
       display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
-      gap:8px; align-items:start; padding:10px;
+      gap:12px 8px; align-items:start; padding:12px;
       border:1px solid var(--line); border-radius:8px; background:var(--panel);
     }
     & #output tbody td {
       display:block; min-width:0; padding:0; border:0; background:transparent;
-      font-size:14px; line-height:1.4; overflow-wrap:anywhere; text-align:left;
+      font-size:15px; line-height:1.5; overflow-wrap:anywhere; text-align:left;
     }
     & #output td:nth-last-child(7) { grid-column:1; font-weight:700; color:var(--muted); }
     & #output td:nth-last-child(7)::before { content:"#"; }
@@ -362,5 +362,17 @@
     & #output td:nth-last-child(3)::before { content:"End UTC"; }
     & #output td:nth-last-child(2)::before { content:"Objective"; }
     & #output td:last-child::before { content:"Event unlocked"; }
+    & #output td:nth-last-child(-n+2) { border-top:1px solid var(--line); padding-top:9px; }
+    & #output td:nth-last-child(-n+4)::before { margin-bottom:3px; }
+    & #output .chapter-date, & #output .chapter-clock { display:block; font-variant-numeric:tabular-nums; }
+    & #output .chapter-date { color:var(--muted); font-size:13px; }
+    & #output .chapter-clock { font-weight:700; }
+    & #output td:has(>.chapter-unlock-entry) { white-space:normal!important; }
+    & #output .chapter-unlock-entry { display:block; }
+    & #output .chapter-unlock-entry + .chapter-unlock-entry { margin-top:8px; border-top:1px solid var(--line); padding-top:8px; }
+    & #output .chapter-unlock-name { display:block; font-weight:700; }
+    & #output .chapter-unlock-time { display:block; font-variant-numeric:tabular-nums; }
+    & #output .chapter-unlock-note { display:block; font-size:13px; color:var(--muted); }
+    & #output .chapter-unlock-separator { display:none; }
   }
 }
