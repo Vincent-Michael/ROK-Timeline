@@ -139,7 +139,7 @@ style.textContent=`
  #rokSiteNav .rok-nav-brand{font-size:14px;font-weight:800;letter-spacing:.1px;color:var(--gold,#f3d398);text-decoration:none;margin-right:auto;padding:8px;white-space:nowrap}
  #rokSiteNav .rok-nav-items{display:flex;align-items:center;justify-content:center;gap:5px}
  #rokSiteNav .rok-nav-item{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:8px 11px;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
- #rokSiteNav .rok-nav-item:hover,#rokSiteNav .rok-nav-item[aria-expanded=true]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
+ #rokSiteNav .rok-nav-item[aria-expanded=true]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
  #rokSiteNav .rok-nav-item.rok-nav-active{color:var(--gold,#f3d398);border-color:var(--line,#405168);background:var(--soft,#24364b)}
  #rokSiteNav .rok-nav-icon{display:inline-flex;flex:none;width:19px;height:19px}
  #rokSiteNav .rok-nav-icon svg{display:block;width:100%;height:100%}
@@ -150,7 +150,7 @@ style.textContent=`
  #rokSiteNav .rok-nav-camp-heading:first-child{border-top:0;margin-top:0;padding-top:5px}
  :root[data-theme=light] #rokSiteNav .rok-nav-camp-heading{color:#805b1a}
  #rokSiteNav .rok-nav-popup-item{display:flex;align-items:center;gap:8px;justify-content:space-between;width:100%;min-height:43px;min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere;border:1px solid transparent;border-radius:7px;padding:10px;margin:1px 0;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;line-height:1.3}
- #rokSiteNav .rok-nav-popup-item:hover,#rokSiteNav .rok-nav-popup-item[aria-current=page]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
+ #rokSiteNav .rok-nav-popup-item[aria-current=page]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
  #rokSiteNav .rok-nav-popup-item[aria-current=page]{color:var(--gold,#f3d398)}
  #rokSiteNav .rok-nav-popup-item:disabled{opacity:.5;cursor:not-allowed}
  #rokSiteNav :is(button,a):focus-visible{outline:2px solid var(--gold,#f3d398);outline-offset:1px}
@@ -159,6 +159,12 @@ style.textContent=`
  html:has(dialog[open]) #rokSiteNav{pointer-events:none}
  :root[data-theme=light] #rokSiteNav{--rok-nav-light:#fff;background:var(--panel,#fff)}
  :root[data-theme=light] #rokSiteNav .rok-nav-brand,:root[data-theme=light] #rokSiteNav .rok-nav-item.rok-nav-active,:root[data-theme=light] #rokSiteNav .rok-nav-popup-item[aria-current=page]{color:#805b1a}
+}
+@media screen and (hover:hover) and (pointer:fine){
+ #rokSiteNav .rok-nav-item:hover,#rokSiteNav .rok-nav-popup-item:hover{background:var(--soft,#24364b);border-color:var(--line,#405168)}
+}
+@media screen and (any-pointer:coarse){
+ #rokSiteNav .rok-nav-popup{touch-action:pan-y pinch-zoom;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 }
 @media screen and (max-width:850px){
  #rokSiteNav{position:fixed;top:auto;bottom:0;left:0;right:0;padding:5px 5px calc(5px + env(safe-area-inset-bottom,0px));border-bottom:0;border-top:1px solid var(--line,#405168);box-shadow:0 -4px 20px #0003}
