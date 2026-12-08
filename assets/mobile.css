@@ -226,3 +226,66 @@
   #modal .chapter-reward-tile{gap:4px;padding:5px}
   #modal .chapter-reward-name{font-size:10px}
 }
+
+/* Universal mobile modal containment. Keep native top-layer dialogs within the
+   actual viewport even when a calendar/table has a larger intrinsic width. */
+@media screen and (max-width:760px), screen and (max-height:500px) and (hover:none){
+  html,body{overflow-x:clip;min-width:0}
+  html:has(dialog[open]){overflow:hidden}
+  dialog[open]{
+    position:fixed!important;inset:0!important;margin:auto!important;
+    box-sizing:border-box!important;min-width:0!important;
+    width:min(660px,calc(100vw - 24px))!important;
+    max-width:calc(100vw - 24px)!important;
+    max-height:calc(100vh - 24px)!important;
+    max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;
+    overflow-x:hidden!important;overflow-y:auto;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;overflow-wrap:anywhere;
+  }
+  dialog[open] *,dialog[open] *::before,dialog[open] *::after{box-sizing:border-box}
+  dialog[open] > *,dialog[open] :is(h1,h2,h3,p,label,form,fieldset,textarea,select){min-width:0;max-width:100%;overflow-wrap:anywhere}
+  dialog[open] :is(h1,h2,h3){white-space:normal;line-height:1.3}
+  dialog[open] :is(button,input:not([type=checkbox]):not([type=radio]),select,textarea){max-width:100%;min-width:0}
+  dialog[open] :is(button,input:not([type=checkbox]):not([type=radio]),select){min-height:44px}
+  dialog[open] :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px}
+  dialog[open] button{white-space:normal;overflow-wrap:anywhere}
+  dialog[open] img{max-width:100%}
+  dialog[open] :is(.tablewrap,.scroll,.kk-scroll,.buff-calendar){min-width:0;max-width:100%;overscroll-behavior-x:contain}
+  /* Event details, chapter rewards, markers, sharing and export options. */
+  #modal[open]{display:flex!important;flex-direction:column;overflow:hidden!important;padding:0!important;gap:0}
+  #modal[open]>#modalTitle{flex:none;padding:12px 14px;font-size:clamp(16px,4.5vw,20px);margin:0;border-bottom:1px solid var(--line);white-space:normal}
+  #modal[open]>#modalBody{flex:1 1 auto;min-height:0;min-width:0;width:100%;max-width:100%;padding:12px;overflow:auto;overflow-x:hidden;overscroll-behavior:contain}
+  #modal[open]>.toolbar{flex:none;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:8px 12px;margin:0;border-top:1px solid var(--line);background:var(--panel)}
+  #modal[open]>.toolbar button{min-height:44px;margin:0}
+  #modal[open]>.toolbar button[hidden]{display:none!important}
+  #modal[open] :is(.detail-card,.detail-box,.detail-meta,.detailbody,.share-options,.detail-unlocks){min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #modal[open] .detailbody{white-space:pre-line;font-size:14px;line-height:1.5}
+  #modal[open] .detail-card{margin-top:0}
+  /* Home and comparison dialogs: keep the header visible and scroll the body. */
+  dialog[open]:is(.selection-dialog,.crystal-info-dialog){display:flex;flex-direction:column;overflow:hidden!important;padding:0!important}
+  dialog[open] :is(.picker-head,.ci-head,.crystal-head,.prep-head,.buff-head,.pre-rules-head){min-width:0;max-width:100%;gap:8px;align-items:center}
+  dialog[open] :is(.picker-head,.ci-head,.crystal-head,.prep-head,.buff-head,.pre-rules-head)>:is(h2,div:first-child){min-width:0;overflow-wrap:anywhere}
+  dialog[open] :is(.picker-head,.ci-head){flex:none;padding:10px 12px}
+  dialog[open] :is(.picker-options,.share-body,.ci-scroll){flex:1 1 auto;min-height:0;min-width:0;overflow:auto;overflow-x:hidden;overscroll-behavior:contain}
+  dialog[open] :is(.picker-option,.crystal-choice){min-width:0;max-width:100%}
+  dialog[open] :is(.picker-option,.crystal-choice)>:first-child{min-width:0;overflow-wrap:anywhere}
+  .crystal-info-dialog[open] :is(.bundle-popup-details,.bundle-columns){grid-template-columns:minmax(0,1fr)}
+  .crystal-info-dialog[open] :is(.scroll,.kk-scroll){overflow-x:auto}
+  #crystalTechDialog[open]{padding:14px}
+  /* Dynamically generated Pre-KvK dialogs: allow their own vertical scrolling,
+     preserving the sticky heading and export controls. */
+  #preKvkPrepDialog[open],#preKvkBuffPlanDialog[open],#preKvkRulesDialog[open]{overflow-y:auto!important}
+  #preKvkPrepDialog[open]{padding:10px}
+  #preKvkPrepDialog[open] .prep-head{position:sticky;top:0;z-index:3;background:var(--panel);padding:6px 0;flex-wrap:wrap}
+  #preKvkPrepDialog[open] :is(th,td){overflow-wrap:anywhere}
+  #preKvkPrepDialog[open] .prep-count{white-space:normal}
+  #preKvkBuffPlanDialog[open] .buff-head{flex-wrap:wrap}
+  #preKvkBuffPlanDialog[open] .buff-actions{flex-wrap:wrap;margin-left:auto}
+  #preKvkRulesDialog[open] .pre-rules-head{grid-template-columns:minmax(0,1fr) auto}
+}
+@media screen and (max-width:380px){
+  #modal[open]>.toolbar button{flex:1 1 auto}
+  #preKvkPrepDialog[open] :is(.prep-head,.prep-controls){align-items:flex-start}
+  #preKvkPrepDialog[open] .prep-actions{width:100%;justify-content:flex-end}
+  #preKvkRulesDialog[open] .pre-rules-head h2{font-size:15px}
+}
