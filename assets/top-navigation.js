@@ -165,7 +165,7 @@ style.textContent=`
  #rokSiteNav .rok-nav-inner{display:block;min-height:0}
  #rokSiteNav .rok-nav-brand,#rokSiteNav .rok-nav-caret,#rokSiteNav .rok-nav-desktop-only{display:none}
  #rokSiteNav .rok-nav-mobile-only{display:block}
- #rokSiteNav .rok-nav-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;width:100%}
+ #rokSiteNav .rok-nav-items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;width:100%}
  #rokSiteNav .rok-nav-item{flex-direction:column;gap:4px;padding:5px 2px;min-height:51px;font-size:10px;white-space:normal;text-align:center;overflow-wrap:anywhere}
  #rokSiteNav .rok-nav-icon{width:21px;height:21px}
  #rokSiteNav .rok-nav-popup{top:auto;bottom:calc(100% + 6px);left:8px;right:8px;width:auto;max-height:calc(100vh - 100px);max-height:min(70dvh,calc(100dvh - 88px - env(safe-area-inset-bottom,0px)));padding:8px}
@@ -211,16 +211,6 @@ function menu(kind){
    link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
 
  }
- if(kind==="more"){
-   heading("Pre-KvK");preItems()
-   heading("Display");const theme=control(["theme","themeToggle"]);if(theme)bound(document.documentElement.dataset.theme==="light"?"Dark mode":"Light mode",["theme","themeToggle"]);
-   const panel=get("settingsPanel");if(panel&&getComputedStyle(panel).display!=="none"&&!panel.hidden)action("Timeline settings",()=>panel.scrollIntoView({block:"start",behavior:"auto"}));
-   if(story||compare){
-     heading("Export & share");
-     bound("PNG Export",["png"]);bound("PDF / Print",["pdf","print"]);bound("CSV Export",["csv"]);
-     bound("Discord Export",["discord"]);bound("All Calendars · PNG",["allCalendars"]);bound("Share Timeline",["shareTimeline","share"]);
-   }
- }
 }
 function toggle(b,kind){
  if(active===b){close(true);return}close();active=b;openKind=kind;b.setAttribute("aria-expanded","true");menu(kind);popup.hidden=false;
@@ -241,7 +231,7 @@ item("timelines","Timelines",null,!!story);
 item("compare","Compare","./compare.html",compare);
 
 item("crystal","Crystal Tech",null);
-item("more","More",null);
+
 document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape"&&active){e.preventDefault();close(true)}
