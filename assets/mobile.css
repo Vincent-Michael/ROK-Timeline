@@ -444,3 +444,72 @@
 }
 
 @media screen { .exports > #discord { display:none !important; } }
+
+/* Improve light-theme text, surface and event-category contrast. */
+:root[data-theme="light"] {
+  --bg:#f2f5f9;
+  --panel:#ffffff;
+  --ink:#152238;
+  --muted:#43536a;
+  --line:#b8c5d5;
+}
+:root[data-theme="light"] .metric {
+  background:#fff;
+  border-color:#aab9cb;
+}
+:root[data-theme="light"] .metric .muted,
+:root[data-theme="light"] label,
+:root[data-theme="light"] .detail-label,
+:root[data-theme="light"] .detail-timing,
+:root[data-theme="light"] .chapter-unlock-note {
+  color:#43536a;
+}
+:root[data-theme="light"] .metric b { color:#173d70; }
+:root[data-theme="light"] :is(.weekday div,th) {
+  background:#dce7f4;
+  color:#17385f;
+}
+:root[data-theme="light"] tr:nth-child(even) { background:#edf2f8; }
+:root[data-theme="light"] .legend .legend-muted { opacity:.68; }
+:root[data-theme="light"] :is(.pass,.event.pass,.legend-filter.pass) {
+  background:#fde7e9; color:#76232b; border-color:#ad4651!important;
+}
+:root[data-theme="light"] :is(.civitas,.event.civitas,.legend-filter.civitas) {
+  background:#e4edff; color:#1e478d; border-color:#4f75b8!important;
+}
+:root[data-theme="light"] :is(.ruins,.event.ruins,.legend-filter.ruins) {
+  background:#e3f2e7; color:#205535; border-color:#47815a!important;
+}
+:root[data-theme="light"] :is(.altar,.event.altar,.legend-filter.altar) {
+  background:#eee8fb; color:#4d347e; border-color:#76609f!important;
+}
+:root[data-theme="light"] :is(.holy,.event.holy,.legend-filter.holy) {
+  background:#f8e7ef; color:#702746; border-color:#9c4c6c!important;
+}
+:root[data-theme="light"] :is(.strategy,.event.strategy,.legend-filter.strategy) {
+  background:#fff0dc; color:#70400d; border-color:#a66b2b!important;
+}
+:root[data-theme="light"] :is(.karuak,.event.karuak,.legend-filter.karuak) {
+  background:#fff1ca; color:#624408; border-color:#9c751b!important;
+}
+:root[data-theme="light"] :is(.reg,.event.reg,.legend-filter.reg) {
+  background:#e4f0f8; color:#174b6a; border-color:#4b7895!important;
+}
+:root[data-theme="light"] :is(.pre,.event.pre,.legend-filter.pre) {
+  background:#e7eef9; color:#29466e; border-color:#5f7698!important;
+}
+:root[data-theme="light"] :is(.bundle,.event.bundle,.legend-filter.bundle) {
+  background:#f0e6fa; color:#5b2e7d; border-color:#845a9e!important;
+}
+:root[data-theme="light"] :is(.other,.event.other,.legend-filter.other) {
+  background:#e8edf3; color:#344358; border-color:#718095!important;
+}
+:root[data-theme="light"] :is(.chapter,.event.chapter,.legend-filter.chapter) {
+  background:#e5e9fb; color:#293a7a; border-color:#6575b8!important;
+}
+:root[data-theme="light"] :is(.runtime,.event.runtime,.legend-filter.runtime) {
+  background:#e0f2ef; color:#15594f; border-color:#43867d!important;
+}
+:root[data-theme="light"] .event:hover { filter:brightness(.96); }
+:root[data-theme="light"] .status { color:#704915; }
+:root[data-theme="light"] .unknown { color:#43536a; }
