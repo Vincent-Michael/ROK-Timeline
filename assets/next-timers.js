@@ -36,6 +36,7 @@ const ruinsCard=card("Next"),altarCard=card("Next");
 const cards=[preCard,mainCard,ruinsCard,altarCard,chapterCard];
 timers.append(...cards.map(c=>c.node));
 let preItems=[],mainItems=[],chapterItems=[],ruinItems=[],altarItems=[];
+let ruinsUnlock=Infinity,altarsUnlock=Infinity;
 function setText(node,value){if(node.textContent!==value)node.textContent=value;}
 function paint(c,items,now){
  const next=nextItem(items,now);
@@ -50,8 +51,8 @@ function tick(){
  const now=Date.now();
  paint(preCard,preItems,now);
  paint(mainCard,mainItems,now);
- paint(ruinsCard,ruinItems,now);
- paint(altarCard,altarItems,now);
+ paint(ruinsCard,now>=ruinsUnlock?ruinItems:[],now);
+ paint(altarCard,now>=altarsUnlock?altarItems:[],now);
  const seasonEnd=mainItems.find(x=>x.name==="KvK End")?.ms;
  const active=Number.isFinite(seasonEnd)&&now>=seasonEnd?null:currentChapter(chapterItems,now);
  paint(chapterCard,active?[active]:[],now);
@@ -64,6 +65,10 @@ function refresh(){
   preItems=[...pre.querySelectorAll(".pre-event-stage")].map(node=>({name:(node.querySelector("b")?.textContent||"").replace(/^\d+\.\s*/,""),ms:Date.parse((node.querySelector("span")?.title||"").split(" – ")[0])})).filter(x=>x.name&&Number.isFinite(x.ms));
   mainItems=preItems.length?[...grid.querySelectorAll(".metric:not(.live-next-timer)")].map(node=>({name:node.querySelector(".muted")?.textContent.trim()||"",ms:parseUtc(node.querySelector("b")?.textContent||"")})).filter(x=>x.name&&Number.isFinite(x.ms)):[];
   chapterItems=preItems.length&&typeof state!=="undefined"?chapterWindows(state?.chapters):[];
+  const firstSteps=chapterItems.find(chapter=>chapter.name.toLowerCase()==="first steps");
+  const siege=chapterItems.find(chapter=>chapter.name.toLowerCase()==="siege the land");
+  ruinsUnlock=firstSteps?.ms??Infinity;
+  altarsUnlock=siege?.ms??ruinsUnlock;
   const events=typeof state!=="undefined"&&Array.isArray(state?.events)?state.events:[];
   ruinItems=events.filter(e=>e.cat==="ruins"&&!e.dateOnly);
   altarItems=events.filter(e=>(e.cat==="altar"||e.cat==="altars")&&!e.dateOnly);
