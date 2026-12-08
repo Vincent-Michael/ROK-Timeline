@@ -2,7 +2,7 @@
 (()=>{"use strict";
 function parseUtc(value){const m=String(value).trim().match(/^(\d{4}-\d{2}-\d{2})[ T](\d{2}:\d{2}(?::\d{2})?)\s*UTC$/i);return m?Date.parse(m[1]+"T"+m[2]+"Z"):NaN;}
 function nextItem(items,now){return items.filter(x=>Number.isFinite(x.ms)&&x.ms>now).sort((a,b)=>a.ms-b.ms)[0]||null;}
-function chapterWindows(chapters){return (Array.isArray(chapters)?chapters:[]).map(c=>({name:String(c.name||c.EnglishTitle||"").trim(),start:c.start,ms:c.end})).filter(c=>c.name&&Number.isFinite(c.start)&&Number.isFinite(c.ms)&&c.ms>c.start).sort((a,b)=>a.start-b.start);}
+function chapterWindows(chapters){return (Array.isArray(chapters)?chapters:[]).map(c=>({name:String(c.name||c.EnglishTitle||"").trim(),start:c.start,ms:c.end,chapter:c})).filter(c=>c.name&&Number.isFinite(c.start)&&Number.isFinite(c.ms)&&c.ms>c.start).sort((a,b)=>a.start-b.start);}
 function currentChapter(items,now){return items.find(c=>c.start<=now&&now<c.ms)||null;}
 function countdown(ms){const s=Math.max(0,Math.ceil(ms/1000)),pad=n=>String(n).padStart(2,"0");return `${Math.floor(s/86400)}d ${pad(Math.floor(s/3600)%24)}h ${pad(Math.floor(s/60)%60)}m ${pad(s%60)}s`;}
 const grid=document.getElementById("metrics"),pre=document.getElementById("preEventStages");
@@ -23,6 +23,9 @@ style.textContent=`
 @media(max-width:760px){#timelineCountdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
 #timelineCountdowns>.live-next-timer[hidden]{display:none!important}
 #timelineCountdowns>.live-next-timer{min-width:0;border-color:#ac8b4e;box-sizing:border-box}
+#timelineCountdowns>button.live-next-timer{display:block;width:100%;margin:0;text-align:left;white-space:normal;cursor:pointer}
+#timelineCountdowns>button.live-next-timer:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(hover:hover){#timelineCountdowns>button.live-next-timer:hover{background:var(--soft)}}
 #timelineCountdowns>.live-next-timer .muted{color:#ffda91;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #timelineCountdowns>.live-next-timer b{color:#ffda91;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:clamp(12px,1.5vw,20px)}
 [data-theme="light"] #timelineCountdowns>.live-next-timer .muted,[data-theme="light"] #timelineCountdowns>.live-next-timer b{color:#89631f}
@@ -30,13 +33,28 @@ style.textContent=`
 @media print{#timelineCountdowns>.live-next-timer{display:none!important}}
 `;
 document.head.append(style);
-function card(prefix){
- const node=document.createElement("div"),label=document.createElement("div"),value=document.createElement("b");
+function card(prefix,open){
+ const node=document.createElement(open?"button":"div"),label=document.createElement("div"),value=document.createElement("b");
  node.className="metric live-next-timer no-print";label.className="muted";node.append(label,value);
- return {node,label,value,prefix};
+ const timer={node,label,value,prefix,item:null};
+ if(open){
+  node.type="button";
+  node.setAttribute("aria-haspopup","dialog");
+  node.addEventListener("click",()=>{if(timer.item)open(timer.item);});
+ }
+ return timer;
 }
-const preCard=card("Next Pre-KvK"),mainCard=card("Next Event"),chapterCard=card("Current Chapter");
-const ruinsCard=card("Next"),altarCard=card("Next");
+function openEvent(event){
+ if(typeof showDetail==="function")showDetail(event);
+ else if(typeof detail==="function")detail(event);
+}
+function openChapter(item){
+ if(typeof chapterDetails==="function")chapterDetails(item.chapter);
+ else if(typeof chapterEvent==="function")openEvent(chapterEvent(item.chapter));
+}
+const preCard=card("Next Pre-KvK"),mainCard=card("Next Event");
+const chapterCard=card("Current Chapter",openChapter);
+const ruinsCard=card("Next",openEvent),altarCard=card("Next",openEvent);
 ruinsCard.node.classList.add("ruins-countdown");
 altarCard.node.classList.add("altars-countdown");
 const cards=[preCard,mainCard,ruinsCard,altarCard,chapterCard];
@@ -46,10 +64,12 @@ let ruinsUnlock=Infinity,altarsUnlock=Infinity;
 function setText(node,value){if(node.textContent!==value)node.textContent=value;}
 function paint(c,items,now){
  const next=nextItem(items,now);
+ c.item=next;
  c.node.hidden=!next;
  if(!next)return;
  const label=c.prefix+" · "+next.name;
  setText(c.label,label);c.label.title=label;
+ if(c.node.tagName==="BUTTON")c.node.setAttribute("aria-label",label);
  setText(c.value,countdown(next.ms-now));
  c.node.title=label+" — "+new Date(next.ms).toISOString().replace("T"," ").replace(".000Z"," UTC");
 }
