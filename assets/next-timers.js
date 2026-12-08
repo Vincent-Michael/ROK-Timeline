@@ -14,8 +14,12 @@ timers.setAttribute("aria-label","Live KvK countdowns");
 grid.after(timers);
 const style=document.createElement("style");
 style.textContent=`
-#timelineCountdowns{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:10px 0 14px}
+#timelineCountdowns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 14px}
 #timelineCountdowns[hidden]{display:none!important}
+@media(min-width:761px){
+ #timelineCountdowns>.ruins-countdown{grid-area:1/3}
+ #timelineCountdowns>.altars-countdown{grid-area:1/4}
+}
 @media(max-width:760px){#timelineCountdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
 #timelineCountdowns>.live-next-timer[hidden]{display:none!important}
 #timelineCountdowns>.live-next-timer{min-width:0;border-color:#ac8b4e;box-sizing:border-box}
@@ -33,6 +37,8 @@ function card(prefix){
 }
 const preCard=card("Next Pre-KvK"),mainCard=card("Next Event"),chapterCard=card("Current Chapter");
 const ruinsCard=card("Next"),altarCard=card("Next");
+ruinsCard.node.classList.add("ruins-countdown");
+altarCard.node.classList.add("altars-countdown");
 const cards=[preCard,mainCard,ruinsCard,altarCard,chapterCard];
 timers.append(...cards.map(c=>c.node));
 let preItems=[],mainItems=[],chapterItems=[],ruinItems=[],altarItems=[];
