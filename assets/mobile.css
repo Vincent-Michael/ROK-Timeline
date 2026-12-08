@@ -317,3 +317,50 @@
   #modal .mobile-event-rules .detail-label[hidden] { display:none; }
   #modal .ingame-marker-box .toolbar { display:flex; align-items:center; justify-content:space-between; gap:6px; }
 }
+
+/* The final six chapter columns are shared by all stories. March of the
+   Legions also has a separate leading chapter number. */
+@media screen and (max-width:760px) {
+  .panel:has([data-view="chapters"].active) {
+    & > .filters {
+      display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px;
+      align-items:center;
+    }
+    & > .filters #category { width:100%; min-height:44px; }
+    & > .filters #count { grid-column:2; grid-row:1; white-space:nowrap; }
+    & > .filters #search { grid-column:1/-1; width:100%; min-height:44px; box-sizing:border-box; }
+    & #output .tablewrap { overflow:visible; }
+    & #output .tablewrap table {
+      display:block; width:100%; min-width:0; max-width:100%;
+      background:transparent; border:0;
+    }
+    & #output thead {
+      position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%);
+    }
+    & #output tbody { display:grid; gap:10px; }
+    & #output tbody tr {
+      display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
+      gap:8px; align-items:start; padding:10px;
+      border:1px solid var(--line); border-radius:8px; background:var(--panel);
+    }
+    & #output tbody td {
+      display:block; min-width:0; padding:0; border:0; background:transparent;
+      font-size:14px; line-height:1.4; overflow-wrap:anywhere; text-align:left;
+    }
+    & #output td:nth-last-child(7) { grid-column:1; font-weight:700; color:var(--muted); }
+    & #output td:nth-last-child(7)::before { content:"#"; }
+    & #output td:nth-last-child(6) { grid-column:1/4; font-weight:700; font-size:16px; }
+    & #output td:nth-child(2):nth-last-child(6) { grid-column:2/4; }
+    & #output td:nth-last-child(5) { grid-column:4; font-weight:700; color:var(--gold); }
+    & #output td:nth-last-child(4) { grid-column:1/3; }
+    & #output td:nth-last-child(3) { grid-column:3/5; }
+    & #output td:nth-last-child(-n+2) { grid-column:1/-1; white-space:pre-line; }
+    & #output td:nth-last-child(-n+4)::before {
+      display:block; font-size:12px; font-weight:700; color:var(--muted);
+    }
+    & #output td:nth-last-child(4)::before { content:"Start UTC"; }
+    & #output td:nth-last-child(3)::before { content:"End UTC"; }
+    & #output td:nth-last-child(2)::before { content:"Objective"; }
+    & #output td:last-child::before { content:"Event unlocked"; }
+  }
+}
