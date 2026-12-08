@@ -350,3 +350,98 @@ if(home){
   mobile.addEventListener('change', formatCards);
   formatCards();
 })();
+
+/* UTC/local display toggle for visible date and time text. Source times remain UTC. */
+(()=>{
+"use strict";
+const themeButton=document.getElementById("theme")||document.getElementById("themeToggle");
+if(!themeButton||document.getElementById("utcLocalToggle"))return;
+const host=themeButton.parentElement;
+host.classList.add("time-control-host");
+const button=document.createElement("button");
+button.id="utcLocalToggle";
+button.type="button";
+button.className="no-print";
+button.setAttribute("aria-label","Switch displayed times between UTC and local time");
+themeButton.insertAdjacentElement("afterend",button);
+const storageKey="rok-timeline-display-timezone";
+let mode="utc";
+try{mode=localStorage.getItem(storageKey)==="local"?"local":"utc"}catch{}
+const original=new WeakMap(),rendered=new WeakMap();
+const months={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const pad=n=>String(n).padStart(2,"0");
+function localParts(ms){const d=new Date(ms);return {y:d.getFullYear(),m:d.getMonth()+1,d:d.getDate(),h:d.getHours(),min:d.getMinutes(),s:d.getSeconds()}}
+function localIso(ms,seconds=true){const p=localParts(ms);return p.y+"-"+pad(p.m)+"-"+pad(p.d)+" "+pad(p.h)+":"+pad(p.min)+(seconds?":"+pad(p.s):"")+" Local"}
+function localShort(ms,seconds=true){const d=new Date(ms),date=new Intl.DateTimeFormat("en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(d);return date+" "+pad(d.getHours())+":"+pad(d.getMinutes())+(seconds?":"+pad(d.getSeconds()):"")+" Local"}
+function parseShort(day,month,year,hour,minute,second){const m=months[String(month).slice(0,3).toLowerCase()];return m===undefined?NaN:Date.UTC(+year,m,+day,+hour,+minute,+(second||0))}
+function associatedDate(node){
+ const day=node.parentElement?.closest(".day");
+ const row=node.parentElement?.closest("tr");
+ const stage=node.parentElement?.closest(".pre-event-stage");
+ const text=day?.querySelector(".date")?.textContent||row?.textContent||stage?.textContent||"";
+ let m=text.match(/\b(\d{4})-(\d{2})-(\d{2})\b/);
+ if(m)return Date.UTC(+m[1],+m[2]-1,+m[3]);
+ m=text.match(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})\b/i);
+ return m?Date.UTC(+m[3],months[m[2].toLowerCase()],+m[1]):NaN;
+}
+function convert(text,node){
+ let out=text;
+ out=out.replace(/\b(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?(?:\.\d{1,3})?\s*(UTC|Z)\b/gi,(_,y,mo,d,h,mi,s)=>localIso(Date.UTC(+y,+mo-1,+d,+h,+mi,+(s||0)),Boolean(s)));
+ out=out.replace(/\b(\d{1,2})\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+(\d{4})\s+(\d{2}):(\d{2})(?::(\d{2}))?(?:\s+UTC)?\b/gi,(_,d,mo,y,h,mi,s)=>localShort(parseShort(d,mo,y,h,mi,s),Boolean(s)));
+ out=out.replace(/\b(\d{2}):(\d{2})(?::(\d{2}))?\s*UTC\b/g,(_,h,mi,s)=>{
+   const base=associatedDate(node);if(!Number.isFinite(base))return _;
+   const p=localParts(base+((+h*60+ +mi)*60000)+ +(s||0)*1000);
+   return pad(p.h)+":"+pad(p.min)+(s?":"+pad(p.s):"")+" Local";
+ });
+ if(mode==="local"&&node.parentElement?.closest(".date")){
+   out=out.replace(/\b(\d{4})-(\d{2})-(\d{2})\b/g,(_,y,mo,d)=>{
+     const p=localParts(Date.UTC(+y,+mo-1,+d));return p.y+"-"+pad(p.m)+"-"+pad(p.d);
+   });
+ }
+ out=out.replace(/\b(Start|End) UTC\b/g,"$1 Local").replace(/\bUTC date & time\b/g,"Local date & time");
+ out=out.replace(/All dates & times in UTC/g,"All dates & times in Local Time").replace(/All dates and times use UTC/g,"All dates and times use Local Time");
+ return out;
+}
+function updateLabel(){
+ const local=mode==="local";
+ button.textContent=local?"Local Time":"UTC Time";
+ button.setAttribute("aria-pressed",String(local));
+ button.title=local?"Switch displayed times to UTC":"Switch displayed times to your device's local time";
+}
+function visit(root){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let node;
+ while((node=walker.nextNode())){
+   if(node.parentElement?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+   if(!original.has(node))original.set(node,node.nodeValue);
+   const base=original.get(node);
+   const next=mode==="local"?convert(base,node):base;
+   if(node.nodeValue!==next){rendered.set(node,next);node.nodeValue=next}
+   else rendered.set(node,next);
+ }
+}
+button.addEventListener("click",()=>{
+ mode=mode==="utc"?"local":"utc";
+ try{localStorage.setItem(storageKey,mode)}catch{}
+ updateLabel();visit(document.body);
+});
+updateLabel();
+visit(document.body);
+const observer=new MutationObserver(records=>{
+ for(const record of records){
+   if(record.type==="characterData"){
+     if(rendered.get(record.target)===record.target.nodeValue)continue;
+     original.set(record.target,record.target.nodeValue);
+     const node=record.target,parent=node.parentElement;
+     if(parent?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+     const next=mode==="local"?convert(record.target.nodeValue,node):record.target.nodeValue;
+     if(next!==record.target.nodeValue){rendered.set(record.target,next);record.target.nodeValue=next}else rendered.set(record.target,next);
+   }else for(const added of record.addedNodes)if(added.nodeType===Node.ELEMENT_NODE)visit(added);else if(added.nodeType===Node.TEXT_NODE){
+     const node=added;if(node.parentElement?.closest("script,style,textarea,input,select,button,#ingameMarker,.ingame-marker"))continue;
+     original.set(node,node.nodeValue);const next=mode==="local"?convert(node.nodeValue,node):node.nodeValue;
+     if(next!==node.nodeValue){rendered.set(node,next);node.nodeValue=next}else rendered.set(node,next);
+   }
+ }
+});
+observer.observe(document.body,{subtree:true,childList:true,characterData:true});
+})();
