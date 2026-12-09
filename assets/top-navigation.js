@@ -452,3 +452,90 @@ const observer=new MutationObserver(records=>{
 });
 observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
+
+
+/* Optional calendar-only filter: hide completed UTC day cells without changing event data. */
+(()=>{
+"use strict";
+const allWeeks=document.getElementById("allWeeks");
+const output=document.getElementById("output");
+const weeknav=document.getElementById("weeknav");
+if(!allWeeks||!output||!weeknav||document.getElementById("hidePastDays"))return;
+const button=document.createElement("button");
+button.id="hidePastDays";
+button.type="button";
+button.className="no-print";
+button.setAttribute("aria-controls","output");
+button.setAttribute("aria-pressed","false");
+button.textContent="Hide Past Days";
+button.title="Hide calendar days that have fully elapsed (UTC)";
+allWeeks.insertAdjacentElement("afterend",button);
+const notice=document.createElement("p");
+notice.className="muted no-print";
+notice.id="pastDaysNotice";
+notice.hidden=true;
+notice.setAttribute("role","status");
+output.before(notice);
+const style=document.createElement("style");
+style.id="hidePastDaysStyle";
+style.textContent=String.raw`
+#hidePastDays{white-space:nowrap}
+#hidePastDays[aria-pressed=true]{background:var(--blue,#3569b3);border-color:#477fcb;color:#fff}
+#pastDaysNotice{padding:10px 0;margin:0}
+#pastDaysNotice[hidden]{display:none!important}
+@media screen{
+ #output .calendar-scroll[data-hide-past-days=true] .week[data-past-week=true],
+ #output .calendar-scroll[data-hide-past-days=true] .day[data-past-day=true],
+ #output .calendar-scroll[data-hide-past-days=true][data-no-remaining-days=true]{display:none!important}
+ /* Preserve Mon–Sun alignment for the partially completed first visible week. */
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(1){grid-column:1}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(2){grid-column:2}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(3){grid-column:3}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(4){grid-column:4}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(5){grid-column:5}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(6){grid-column:6}
+ #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(7){grid-column:7}
+}
+@media print{#hidePastDays,#pastDaysNotice{display:none!important}}
+`;
+document.head.append(style);
+const DAY=86400000;
+let enabled=false;
+function refresh(now=Date.now()){
+ const calendar=output.querySelector(".calendar-scroll");
+ if(!calendar){notice.hidden=true;return;}
+ const today=Math.floor(now/DAY)*DAY;
+ calendar.dataset.hidePastDays=String(enabled);
+ let remaining=0;
+ for(const week of calendar.querySelectorAll(".week")){
+   const cells=[...week.querySelectorAll(".day[data-calendar-day]")];
+   let visible=0;
+   for(const cell of cells){
+     const ms=Number(cell.dataset.calendarDay);
+     const past=Number.isFinite(ms)&&ms<today;
+     cell.dataset.pastDay=String(past);
+     if(!past)visible++;
+   }
+   week.dataset.pastWeek=String(cells.length>0&&visible===0);
+   remaining+=visible;
+ }
+ calendar.dataset.noRemainingDays=String(remaining===0);
+ notice.hidden=!enabled||remaining!==0;
+ if(!notice.hidden)notice.textContent="No remaining days in this calendar view. Select Current Week, All Weeks, or Show Past Days.";
+}
+button.addEventListener("click",()=>{
+ enabled=!enabled;
+ button.textContent=enabled?"Show Past Days":"Hide Past Days";
+ button.setAttribute("aria-pressed",String(enabled));
+ button.classList.toggle("active",enabled);
+ button.title=enabled?"Show all calendar days again":"Hide calendar days that have fully elapsed (UTC)";
+ refresh();
+});
+// Reapply after native renders, including tab/week/filter changes, without
+// touching timeline calculations, share URLs, ICS, or Discord data.
+new MutationObserver(()=>refresh()).observe(output,{childList:true});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+window.addEventListener("pageshow",()=>refresh());
+setInterval(()=>{if(enabled)refresh()},30000);
+refresh();
+})();
