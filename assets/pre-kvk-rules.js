@@ -399,6 +399,41 @@ for(const [points,rewards] of trainingMilestones){
 }
 c.append(milestoneTitle,milestoneGrid);
 
+/* Stage 2 individual milestones transcribed from the seven user-supplied
+   in-game reward thresholds. The original server reward-group is not matched.
+   Reuse verified item artwork from the Stage 3 renderer. */
+const encampmentItems={...trainingItems,teleport:["Teleport","","","BGPurple"]};
+const encampmentMilestones=[
+ [10000,[["food50",5],["wood50",5],["build10",1]]],
+ [20000,[["food150",2],["wood150",2],["stone",2],["gold",2]]],
+ [50000,[["universal60",2],["build60",2],["research60",2],["training60",2]]],
+ [100000,[["food150",4],["wood150",4],["stone",4],["gold",4]]],
+ [200000,[["universal60",3],["build60",3],["research60",3],["training60",3]]],
+ [300000,[["food150",7],["wood150",7],["stone",7],["gold",7]]],
+ [400000,[["gems",1],["teleport",1],["universal3h",1]]]
+];
+const encampmentStyle=e("style");
+encampmentStyle.textContent="#preKvkRulesDialog .encampment-items{grid-template-columns:repeat(4,minmax(0,1fr))}#preKvkRulesDialog .encampment-item .reward-icon.missing-original{display:grid;place-items:center;box-shadow:none;background:var(--panel,#192533);border:1px dashed var(--line,#526276);box-sizing:border-box;font-size:10px;font-weight:650;color:var(--muted,#a9b5c6);line-height:1.15;text-align:center;padding:3px}#preKvkRulesDialog .encampment-item .missing-original::after{display:none}@media(max-width:420px){#preKvkRulesDialog .encampment-items{grid-template-columns:repeat(2,minmax(0,1fr))}}";
+document.head.append(encampmentStyle);
+const encampmentGrid=e("div");encampmentGrid.className="training-milestones encampment-milestones";
+for(const [points,rewards] of encampmentMilestones){
+  const card=e("article");card.className="training-milestone";card.dataset.points=String(points);card.append(e("h4",points.toLocaleString("en-US")+" Points"));
+  const items=e("div");items.className="training-items encampment-items";items.setAttribute("role","list");
+  for(const [key,qty] of rewards){
+    const [name,value,pic,bg]=encampmentItems[key],item=e("div");item.className="training-item encampment-item";item.setAttribute("role","listitem");item.dataset.item=key;item.dataset.quantity=String(qty);
+    item.title=(value?value+" ":"")+name+" ×"+qty;
+    let icon;
+    if(pic)icon=trainingRewardIcon(pic,bg);
+    else{icon=e("span","Icon pending");icon.className="reward-icon missing-original";icon.setAttribute("aria-label","Original teleport icon not available");}
+    const label=e("span",name),quantity=e("span",(value?value+" · ":"")+"×"+qty);label.className="training-item-name";quantity.className="training-item-qty";
+    item.append(icon,quantity,label);items.append(item);
+  }
+  card.append(items);encampmentGrid.append(card);
+}
+b.append(e("h3","Stage 2 Rewards"),encampmentGrid);
+const encampmentNote=e("p","Individual milestone rewards shown in-game. Exact reward-group assignment to story variants is not verified. Teleport type and original icon are pending verification.");encampmentNote.className="training-source";b.append(encampmentNote);
+
+
 
 const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
