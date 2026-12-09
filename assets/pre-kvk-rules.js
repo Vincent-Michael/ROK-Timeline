@@ -433,7 +433,6 @@ for(const [points,rewards] of encampmentMilestones){
   card.append(items);encampmentGrid.append(card);
 }
 b.append(e("h3","Stage 2 Rewards"),encampmentGrid);
-const encampmentNote=e("p","Individual milestone rewards shown in-game. Exact reward-group assignment to story variants is not verified.");encampmentNote.className="training-source";b.append(encampmentNote);
 
 
 
