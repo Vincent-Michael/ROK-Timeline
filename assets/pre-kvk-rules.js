@@ -392,7 +392,7 @@ for(const [points,rewards] of trainingMilestones){
  for(const [key,qty] of rewards){
   const [name,value,pic,bg]=trainingItems[key],item=e("div");item.className="training-item";item.setAttribute("role","listitem");item.dataset.item=key;item.dataset.quantity=String(qty);
   item.title=(value?value+" ":"")+name+" ×"+qty;
-  const label=e("span",value?"×"+qty+" "+name:name),quantity=e("span",value||"×"+qty);label.className="training-item-name";quantity.className="training-item-qty";
+  const label=e("span",qty+" x "+name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
   item.append(trainingRewardIcon(pic,bg),quantity,label);items.append(item);
  }
  card.append(items);milestoneGrid.append(card);
@@ -427,7 +427,7 @@ for(const [points,rewards] of encampmentMilestones){
     let icon;
     if(pic==="29"){icon=e("span");icon.className="reward-icon";icon.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=teleportArtwork;icon.append(sprite(bg,"rarity"),img);}
     else icon=trainingRewardIcon(pic,bg);
-    const label=e("span",value?"×"+qty+" "+name:name),quantity=e("span",value||"×"+qty);label.className="training-item-name";quantity.className="training-item-qty";
+    const label=e("span",qty+" x "+name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
     item.append(icon,quantity,label);items.append(item);
   }
   card.append(items);encampmentGrid.append(card);
