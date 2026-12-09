@@ -112,6 +112,25 @@ header.kvk-banner-header.site-home:before{background:linear-gradient(90deg,rgba(
 .compare-nav{display:inline-block;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:750;margin-left:0}.compare-nav:hover{filter:brightness(1.13)}@media(max-width:600px){.compare-nav{margin-left:0;width:100%;text-align:center}}
 
 .story-art-sub{white-space:pre-line}
+
+/* Compact archive control underneath Open Timeline. */
+.story-archive{margin-top:-4px;min-width:0}
+.story-archive-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:5px 8px;box-sizing:border-box;background:var(--soft);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.story-archive-toggle::-webkit-details-marker{display:none}
+.story-archive-toggle:hover,.story-archive[open]>.story-archive-toggle{border-color:var(--gold);color:var(--ink)}
+.story-archive-toggle:focus-visible,.story-archive-entry:focus-visible{outline:2px solid #91b5fb;outline-offset:2px}
+.story-archive-count{font-size:10px;font-variant-numeric:tabular-nums;color:var(--muted);padding:1px 5px;border:1px solid var(--line);border-radius:9px}
+.story-archive-chevron{margin-left:2px;transition:transform .15s}
+.story-archive[open] .story-archive-chevron{transform:rotate(180deg)}
+.story-archive-list{display:grid;gap:6px;margin-top:6px}
+.story-archive-entry{display:grid;gap:3px;padding:9px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.story-archive-entry:hover{border-color:var(--gold)}
+.story-archive-heading,.story-archive-date{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:12px}
+.story-archive-heading{margin-bottom:3px;font-size:13px}
+.story-archive-date span{color:var(--muted);font-size:11px}
+.story-archive-date time{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media print{.story-archive{display:none!important}}
+
 </style><style id="dark-readability-v1349">
 @media screen {
 :root:not([data-theme=light]){--bg:#0c1420;--panel:#192637;--ink:#f3f6fc;--muted:#c0cddd;--line:#52637a;--soft:#25364b;--blue:#3566b9;--gold:#f3d398;--head:#14253d;--purple:#c7b1ff}
@@ -242,7 +261,37 @@ function upcomingConfirmedSchedule(entry,now=Date.now()){const start=storyStartM
 function storySchedule(entry){const start=storyStartMs(entry);if(!Number.isFinite(start))return null;const end=entry.kvkEnd||new Date(start+STORY_DURATION_DAYS*86400000).toISOString().slice(0,10);return {registration:entry.date,start:new Date(start).toISOString().slice(0,10),end,estimated:!entry.kvkConfirmed,registrationEstimated:entry.status!=='Scheduled'}}
 function storyDate(date){return new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z'))}
 function storyArtwork(s,top){const link=el('div','story-art');const img=el('img');img.src=STORY_ARTWORK[s.id];img.alt='';img.width=316;img.height=556;img.decoding='async';img.onerror=()=>{img.style.visibility='hidden'};link.append(img,top);const overlay=el('div','story-art-overlay'),heading=el('h3','story-art-title',s.title),timing=el('div','story-art-timing');const now=Date.now();const entries=(s.registrations||[]).filter(entry=>upcomingConfirmedSchedule(entry,now)).map(entry=>({entry,schedule:storySchedule(entry)}));if(entries.length>1)link.classList.add('multiple-schedules');for(const {entry,schedule} of entries){const href=registrationURL(s,entry),dates=el(href?'a':'div','story-art-date-grid'+(href?' story-art-date-link':'')),header=el('div','story-art-schedule-heading');const preview=window.ROK_STORY_PASS_PREVIEWS?.[s.id],previewIndex=preview?.columns.findIndex(c=>c.label===entry.label&&c.reg===entry.date&&c.base===schedule.start)??-1;if(previewIndex>=0){dates.dataset.passStory=s.id;dates.dataset.passColumn=String(previewIndex)}if(href){dates.href=href;dates.setAttribute('aria-label','Open '+s.title+' · '+entry.label+' · '+entry.date);dates.title='Open '+entry.label+' timeline'}header.append(el('span','story-art-schedule-name',entry.label),el('span','story-art-status'+(schedule.estimated?' estimated':''),'Starting Soon'));if(href){const arrow=el('span','story-art-link-arrow','↗');arrow.setAttribute('aria-hidden','true');header.append(arrow)}dates.append(header);for(const [label,value] of [[schedule.registrationEstimated?'Reg. (est.)':'Registration',schedule.registration],['KvK Start',schedule.start],['KvK End',schedule.end]]){const row=el('div','story-art-date-row');row.append(el('span','story-date-label',label),el('time','story-art-dates',storyDate(value)));row.lastChild.dateTime=value;dates.append(row)}timing.append(dates)}if(entries.length)timing.append(el('small','story-art-date-note',entries.every(item=>!item.schedule.estimated)?'Reg. estimated · KvK dates confirmed':'Reference dates · In-game verification required'));overlay.append(heading);if(entries.length)overlay.append(timing);link.append(overlay);return link}
-function make(s){let e=el('article','story'+(s.route?' available':''));e.dataset.storyId=s.id;const top=el('div','storytop');top.append(el('span','tag'+(s.route?' ready':''),s.route?'Available':'Planned'));const artwork=Object.hasOwn(STORY_ARTWORK,s.id);if(artwork){e.classList.add('has-artwork');e.append(storyArtwork(s,top),el('p','muted story-art-sub',s.sub||''))}else{e.append(top);let title=el('div');title.append(el('h3','',s.title),el('p','muted',s.sub||'Timeline data not integrated yet'));e.append(title)}const hasLinkedSchedule=artwork&&(s.registrations||[]).some(entry=>entry.kvkConfirmed&&storySchedule(entry)&&registrationURL(s,entry));if(!hasLinkedSchedule&&!s.route)e.append(registrationCard(s));const action=el(s.route?'a':'span',s.route?'open':'pending',s.route?'Open Timeline →':'Coming later');if(s.route)action.href=s.route;e.append(action);return e}
+
+/* Started confirmed schedules remain accessible after their date overlays expire.
+   Keep previous confirmed registration records when adding future KvKs. */
+function archivedSchedules(s,now=Date.now()){
+  return (s.registrations||[]).filter(entry=>entry.kvkConfirmed===true&&Number.isFinite(storyStartMs(entry))&&storyStartMs(entry)<=now&&registrationURL(s,entry)).sort((a,b)=>storyStartMs(b)-storyStartMs(a));
+}
+function storyArchive(s,now=Date.now()){
+  const entries=archivedSchedules(s,now);
+  if(!entries.length)return null;
+  const archive=el('details','story-archive');
+  const summary=el('summary','story-archive-toggle');
+  summary.append(el('span','','▣ Archive'),el('span','story-archive-count',String(entries.length)),el('span','story-archive-chevron','▾'));
+  archive.append(summary);
+  const list=el('div','story-archive-list');
+  for(const entry of entries){
+    const schedule=storySchedule(entry),link=el('a','story-archive-entry');
+    link.href=registrationURL(s,entry);
+    link.setAttribute('aria-label','Open archived '+s.title+' · '+entry.label+' · '+schedule.start);
+    const heading=el('div','story-archive-heading');
+    heading.append(el('strong','',entry.label),el('span','','↗'));
+    link.append(heading);
+    for(const [label,value] of [[schedule.registrationEstimated?'Reg. (est.)':'Registration',schedule.registration],['KvK Start',schedule.start],['KvK End',schedule.end]]){
+      const row=el('div','story-archive-date');
+      const date=el('time','',storyDate(value));date.dateTime=value;
+      row.append(el('span','',label),date);link.append(row);
+    }
+    list.append(link);
+  }
+  archive.append(list);return archive;
+}
+function make(s){let e=el('article','story'+(s.route?' available':''));e.dataset.storyId=s.id;const top=el('div','storytop');top.append(el('span','tag'+(s.route?' ready':''),s.route?'Available':'Planned'));const artwork=Object.hasOwn(STORY_ARTWORK,s.id);if(artwork){e.classList.add('has-artwork');e.append(storyArtwork(s,top),el('p','muted story-art-sub',s.sub||''))}else{e.append(top);let title=el('div');title.append(el('h3','',s.title),el('p','muted',s.sub||'Timeline data not integrated yet'));e.append(title)}const hasLinkedSchedule=artwork&&(s.registrations||[]).some(entry=>entry.kvkConfirmed&&storySchedule(entry)&&registrationURL(s,entry));if(!hasLinkedSchedule&&!s.route)e.append(registrationCard(s));const action=el(s.route?'a':'span',s.route?'open':'pending',s.route?'Open Timeline →':'Coming later');if(s.route)action.href=s.route;e.append(action);const archive=storyArchive(s);if(archive)e.append(archive);return e}
 function confirmedSchedule(s){return (s.registrations||[]).some(entry=>entry.kvkConfirmed===true&&Number.isFinite(Date.parse(entry.date+'T00:00:00Z'))&&storySchedule(entry)!==null)}
 const CAMP_ORDER=[4,6,2,8]; // Native kvk_signup_season.GroupNum, patch 1.1.14
 function campRank(s){const i=CAMP_ORDER.indexOf(s.camps);return i<0?CAMP_ORDER.length:i}
