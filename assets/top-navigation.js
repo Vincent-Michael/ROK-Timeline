@@ -539,3 +539,42 @@ window.addEventListener("pageshow",()=>refresh());
 setInterval(()=>{if(enabled)refresh()},30000);
 refresh();
 })();
+
+
+/* Shared modal scroll lock */
+(()=>{
+"use strict";
+const root=document.documentElement;
+if(document.getElementById("rokModalScrollLockStyle"))return;
+const style=document.createElement("style");
+style.id="rokModalScrollLockStyle";
+style.textContent=String.raw`
+/* Keep the scrollbar space reserved so opening a dialog does not shift the page. */
+@media screen{
+ html{scrollbar-gutter:stable}
+ html.rok-modal-scroll-locked{overflow:hidden!important;overscroll-behavior:none}
+ html.rok-modal-scroll-locked body{overscroll-behavior:none}
+ dialog[open]{overscroll-behavior:contain}
+ /* Apply immediately, with the class above also covering older browsers. */
+ @supports selector(html:has(dialog[open])){
+   html:has(dialog[open]){overflow:hidden!important;overscroll-behavior:none}
+   html:has(dialog[open]) body{overscroll-behavior:none}
+ }
+}
+`;
+document.head.append(style);
+function sync(){
+ const open=!!document.querySelector("dialog[open]");
+ root.classList.toggle("rok-modal-scroll-locked",open);
+}
+// Observe dynamically created dialogs as well as native showModal(), close(),
+// Escape and nested dialogs. Keep the lock until the last dialog is closed.
+const observer=new MutationObserver(records=>{
+ if(records.some(record=>record.type==="attributes"?record.target.tagName==="DIALOG":
+   [...record.addedNodes,...record.removedNodes].some(node=>node.nodeType===1&&(node.matches("dialog")||node.querySelector("dialog")))))sync();
+});
+observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
+document.addEventListener("close",sync,true);
+window.addEventListener("pageshow",sync);
+sync();
+})();
