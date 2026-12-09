@@ -402,7 +402,9 @@ c.append(milestoneTitle,milestoneGrid);
 /* Stage 2 individual milestones transcribed from the seven user-supplied
    in-game reward thresholds. The original server reward-group is not matched.
    Reuse verified item artwork from the Stage 3 renderer. */
-const encampmentItems={...trainingItems,teleport:["Teleport","","","BGPurple"]};
+/* img_icon_item_29.webp, supplied original in-game artwork, resized to 64 × 64 for UI. */
+const teleportArtwork="data:image/webp;base64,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";
+const encampmentItems={...trainingItems,teleport:["Teleport","","29","BGPurple"]};
 const encampmentMilestones=[
  [10000,[["food50",5],["wood50",5],["build10",1]]],
  [20000,[["food150",2],["wood150",2],["stone",2],["gold",2]]],
@@ -423,15 +425,15 @@ for(const [points,rewards] of encampmentMilestones){
     const [name,value,pic,bg]=encampmentItems[key],item=e("div");item.className="training-item encampment-item";item.setAttribute("role","listitem");item.dataset.item=key;item.dataset.quantity=String(qty);
     item.title=(value?value+" ":"")+name+" ×"+qty;
     let icon;
-    if(pic)icon=trainingRewardIcon(pic,bg);
-    else{icon=e("span","Icon pending");icon.className="reward-icon missing-original";icon.setAttribute("aria-label","Original teleport icon not available");}
+    if(pic==="29"){icon=e("span");icon.className="reward-icon";icon.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=teleportArtwork;icon.append(sprite(bg,"rarity"),img);}
+    else icon=trainingRewardIcon(pic,bg);
     const label=e("span",name),quantity=e("span",(value?value+" · ":"")+"×"+qty);label.className="training-item-name";quantity.className="training-item-qty";
     item.append(icon,quantity,label);items.append(item);
   }
   card.append(items);encampmentGrid.append(card);
 }
 b.append(e("h3","Stage 2 Rewards"),encampmentGrid);
-const encampmentNote=e("p","Individual milestone rewards shown in-game. Exact reward-group assignment to story variants is not verified. Teleport type and original icon are pending verification.");encampmentNote.className="training-source";b.append(encampmentNote);
+const encampmentNote=e("p","Individual milestone rewards shown in-game. Exact reward-group assignment to story variants is not verified.");encampmentNote.className="training-source";b.append(encampmentNote);
 
 
 
