@@ -135,7 +135,9 @@ style.textContent=`
  #rokSiteNav{position:sticky;top:0;z-index:110;box-sizing:border-box;width:100%;margin:0;padding:0 12px;color:var(--ink,#e8eef8);background:var(--panel,#172231);border-bottom:1px solid var(--line,#405168);box-shadow:0 3px 14px #0002;font:650 13px/1.3 system-ui,-apple-system,Segoe UI,sans-serif;isolation:isolate}
  #rokSiteNav *{box-sizing:border-box}
  #rokSiteNav .rok-nav-inner{max-width:1600px;margin:auto;display:flex;align-items:center;gap:6px;min-height:54px}
- #rokSiteNav .rok-nav-brand{font-size:14px;font-weight:800;letter-spacing:.1px;color:var(--gold,#f3d398);text-decoration:none;margin-right:auto;padding:8px;white-space:nowrap}
+ #rokSiteNav .rok-nav-brand{display:flex;align-items:center;flex:0 1 144px;min-width:0;font-size:14px;font-weight:800;letter-spacing:.1px;color:var(--gold,#f3d398);text-decoration:none;margin-right:auto;padding:4px 8px;white-space:nowrap}
+ #rokSiteNav .rok-nav-brand-logo{display:block;width:100%;max-width:128px;height:auto;max-height:43px;object-fit:contain}
+ #rokSiteNav .rok-nav-brand-logo[hidden]{display:none!important}
  #rokSiteNav .rok-nav-items{display:flex;align-items:center;justify-content:center;gap:5px}
  #rokSiteNav .rok-nav-item{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:8px 11px;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
  #rokSiteNav .rok-nav-item[aria-expanded=true]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
@@ -183,7 +185,15 @@ style.textContent=`
 `;
 document.head.append(style);
 const nav=make("nav","no-print");nav.id="rokSiteNav";nav.setAttribute("aria-label","Main navigation");
-const inner=make("div","rok-nav-inner"),brand=make("a","rok-nav-brand","RoK Timeline Planer");brand.href="./index.html";
+const inner=make("div","rok-nav-inner"),brand=make("a","rok-nav-brand");brand.href="./index.html";
+brand.setAttribute("aria-label","RoK Timeline Planer – Home");
+brand.title="RoK Timeline Planer – Home";
+const brandLogo=make("img","rok-nav-brand-logo");
+brandLogo.alt="RoK Timeline Planer";
+brandLogo.width=1440;brandLogo.height=480;brandLogo.decoding="async";
+brandLogo.addEventListener("error",()=>{brand.replaceChildren(document.createTextNode("RoK Timeline Planer"))},{once:true});
+brandLogo.src="./assets/rok-timeline-brand.webp";
+brand.append(brandLogo);
 const items=make("div","rok-nav-items"),popup=make("div","rok-nav-popup");popup.id="rokNavPopup";popup.hidden=true;
 inner.append(brand,items);nav.append(inner,popup);document.body.prepend(nav);
 let active=null,openKind=null;
