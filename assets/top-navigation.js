@@ -388,6 +388,27 @@ if(home){
   formatCards();
 })();
 
+
+/* Timeline header build info */
+(()=>{
+"use strict";
+const header=document.querySelector("header.kvk-banner-header:not(.site-home)");
+const version=header?.querySelector("#siteVersion");
+const credit=header?.querySelector(".theme-control > .white-muted");
+if(!version||!credit||credit.contains(version))return;
+// Move the existing node, retaining build metadata, title and no-print class.
+credit.append(version);
+const style=document.createElement("style");
+style.id="rokHeaderBuildInfoStyle";
+style.textContent=`
+@media screen{
+ header.kvk-banner-header .theme-control>.white-muted>#siteVersion{display:block;margin:5px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.24);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:#f1f5ff!important;text-shadow:none!important}
+}
+@media print{header.kvk-banner-header .theme-control>.white-muted>#siteVersion{display:none!important}}
+`;
+document.head.append(style);
+})();
+
 /* UTC/local display toggle for visible date and time text. Source times remain UTC. */
 (()=>{
 "use strict";
