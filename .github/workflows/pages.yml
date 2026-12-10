@@ -41,6 +41,9 @@ jobs:
       - name: Configure Pages
         if: steps.check.outputs.deploy == 'true'
         uses: actions/configure-pages@v5
+      - name: Install banner image processor
+        if: steps.check.outputs.deploy == 'true'
+        run: python3 -m pip install --disable-pip-version-check Pillow==12.0.0
       - name: Prepare site
         if: steps.check.outputs.deploy == 'true'
         run: |
@@ -48,6 +51,7 @@ jobs:
           node scripts/generate-compare.cjs
           cp ./*.html _site/
           if [ -d assets ]; then cp -a assets _site/; fi
+          python3 scripts/prepare-banners.py _site
           touch _site/.nojekyll
           git rev-parse HEAD > _site/version.txt
           site_version="$(tr -d '\r\n' < VERSION)"
