@@ -304,49 +304,77 @@ if(home){
   mobile.addEventListener('change', update);
 })();
 
-/* Preserve the published table text while giving mobile chapter cards structure. */
+/* Preserve published table text while structuring chapter unlocks on all screen sizes. */
 (() => {
   const output = document.getElementById('output');
   if (!output) return;
   const mobile = matchMedia('(max-width:760px)');
   const stamp = /^(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}(?::\d{2})? UTC)$/;
+  const style = document.createElement('style');
+  style.id = 'chapterUnlockReadability';
+  style.textContent = `
+#output th.chapter-unlock-column{min-width:210px}
+#output td.chapter-unlock-column{white-space:normal!important;line-height:1.35}
+#output .chapter-unlock-entry{display:block;min-width:0}
+#output .chapter-unlock-entry+.chapter-unlock-entry{border-top:1px solid var(--line,#465a76);margin-top:7px;padding-top:7px}
+#output .chapter-unlock-name{display:block;font-size:13px;font-weight:750;color:var(--ink,#e8eef8);overflow-wrap:anywhere}
+#output .chapter-unlock-time{display:block;font-size:12px;font-weight:550;color:var(--muted,#a9b5c6);font-variant-numeric:tabular-nums;line-height:1.4;margin-top:3px}
+#output .chapter-unlock-note{display:block;font-size:11px;color:var(--muted,#a9b5c6);line-height:1.35;margin-top:2px}
+#output .chapter-unlock-separator{display:none}
+@media(max-width:760px){#output th.chapter-unlock-column{min-width:0}#output .chapter-unlock-name{font-size:14px}#output .chapter-unlock-time{font-size:13px}#output .chapter-unlock-note{font-size:12px}}
+`;
+  document.head.append(style);
   function span(className, value) {
     const node = document.createElement('span');
     node.className = className;
     node.textContent = value;
     return node;
   }
+  function splitUnlock(line){
+    const fields=line.split(' · ');
+    const when=fields.findIndex(field=>stamp.test(field)||/^\d{4}-\d{2}-\d{2}$/.test(field)||/^(?:Ownership-dependent|Time unknown|After final chapter)$/.test(field));
+    if(when<1)return null;
+    return {name:fields.slice(0,when).join(' · '),time:fields[when],note:fields.slice(when+1).join(' · ')};
+  }
   function formatCards() {
-    if (!mobile.matches || !output.closest('.panel')?.querySelector('[data-view="chapters"].active')) return;
-    for (const row of output.querySelectorAll('.tablewrap tbody tr')) {
-      const cells = Array.from(row.cells);
-      const unlocks = cells.at(-1);
-      if (cells.length < 6 || unlocks.childElementCount) continue;
-      for (const cell of cells.slice(-4,-2)) {
-        const parts = stamp.exec(cell.textContent);
-        if (parts) cell.replaceChildren(span('chapter-date', parts[1]), ' ', span('chapter-clock', parts[2]));
-      }
-      const lines = unlocks.textContent.split('\n');
-      const fragment = document.createDocumentFragment();
-      lines.forEach((line, index) => {
-        if (index) fragment.append('\n');
-        const entry = span('chapter-unlock-entry', '');
-        const fields = line.split(' · ');
-        const when = fields.findIndex(field => stamp.test(field) || /^\d{4}-\d{2}-\d{2}$/.test(field));
-        if (when < 1) entry.textContent = line;
-        else {
-          entry.append(span('chapter-unlock-name', fields.slice(0, when).join(' · ')),
-            span('chapter-unlock-separator', ' · '), span('chapter-unlock-time', fields[when]));
-          if (when + 1 < fields.length) entry.append(span('chapter-unlock-separator', ' · '),
-            span('chapter-unlock-note', fields.slice(when + 1).join(' · ')));
+    if (!output.closest('.panel')?.querySelector('[data-view="chapters"].active')) return;
+    for(const table of output.querySelectorAll('.tablewrap table')){
+      const headers=Array.from(table.tHead?.rows[0]?.cells||[]);
+      const column=headers.findIndex(cell=>cell.textContent.trim()==='Event unlocked');
+      if(column<0)continue;
+      headers[column].classList.add('chapter-unlock-column');
+      for (const row of table.tBodies[0]?.rows||[]) {
+        const cells = Array.from(row.cells);
+        const unlocks = cells[column];
+        if (!unlocks) continue;
+        // Retain existing mobile date formatting only on the initial table render.
+        if (unlocks.classList.contains('chapter-unlock-column')) continue;
+        if(mobile.matches)for (const cell of cells.slice(-4,-2)) {
+          const parts = stamp.exec(cell.textContent);
+          if (parts) cell.replaceChildren(span('chapter-date', parts[1]), ' ', span('chapter-clock', parts[2]));
         }
-        fragment.append(entry);
-      });
-      unlocks.replaceChildren(fragment);
+        unlocks.classList.add('chapter-unlock-column');
+        if(unlocks.childElementCount || !unlocks.textContent.trim() || unlocks.textContent.trim()==='—')continue;
+        const lines=unlocks.textContent.split('\n');
+        const fragment=document.createDocumentFragment();
+        lines.forEach((line,index)=>{
+          if(index)fragment.append('\n');
+          const entry=span('chapter-unlock-entry','');
+          const parts=splitUnlock(line);
+          if(!parts)entry.append(span('chapter-unlock-name',line));
+          else {
+            entry.append(span('chapter-unlock-name',parts.name),
+              span('chapter-unlock-separator',' · '),span('chapter-unlock-time',parts.time));
+            if(parts.note)entry.append(span('chapter-unlock-separator',' · '),
+              span('chapter-unlock-note',parts.note));
+          }
+          fragment.append(entry);
+        });
+        unlocks.replaceChildren(fragment);
+      }
     }
   }
-  new MutationObserver(formatCards).observe(output, {childList:true});
-  mobile.addEventListener('change', formatCards);
+  new MutationObserver(formatCards).observe(output,{childList:true});
   formatCards();
 })();
 
