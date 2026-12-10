@@ -392,7 +392,7 @@ if(home){
 /* Timeline header build info */
 (()=>{
 "use strict";
-const header=document.querySelector("header.kvk-banner-header:not(.site-home)");
+const header=document.querySelector("header.kvk-banner-header");
 const version=header?.querySelector("#siteVersion");
 const credit=header?.querySelector(".theme-control > .white-muted");
 if(!version||!credit||credit.contains(version))return;
