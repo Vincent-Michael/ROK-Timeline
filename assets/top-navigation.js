@@ -635,3 +635,9 @@ function identifyFullPdf(){
 new MutationObserver(identifyFullPdf).observe(exports,{childList:true,subtree:true,characterData:true});
 identifyFullPdf();
 })();
+
+/* Shared browser icon on every calculator and comparison page. */
+(()=>{
+ if(document.querySelector('link[rel="icon"]'))return;
+ const icon=document.createElement("link");icon.rel="icon";icon.type="image/png";icon.sizes="128x128";icon.href="./assets/rok-timeline-icon.png";document.head.append(icon);
+})();
