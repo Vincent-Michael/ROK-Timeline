@@ -606,3 +606,22 @@ document.addEventListener("close",sync,true);
 window.addEventListener("pageshow",sync);
 sync();
 })();
+
+
+/* Stable timeline toolbar positions */
+(()=>{
+"use strict";
+const output=document.getElementById("output"),panel=output?.closest(".panel");
+const toolbar=panel?.querySelector(":scope > .toolbar"),filters=panel?.querySelector(":scope > .filters"),exports=toolbar?.querySelector(".exports");
+if(!panel||!filters||!exports||!toolbar.querySelector(".tabs")||!filters.querySelector("#category"))return;
+if(panel.classList.contains("rok-stable-toolbar"))return;
+panel.classList.add("rok-stable-toolbar");
+// The conditional marker must not reflow the persistent export buttons.
+// Preserve the original element, ID, visibility and click handlers.
+const marker=exports.querySelector("#ingameMarker");
+if(marker)filters.append(marker);
+const style=document.createElement("style");
+style.id="rokStableToolbarStyle";
+style.textContent="@media screen{\n .panel.rok-stable-toolbar>.toolbar{align-items:flex-start;justify-content:space-between}\n .panel.rok-stable-toolbar>.toolbar>.tabs{min-width:0;max-width:100%}\n .panel.rok-stable-toolbar>.toolbar>.exports{margin-left:auto;justify-content:flex-end;min-width:0;max-width:100%;flex-shrink:0}\n .panel.rok-stable-toolbar>.filters{display:grid;grid-template-columns:144px minmax(0,180px) 96px minmax(0,1fr) max-content max-content;gap:8px;align-items:center}\n .panel.rok-stable-toolbar>.filters>#category{grid-column:1;grid-row:1;width:100%;min-width:0;box-sizing:border-box}\n .panel.rok-stable-toolbar>.filters>#search{grid-column:2;grid-row:1;width:100%;min-width:0;box-sizing:border-box;order:0}\n .panel.rok-stable-toolbar>.filters>#count{grid-column:3;grid-row:1;margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}\n .panel.rok-stable-toolbar>.filters>#ingameMarker{grid-column:5;grid-row:1;justify-self:end;white-space:nowrap}\n .panel.rok-stable-toolbar>.filters>#marchTools{grid-column:6;grid-row:1;justify-self:end;margin:0}\n .panel.rok-stable-toolbar>#weeknav:not([hidden]){justify-content:flex-start}\n .panel.rok-stable-toolbar>#weeknav>#weekLabel{width:180px;min-width:180px;flex:none;box-sizing:border-box}\n .panel.rok-stable-toolbar>#weeknav>#hidePastDays{min-width:124px}\n @media(max-width:760px){\n  .panel.rok-stable-toolbar>.toolbar>.tabs,.panel.rok-stable-toolbar>.toolbar>.exports{width:100%;margin-left:0}\n  .panel.rok-stable-toolbar>.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px 8px;align-items:center}\n  .panel.rok-stable-toolbar>.filters>#category{grid-column:1/3;grid-row:1;min-height:44px}\n  .panel.rok-stable-toolbar>.filters>#count{grid-column:3;grid-row:1;justify-self:end}\n  .panel.rok-stable-toolbar>.filters>#search{grid-column:1/-1;grid-row:2;min-height:44px}\n  .panel.rok-stable-toolbar>.filters>#ingameMarker{grid-column:1/3;grid-row:3;justify-self:start;max-width:100%;white-space:normal}\n  .panel.rok-stable-toolbar>.filters>#marchTools{grid-column:3;grid-row:3;justify-self:end}\n  .panel.rok-stable-toolbar>#weeknav>#weekLabel{width:auto;min-width:125px!important;flex:1 1 125px}\n }\n}";
+document.head.append(style);
+})();
