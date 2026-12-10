@@ -396,6 +396,13 @@ const header=document.querySelector("header.kvk-banner-header");
 const version=header?.querySelector("#siteVersion");
 const credit=header?.querySelector(".theme-control > .white-muted");
 if(!version||!credit||credit.contains(version))return;
+// Remove the author line from the banner information box only.
+for(const node of Array.from(credit.childNodes)){
+ if(node.nodeType!==3||!/^\s*Made by Vinc69cmAløT#1689\s*$/.test(node.textContent))continue;
+ const next=node.nextSibling;
+ node.remove();
+ if(next?.nodeName==="BR")next.remove();
+}
 // Move the existing node, retaining build metadata, title and no-print class.
 credit.append(version);
 const style=document.createElement("style");
