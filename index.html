@@ -116,6 +116,10 @@ header.kvk-banner-header.site-home:before{background:linear-gradient(90deg,rgba(
 
 /* Compact archive control underneath Open Timeline. */
 .story-archive{margin-top:-4px;min-width:0}
+/* Align primary actions with their artwork and subtitle, not the card bottom. Archive expansion must not move neighboring actions. */
+#available>.story.has-artwork>.open{margin-top:0;flex-shrink:0}
+@media(min-width:701px){#available>.story.has-artwork>.story-art-sub{min-height:2.8em;flex-shrink:0}}
+
 .story-archive-toggle{list-style:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:30px;padding:5px 8px;box-sizing:border-box;background:var(--soft);border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
 .story-archive-toggle::-webkit-details-marker{display:none}
 .story-archive-toggle:hover,.story-archive[open]>.story-archive-toggle{border-color:var(--gold);color:var(--ink)}
