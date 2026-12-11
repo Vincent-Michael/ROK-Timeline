@@ -270,7 +270,7 @@ Object.assign(EVENT_TEXTS,{"pre0":"Marauders, a mightier and more brutal tribe o
 // UIObjectKVKStrategySkillPage.ls references Indpt and RefreshIndptNum.
 const STRATEGY_POINTS={35341:3,35343:4};
 function formatSourceText(value){return String(value??'').replace(/<[^>]+>/g,'').split(/\r?\n/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean).join('\n')}
-function chapterTarget(r){return formatSourceText(r?.localized?.Target?.en).replaceAll('{p1}',Number(r?.Order===1 ? 20 : r?.Require).toLocaleString('en-US'))}
+function chapterTarget(r){return formatSourceText(r?.localized?.Target?.en).replaceAll('{p1}',Number(r?.Require).toLocaleString('en-US'))}
 function eventDescription(e){
   const id=String(e.id||''),r=e.chronicle?getChronicle(e.chronicle):null;
   if(e.cat==='chapter'&&r)return formatSourceText(r.EnglishDescription);

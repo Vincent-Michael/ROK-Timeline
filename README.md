@@ -16,7 +16,7 @@ Open `compare.html` to compare up to five variants. The comparison engines are e
 
 ## First chapter objective
 
-All playable story modes use 20 alliance fortresses as the planner's first chapter objective. Original native requirement fields are retained for provenance. No additional hint is shown in chapter details.
+March of the Legions uses 25 alliance fortresses as its first chapter objective, directly from the native requirement field. Other playable story modes retain their existing 20-alliance-fortress planner objective. Original native requirement fields are retained for provenance. No additional hint is shown in chapter details.
 
 ## Song of Troy
 
