@@ -16,10 +16,7 @@ const style=document.createElement("style");
 style.textContent=`
 #timelineCountdowns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 14px}
 #timelineCountdowns[hidden]{display:none!important}
-@media(min-width:761px){
- #timelineCountdowns>.ruins-countdown{grid-area:1/3}
- #timelineCountdowns>.altars-countdown{grid-area:1/4}
-}
+/* Let visible countdowns fill consecutive grid cells at every viewport size. */
 @media(max-width:760px){#timelineCountdowns{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}}
 #timelineCountdowns>.live-next-timer[hidden]{display:none!important}
 #timelineCountdowns>.live-next-timer{min-width:0;border-color:#ac8b4e;box-sizing:border-box}
