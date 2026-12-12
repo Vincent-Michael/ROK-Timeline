@@ -1,10 +1,16 @@
 (()=>{"use strict";
-const target=document.querySelector(".toolbar .tabs")?.closest(".toolbar")||document.querySelector("#comparisonPanel .toolbar")||document.querySelector(".tools");
-if(!target)return;
+if(document.getElementById("jumpToTimelineControls"))return;
 const b=document.createElement("button");b.id="jumpToTimelineControls";b.type="button";b.className="no-print";b.hidden=true;b.textContent="↑ Top";b.setAttribute("aria-label","Back to page top");b.title="Back to page top";
-document.body.append(b);
-function update(){b.hidden=target.getBoundingClientRect().bottom>=0;}
-b.addEventListener("click",()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+const style=document.createElement("style");style.id="rokBackToTopStyle";style.textContent=`
+#jumpToTimelineControls{position:fixed;right:18px;bottom:18px;z-index:105;min-height:44px;padding:10px 15px;border:1px solid #bca26b;border-radius:9px;background:var(--panel,#172231);color:var(--gold,#e4c487);box-shadow:0 4px 16px #0005;font:750 13px/1.2 system-ui,sans-serif;cursor:pointer}
+#jumpToTimelineControls[hidden]{display:none!important}
+#jumpToTimelineControls:focus-visible{outline:2px solid #91b5fb;outline-offset:3px}
+@media(max-width:850px){#jumpToTimelineControls{right:12px;bottom:calc(18px + env(safe-area-inset-bottom,0px))}body:has(#rokSiteNav) #jumpToTimelineControls{bottom:calc(82px + env(safe-area-inset-bottom,0px))}}
+@media print{#jumpToTimelineControls{display:none!important}}
+`;
+document.head.append(style);document.body.append(b);
+function update(){b.hidden=window.scrollY<Math.min(300,window.innerHeight/2);}
+b.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"}));
 window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update,{passive:true});window.addEventListener("pageshow",update);update();
 })();
 
