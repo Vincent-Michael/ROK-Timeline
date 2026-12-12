@@ -447,29 +447,52 @@ if(home){
 })();
 
 
-/* Timeline header build info */
+/* Shared header layout, based on Heroic Anthem. Preserve each page's artwork. */
 (()=>{
 "use strict";
-const header=document.querySelector("header.kvk-banner-header");
+const header=document.querySelector("body > header");
 const version=header?.querySelector("#siteVersion");
-const credit=header?.querySelector(".theme-control > .white-muted");
-if(!version||!credit||credit.contains(version))return;
-// Remove the author line from the banner information box only.
-for(const node of Array.from(credit.childNodes)){
- if(node.nodeType!==3||!/^\s*Made by Vinc69cmAløT#1689\s*$/.test(node.textContent))continue;
- const next=node.nextSibling;
- node.remove();
- if(next?.nodeName==="BR")next.remove();
-}
-// Move the existing node, retaining build metadata, title and no-print class.
-credit.append(version);
-const style=document.createElement("style");
-style.id="rokHeaderBuildInfoStyle";
+const inside=header?.querySelector(".inside");
+const theme=header?.querySelector("#theme,#themeToggle");
+const host=theme?.parentElement;
+if(!version||!inside||!host)return;
+header.classList.add("rok-unified-banner");
+host.classList.add("theme-control","rok-banner-controls");
+let credit=host.querySelector(":scope > .white-muted");
+if(!credit){credit=document.createElement("div");credit.className="white-muted";host.prepend(credit)}
+// Keep one information box, using the original version node (including release metadata).
+for(const el of host.querySelectorAll(":scope > small"))if(/^Made by /i.test(el.textContent.trim()))el.remove();
+const label=document.createElement("div");label.className="rok-banner-time-label";label.textContent="All dates & times in UTC";
+credit.replaceChildren(label,version);
+credit.classList.add("rok-banner-meta");
+const style=document.createElement("style");style.id="rokHeaderBuildInfoStyle";
 style.textContent=`
 @media screen{
- header.kvk-banner-header .theme-control>.white-muted>#siteVersion{display:block;margin:5px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.24);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:#f1f5ff!important;text-shadow:none!important}
+ body>header.rok-unified-banner{position:relative;box-sizing:border-box;min-height:clamp(170px,14.453125vw,240px);display:flex;align-items:center;padding:22px 28px;color:#fff;border-bottom:4px solid #bca26b}
+ body>header.rok-unified-banner>.inside{position:relative;width:100%;max-width:1428px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+ body>header.rok-unified-banner>.inside>div:first-child{min-width:0;flex:1 1 420px}
+ body>header.rok-unified-banner .rok-header-home{display:block;width:fit-content;max-width:100%;margin:0 0 8px;padding:0}
+ body>header.rok-unified-banner .rok-header-home :is(.rok-header-logo,.rok-brand-logo){display:block;width:min(340px,100%);height:auto;object-fit:contain}
+ body>header.rok-unified-banner .rok-header-home .rok-brand-heading{margin:0}
+ body>header.rok-unified-banner .inside>div:first-child>h1{font-size:clamp(24px,2.1vw,32px);font-weight:750;line-height:1.2;letter-spacing:-.7px;color:#fff;margin:5px 0 7px;text-shadow:0 2px 6px #050b16}
+ body>header.rok-unified-banner .inside>div:first-child>.white-muted{font-size:13px;line-height:1.5;margin:0}
+ body>header.rok-unified-banner .rok-banner-controls{flex:0 1 auto;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) max-content;align-items:center;gap:6px 12px;width:auto;margin-left:auto}
+ body>header.rok-unified-banner .rok-banner-meta{grid-column:1;grid-row:1/3;display:block;max-width:300px;min-width:0;padding:8px 11px;margin:0;border:1px solid rgba(255,255,255,.42);border-radius:8px;background:rgba(7,14,26,.86);color:#fff!important;font-size:13px;font-weight:650;line-height:1.55;text-shadow:none!important;box-shadow:0 3px 12px rgba(0,0,0,.38);backdrop-filter:blur(4px)}
+ body>header.rok-unified-banner .rok-banner-meta>#siteVersion{display:block;margin:5px 0 0;padding-top:5px;border-top:1px solid rgba(255,255,255,.24);font-size:12px;line-height:1.4;font-weight:650;letter-spacing:0;white-space:normal;overflow-wrap:anywhere;color:#f1f5ff!important;text-shadow:none!important}
+ body>header.rok-unified-banner .rok-banner-controls>:is(#theme,#themeToggle,#utcLocalToggle){grid-column:2;min-width:110px;min-height:36px;font-size:12px;white-space:nowrap;justify-content:center;margin:0;background:#263b57;color:#fff;border:1px solid #7893b3}
+ body>header.rok-unified-banner .rok-banner-controls>:is(#theme,#themeToggle){grid-row:1}
+ body>header.rok-unified-banner .rok-banner-controls>#utcLocalToggle{grid-row:2}
 }
-@media print{header.kvk-banner-header .theme-control>.white-muted>#siteVersion{display:none!important}}
+@media screen and (max-width:760px){
+ body>header.rok-unified-banner{min-height:0;padding:15px 14px}
+ body>header.rok-unified-banner>.inside{gap:12px;align-items:flex-start}
+ body>header.rok-unified-banner>.inside>div:first-child{flex-basis:100%}
+ body>header.rok-unified-banner .rok-header-home :is(.rok-header-logo,.rok-brand-logo){max-width:240px}
+ body>header.rok-unified-banner .inside>div:first-child>h1{font-size:clamp(21px,5.5vw,27px);overflow-wrap:anywhere}
+ body>header.rok-unified-banner .rok-banner-controls{flex:1 1 100%;width:100%;margin:0}
+ body>header.rok-unified-banner .rok-banner-meta{max-width:100%;padding:7px 9px;font-size:12px}
+}
+@media print{body>header.rok-unified-banner #siteVersion{display:none!important}}
 `;
 document.head.append(style);
 })();
