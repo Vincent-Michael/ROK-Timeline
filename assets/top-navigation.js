@@ -98,6 +98,42 @@ new MutationObserver(()=>{field.disabled=start.disabled||reg.disabled})
 syncTime();
 })();
 
+/* Use the planner brand as the home link on every page header. */
+(()=>{
+"use strict";
+const header=document.querySelector("body > header")||document.querySelector("header");
+if(!header)return;
+const style=document.createElement("style");style.id="rokHeaderHomeLinkStyle";
+style.textContent=`
+header .rok-header-home{display:block;width:fit-content;max-width:100%;margin:0 0 8px;padding:0;border:0;border-radius:6px;color:#fff;text-decoration:none;line-height:1.2;cursor:pointer}
+header .rok-header-home img.rok-header-logo{display:block;width:min(340px,100%);height:auto;object-fit:contain;filter:drop-shadow(0 3px 8px #0006);margin:0}
+header .rok-header-home img[hidden]{display:none!important}
+header .rok-header-home:hover img{filter:drop-shadow(0 3px 8px #0006) brightness(1.09)}
+header .rok-header-home:focus-visible{outline:2px solid #e4c487;outline-offset:3px}
+header .rok-header-home.rok-header-home-main{width:100%;margin:0}
+header .rok-header-home .rok-brand-heading{margin-top:0}
+@media(max-width:700px){header .rok-header-home img.rok-header-logo{max-width:240px}}
+@media print{header .rok-header-home:not(.rok-header-home-main){display:none!important}}
+`;
+document.head.append(style);
+const link=()=>{const a=document.createElement("a");a.href="./index.html";a.className="rok-header-home";a.setAttribute("aria-label","RoK Timeline Planer – Home");a.title="Back to homepage";return a};
+const homeHeading=header.querySelector(".rok-brand-heading");
+if(homeHeading){
+ const a=link();a.classList.add("rok-header-home-main");homeHeading.before(a);a.append(homeHeading);
+ header.querySelector('.kvk-back[aria-hidden="true"]')?.remove();return;
+}
+const old=[...header.querySelectorAll("a")].find(a=>/Select KvK/i.test(a.textContent)&&a.getAttribute("href")==="./index.html");
+const existing=header.querySelector("img.reference-brand");
+const a=link();
+if(old)old.replaceWith(a);else if(existing)existing.before(a);else return;
+const img=existing||document.createElement("img");
+img.classList.add("rok-header-logo");img.alt="RoK Timeline Planer";img.width=1440;img.height=480;img.decoding="async";
+const fallback=()=>{a.textContent="RoK Timeline Planer";};
+img.addEventListener("error",fallback,{once:true});a.append(img);
+if(!existing)img.src="./assets/rok-timeline-brand.webp";
+else if(img.complete&&!img.naturalWidth)fallback();
+})();
+ 
 /* Shared responsive site navigation. Existing controls remain authoritative. */
 (()=>{
 "use strict";
