@@ -259,7 +259,8 @@ document.addEventListener("click",e=>{if(active&&e.target.closest?.("dialog"))cl
 new MutationObserver(()=>{if(active&&document.querySelector("dialog[open]"))close()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
 if(home){
  const url=new URL(location.href),id=url.searchParams.get("navAction");
- if(["crystalBundlesButton","crystalKaruakButton"].includes(id)){
+ if(id==="crystalKaruakButton"){location.replace("./war-of-conquest.html#kau-karuak");return}
+ if(id==="crystalBundlesButton"){
    const open=()=>{url.searchParams.delete("navAction");history.replaceState(null,"",url);clickControl([id])};
    if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",open,{once:true});else open();
  }
