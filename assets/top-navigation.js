@@ -222,6 +222,7 @@ function menu(kind){
  if(kind==="pre"){heading("Pre-KvK");preItems()}
  if(kind==="crystal"){
    heading("Crystal Technology");
+   link("Crystal Bundles","./crystal-bundles.html");
    link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
    link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
 
@@ -260,10 +261,7 @@ new MutationObserver(()=>{if(active&&document.querySelector("dialog[open]"))clos
 if(home){
  const url=new URL(location.href),id=url.searchParams.get("navAction");
  if(id==="crystalKaruakButton"){location.replace("./war-of-conquest.html#kau-karuak");return}
- if(id==="crystalBundlesButton"){
-   const open=()=>{url.searchParams.delete("navAction");history.replaceState(null,"",url);clickControl([id])};
-   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",open,{once:true});else open();
- }
+ if(id==="crystalBundlesButton"){location.replace("./crystal-bundles.html");return}
 }
 })();
 
