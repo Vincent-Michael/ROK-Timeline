@@ -196,7 +196,7 @@ style.textContent=`
  #rokSiteNav .rok-nav-brand{display:flex;align-items:center;flex:0 1 144px;min-width:0;font-size:14px;font-weight:800;letter-spacing:.1px;color:var(--gold,#f3d398);text-decoration:none;margin-right:auto;padding:4px 8px;white-space:nowrap}
  #rokSiteNav .rok-nav-brand-logo{display:block;width:100%;max-width:128px;height:auto;max-height:43px;object-fit:contain}
  #rokSiteNav .rok-nav-brand-logo[hidden]{display:none!important}
- #rokSiteNav .rok-nav-items{display:flex;align-items:center;justify-content:center;gap:5px}
+ #rokSiteNav .rok-nav-items{display:flex;align-items:center;justify-content:center;gap:5px;margin-inline:auto}
  #rokSiteNav .rok-nav-item{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:42px;padding:8px 11px;margin:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--ink,#e8eef8);font:inherit;text-decoration:none;cursor:pointer;white-space:nowrap;line-height:1.2}
  #rokSiteNav .rok-nav-item[aria-expanded=true]{background:var(--soft,#24364b);border-color:var(--line,#405168)}
  #rokSiteNav .rok-nav-item.rok-nav-active{color:var(--gold,#f3d398);border-color:var(--line,#405168);background:var(--soft,#24364b)}
@@ -253,7 +253,7 @@ brandLogo.addEventListener("error",()=>{brand.replaceChildren(document.createTex
 brandLogo.src="./assets/rok-timeline-brand.webp";
 brand.append(brandLogo);
 const items=make("div","rok-nav-items"),popup=make("div","rok-nav-popup");popup.id="rokNavPopup";popup.hidden=true;
-inner.append(brand,items);nav.append(inner,popup);document.body.prepend(nav);
+inner.append(items);nav.append(inner,popup);document.body.prepend(nav);
 let active=null,openKind=null;
 function close(restore=false){const prev=active;popup.hidden=true;popup.replaceChildren();if(prev)prev.setAttribute("aria-expanded","false");active=null;openKind=null;if(restore&&prev)prev.focus({preventScroll:true})}
 function heading(t,cls=""){popup.append(make("div","rok-nav-popup-title "+cls,t))}
