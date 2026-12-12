@@ -386,8 +386,8 @@ const trainingMilestones=[
  [130000,[["crystal50",3],["food150",7],["wood150",7],["stone",7],["gold",7],["token",240]]],
  [200000,[["crystal50",6],["gems",1],["key",3],["universal3h",1]]]
 ];
-const trainingOriginalIcons=new Set(["10","12","13","2043","2252"]);
-function trainingRewardIcon(pic,bg){if(!trainingOriginalIcons.has(pic))return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src="./assets/img_icon_item_"+pic+".webp?v=1.3.142";n.append(sprite(bg,"rarity"),img);return n}
+const trainingOriginalIcons=new Set(["10","12","13","2043","2252","HeroCarving_Universal5"]);
+function trainingRewardIcon(pic,bg){if(!trainingOriginalIcons.has(pic))return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=pic==="HeroCarving_Universal5"?"./assets/img_icon_HeroCarving_Universal5.webp?v=1.3.244":"./assets/img_icon_item_"+pic+".webp?v=1.3.142";n.append(sprite(bg,"rarity"),img);return n}
 const milestoneTitle=e("h3","Stage 3 Rewards");
 const milestoneGrid=e("div");milestoneGrid.className="training-milestones";
 for(const [points,rewards] of trainingMilestones){
@@ -453,7 +453,7 @@ const marchRankRewards=[
  ["301–1000",1,3,0,0,1,0,0,0,1]
 ];
 const rankDefs=[
- ["Legendary Commander Sculpture","","","BGOrange"],
+ ["Legendary Commander Sculpture","","HeroCarving_Universal5","BGOrange"],
  ["Epic Commander Sculpture","","HeroCarving_Universal4","BGPurple"],
  ["Gems","100","19","BGBlue"],
  ["Crystals","50,000","2043","BGBlue"],
@@ -475,16 +475,14 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
    if(!qty)return;
    const [name,value,pic,bg]=rankDefs[i],item=e("div");item.className="training-item";item.setAttribute("role","listitem");
    item.title=(value?value+" ":"")+name+" ×"+qty;
-   let icon;
-   if(pic)icon=trainingRewardIcon(pic,bg);
-   else{icon=e("span","LEG");icon.className="reward-icon rank-icon-pending";icon.setAttribute("aria-label","Legendary Commander Sculpture icon pending");}
+   const icon=trainingRewardIcon(pic,bg);
    const denomination=e("span",value),label=e("span",qty+" x "+name);denomination.className="training-item-qty";denomination.hidden=!value;label.className="training-item-name";
    item.append(icon,denomination,label);items.append(item);
   });
   card.append(items);grid.append(card);
  }
  d.append(grid,e("h3","Camp Rewards"),e("p","Camp reward quantities have not yet been verified."));
- const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d} #preKvkRulesDialog .rank-icon-pending{display:grid;place-items:center;background:#6c4a12;color:#ffe1a0;font-size:12px;font-weight:800}";document.head.append(rankCss);
+ const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d}";document.head.append(rankCss);
 }else{
  d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
