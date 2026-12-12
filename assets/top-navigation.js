@@ -98,6 +98,21 @@ new MutationObserver(()=>{field.disabled=start.disabled||reg.disabled})
 syncTime();
 })();
 
+/* Match the homepage subtitle and release typography on every planner page. */
+(()=>{
+"use strict";
+const style=document.createElement("style");style.id="rokSharedHeaderTextStyle";
+style.textContent=`
+@media screen{
+ header .inside>div:first-child>.white-muted,header .inside #siteVersion{color:#f1f5ff!important;text-shadow:0 1px 4px #050b16;font-size:13px}
+ header .inside>div:first-child>.white-muted{display:block;line-height:1.5;margin:0}
+ header .inside #siteVersion{display:inline-block;margin-top:6px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:normal;line-height:1.5;overflow-wrap:anywhere}
+}
+@media print{header #siteVersion{display:none!important}}
+`;
+document.head.append(style);
+})();
+ 
 /* Use the planner brand as the home link on every page header. */
 (()=>{
 "use strict";
