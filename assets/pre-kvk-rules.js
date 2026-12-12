@@ -481,7 +481,24 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
   });
   card.append(items);grid.append(card);
  }
- d.append(grid,e("h3","Camp Rewards"),e("p","Camp reward quantities have not yet been verified."));
+ d.append(grid,e("h3","Camp Rewards"),e("p","Buffs received from camp rankings during the Eve of the Crusade event will remain in effect throughout the Lost Kingdom."));
+ const marchCampRewards=[
+  ["1","All Damage","+3%","damage"],
+  ["2","All Damage","+2%","damage"],
+  ["3","All Damage","+1%","damage"],
+  ["4","Training Speed","+3%","training"]
+ ];
+ const campGrid=e("div");campGrid.className="training-milestones rank-milestones camp-rank-milestones";
+ for(const [rank,name,bonus,key] of marchCampRewards){
+  const card=e("article");card.className="training-milestone rank-milestone";card.dataset.rank=rank;
+  card.append(e("h4","Rank "+rank));
+  const row=e("div");row.className="camp-rank-reward";
+  const icon=e("span",key==="damage"?"DMG":"SPD");icon.className="camp-buff-icon camp-buff-"+key;icon.setAttribute("aria-hidden","true");
+  const label=e("span",name+" "+bonus);label.className="camp-buff-label";
+  row.append(icon,label);card.append(row);campGrid.append(card);
+ }
+ d.append(campGrid);
+ const campCss=e("style");campCss.textContent="#preKvkRulesDialog .camp-rank-reward{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0;min-height:56px} #preKvkRulesDialog .camp-buff-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);font-size:11px;font-weight:800;color:#fff4db} #preKvkRulesDialog .camp-buff-damage{background:#842b25} #preKvkRulesDialog .camp-buff-training{background:#85601f} #preKvkRulesDialog .camp-buff-label{font-size:15px;font-weight:700}";document.head.append(campCss);
  const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d}";document.head.append(rankCss);
 }else{
  d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
