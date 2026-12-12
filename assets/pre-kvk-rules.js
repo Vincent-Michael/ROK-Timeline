@@ -387,7 +387,7 @@ const trainingMilestones=[
  [200000,[["crystal50",6],["gems",1],["key",3],["universal3h",1]]]
 ];
 const trainingOriginalIcons=new Set(["10","12","13","2043","2252","HeroCarving_Universal5"]);
-function trainingRewardIcon(pic,bg){if(!trainingOriginalIcons.has(pic))return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=pic==="HeroCarving_Universal5"?"./assets/img_icon_HeroCarving_Universal5.webp?v=1.3.244":"./assets/img_icon_item_"+pic+".webp?v=1.3.142";n.append(sprite(bg,"rarity"),img);return n}
+function trainingRewardIcon(pic,bg){if(!trainingOriginalIcons.has(pic))return rewardIcon(pic,bg);const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=pic==="HeroCarving_Universal5"?"./assets/img_icon_HeroCarving_Universal5.webp?v=1.3.246":"./assets/img_icon_item_"+pic+".webp?v=1.3.142";n.append(sprite(bg,"rarity"),img);return n}
 const milestoneTitle=e("h3","Stage 3 Rewards");
 const milestoneGrid=e("div");milestoneGrid.className="training-milestones";
 for(const [points,rewards] of trainingMilestones){
@@ -493,12 +493,12 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
   const card=e("article");card.className="training-milestone rank-milestone";card.dataset.rank=rank;
   card.append(e("h4","Rank "+rank));
   const row=e("div");row.className="camp-rank-reward";
-  const icon=e("span",key==="damage"?"DMG":"SPD");icon.className="camp-buff-icon camp-buff-"+key;icon.setAttribute("aria-hidden","true");
+  const icon=e("img");icon.className="camp-buff-icon";icon.src="./assets/img_icon_HeroTalent"+(key==="damage"?"41":"9")+".webp?v=1.3.246";icon.alt="";icon.width=46;icon.height=52;
   const label=e("span",name+" "+bonus);label.className="camp-buff-label";
   row.append(icon,label);card.append(row);campGrid.append(card);
  }
  d.append(campGrid);
- const campCss=e("style");campCss.textContent="#preKvkRulesDialog .camp-rank-reward{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0;min-height:56px} #preKvkRulesDialog .camp-buff-icon{display:grid;place-items:center;flex:0 0 46px;width:46px;height:46px;clip-path:polygon(50% 0,95% 25%,95% 75%,50% 100%,5% 75%,5% 25%);font-size:11px;font-weight:800;color:#fff4db} #preKvkRulesDialog .camp-buff-damage{background:#842b25} #preKvkRulesDialog .camp-buff-training{background:#85601f} #preKvkRulesDialog .camp-buff-label{font-size:15px;font-weight:700}";document.head.append(campCss);
+ const campCss=e("style");campCss.textContent="#preKvkRulesDialog .camp-rank-reward{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0;min-height:56px} #preKvkRulesDialog .camp-buff-icon{display:block;flex:0 0 46px;width:46px;height:52px;object-fit:contain} #preKvkRulesDialog .camp-buff-label{font-size:15px;font-weight:700}";document.head.append(campCss);
  const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d}";document.head.append(rankCss);
 }else{
  d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
