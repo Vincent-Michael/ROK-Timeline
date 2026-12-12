@@ -290,7 +290,7 @@ item("home","Home","./index.html",home);
 item("timelines","Timelines",null,!!story);
 item("compare","Compare","./compare.html",compare);
 
-item("crystal","Crystal Tech",null,bundles||war);
+item("crystal","KvK Info",null,bundles||war);
 
 document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
 document.addEventListener("keydown",e=>{
