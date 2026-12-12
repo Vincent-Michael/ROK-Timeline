@@ -486,14 +486,19 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
   ["1","All Damage","+3%","damage"],
   ["2","All Damage","+2%","damage"],
   ["3","All Damage","+1%","damage"],
-  ["4","Training Speed","+3%","training"]
+  ["4","Training Speed","+3%","training"],
+  ["5","March Speed","+3%","march"],
+  ["6","Research Speed","+3%","research"],
+  ["7","Research Speed","+2%","research"],
+  ["8","Building Speed","+2%","building"]
  ];
+ const campBuffIcons={damage:41,training:9,march:11,research:45,building:31};
  const campGrid=e("div");campGrid.className="training-milestones rank-milestones camp-rank-milestones";
  for(const [rank,name,bonus,key] of marchCampRewards){
   const card=e("article");card.className="training-milestone rank-milestone";card.dataset.rank=rank;
   card.append(e("h4","Rank "+rank));
   const row=e("div");row.className="camp-rank-reward";
-  const icon=e("img");icon.className="camp-buff-icon";icon.src="./assets/img_icon_HeroTalent"+(key==="damage"?"41":"9")+".webp?v=1.3.246";icon.alt="";icon.width=46;icon.height=52;
+  const icon=e("img");icon.className="camp-buff-icon";icon.src="./assets/img_icon_HeroTalent"+campBuffIcons[key]+".webp?v=1.3.248";icon.alt="";icon.width=46;icon.height=52;
   const label=e("span",name+" "+bonus);label.className="camp-buff-label";
   row.append(icon,label);card.append(row);campGrid.append(card);
  }
