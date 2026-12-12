@@ -440,8 +440,55 @@ b.append(e("h3","Stage 2 Rewards"),encampmentGrid);
 
 
 
-const d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
+/* Individual rank rewards verified from March of the Legions in-game screenshots. */
+const marchRankRewards=[
+ ["1",60,40,40,24,0,5,10,0,0],
+ ["2",40,30,30,20,0,3,8,0,0],
+ ["3",30,25,20,15,0,2,5,0,0],
+ ["4–10",15,20,10,10,0,1,3,0,0],
+ ["11–20",10,15,5,8,0,0,2,0,0],
+ ["21–50",5,10,3,5,0,0,1,0,0],
+ ["51–100",3,8,1,3,0,0,0,1,0],
+ ["101–300",2,5,0,0,3,0,0,0,1],
+ ["301–1000",1,3,0,0,1,0,0,0,1]
+];
+const rankDefs=[
+ ["Legendary Commander Sculpture","","","BGOrange"],
+ ["Epic Commander Sculpture","","HeroCarving_Universal4","BGPurple"],
+ ["Gems","100","19","BGBlue"],
+ ["Crystals","50,000","2043","BGBlue"],
+ ["Crystals","10,000","2043","BGBlue"],
+ ["Universal Speedup","24h","9","BGOrange"],
+ ["Universal Speedup","8h","9","BGPurple"],
+ ["Universal Speedup","3h","9","BGBlue"],
+ ["Universal Speedup","60m","9","BGBlue"]
+];
+let d;
+if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
+ d=section("Rankings & Rewards",["Individual · The top 1,000 governors in the rankings earn rewards."]);
+ const grid=e("div");grid.className="training-milestones rank-milestones";
+ for(const [rank,...quantities] of marchRankRewards){
+  const card=e("article");card.className="training-milestone rank-milestone";card.dataset.rank=rank;
+  card.append(e("h4","Rank "+rank));
+  const items=e("div");items.className="training-items";items.setAttribute("role","list");
+  quantities.forEach((qty,i)=>{
+   if(!qty)return;
+   const [name,value,pic,bg]=rankDefs[i],item=e("div");item.className="training-item";item.setAttribute("role","listitem");
+   item.title=(value?value+" ":"")+name+" ×"+qty;
+   let icon;
+   if(pic)icon=trainingRewardIcon(pic,bg);
+   else{icon=e("span","LEG");icon.className="reward-icon rank-icon-pending";icon.setAttribute("aria-label","Legendary Commander Sculpture icon pending");}
+   const denomination=e("span",value),label=e("span",qty+" x "+name);denomination.className="training-item-qty";denomination.hidden=!value;label.className="training-item-name";
+   item.append(icon,denomination,label);items.append(item);
+  });
+  card.append(items);grid.append(card);
+ }
+ d.append(grid,e("h3","Camp Rewards"),e("p","Camp reward quantities have not yet been verified."));
+ const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d} #preKvkRulesDialog .rank-icon-pending{display:grid;place-items:center;background:#6c4a12;color:#ffe1a0;font-size:12px;font-weight:800}";document.head.append(rankCss);
+}else{
+ d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
 d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
+}
 
 const rewardTypography=e("style");rewardTypography.textContent="/* Reward typography only; preserve the original dialog and item layout. */\n#preKvkRulesDialog .reward-info b{font-size:15px;font-weight:700;line-height:1.35}\n#preKvkRulesDialog .reward-qty{font-size:13px;color:var(--ink,#e8eef8);opacity:.9}\n#preKvkRulesDialog .reward-rate{font-size:15px}\n#preKvkRulesDialog .reward-card-title strong{font-size:16px}\n#preKvkRulesDialog .reward-card-subtitle{font-size:13px}\n#preKvkRulesDialog .reward-pool-title{font-size:14px}\n#preKvkRulesDialog .reward-pool-count{font-size:12px}\n#preKvkRulesDialog .training-item-name{font-size:13px;font-weight:650;color:var(--ink,#e8eef8);line-height:1.3}\n#preKvkRulesDialog .training-item-qty{font-size:14px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.25}\n@media(max-width:420px){#preKvkRulesDialog .training-item-qty{font-size:13px}#preKvkRulesDialog .training-item-name{font-size:12px}#preKvkRulesDialog .reward-info b{font-size:14px}#preKvkRulesDialog .reward-rate{font-size:13px}}\n";document.head.append(rewardTypography);
 const panels=[a,b,c,d],tabNames=[["Stage 1","The Lost Secret"],["Stage 2","Clash of Civilizations"],["Stage 3","Prepare For Battle"],["","Rankings & Rewards"]];
