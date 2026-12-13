@@ -170,8 +170,8 @@ const stories=[
 const CAMP_ORDER=[4,6,2,8];
 const file=location.pathname.split("/").pop()||"index.html";
 const story=stories.find(s=>s[0]===file),home=file==="index.html",compare=file==="compare.html";
-const bundles=file==="crystal-bundles.html",war=file==="war-of-conquest.html";
-if(!home&&!compare&&!story&&!bundles&&!war)return;
+const bundles=file==="crystal-bundles.html",war=file==="war-of-conquest.html",shop=file==="kvk-shop.html";
+if(!home&&!compare&&!story&&!bundles&&!war&&!shop)return;
 const get=id=>document.getElementById(id);
 const make=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};
 const iconPaths={
@@ -282,6 +282,7 @@ function menu(kind){
    heading("Crystal Technology");
    link("Crystal Bundles","./crystal-bundles.html",bundles);
    link("War of Conquest","./war-of-conquest.html",war);
+   link("KvK Shop","./kvk-shop.html",shop);
    link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
    link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
 
@@ -305,7 +306,7 @@ item("home","Home","./index.html",home);
 item("timelines","Timelines",null,!!story);
 item("compare","Compare","./compare.html",compare);
 
-item("crystal","KvK Info",null,bundles||war);
+item("crystal","KvK Info",null,bundles||war||shop);
 
 document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
 document.addEventListener("keydown",e=>{
