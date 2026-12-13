@@ -19,6 +19,7 @@ const server=createServer(async(req,res)=>{try{
  try{
  browser=await chromium.launch({headless:true});
  const context=await browser.newContext({acceptDownloads:true,viewport:{width:1440,height:1000}});
+ await testHomeNavigation(context);
  for(const theme of ["dark","light"])for(const story of stories){
  const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(e.message));page.on("dialog",async d=>{errors.push(d.message());await d.dismiss();});
  await page.addInitScript(t=>localStorage.setItem("s22-calendar-theme",t),theme);
@@ -63,3 +64,42 @@ async function assertBanner(page,count){
 }
 async function assertButton(btn){assert.equal(await btn.textContent(),"PDF");}
 async function validate(file){const b=await fs.readFile(file),s=b.toString("latin1");assert(b.length>10000);assert(s.startsWith("%PDF-1.4"));const n=[...s.matchAll(/\/Type \/Page \/Parent/g)].length;assert(n>0);assert.equal([...s.matchAll(/\/MediaBox \[0 0 595\.28 841\.89\]/g)].length,n);assert.equal([...s.matchAll(/595\.28 0 0 841\.89 0 0 cm/g)].length,n);assert(s.includes("%%EOF"));}
+
+async function testHomeNavigation(context){
+ for(const theme of ["dark","light"]){
+  const page=await context.newPage();
+  await page.addInitScript(t=>localStorage.setItem("s22-calendar-theme",t),theme);
+  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html",{waitUntil:"domcontentloaded"});
+  const nav=page.locator("main.home-main>.home-quick-links");
+  const controls=nav.locator(":scope > a, :scope > button");
+  assert.equal(await controls.count(),6);
+  assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+  for(const [width,columns] of [[1920,6],[1440,6],[1280,6],[1024,3],[768,3],[700,2],[390,2],[360,2],[320,1]]){
+   await page.setViewportSize({width,height:900});
+   const info=await nav.evaluate(el=>{
+    const rect=el.getBoundingClientRect();
+    const boxes=[...el.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,scrollWidth:c.scrollWidth,clientWidth:c.clientWidth};});
+    return {columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,rect:{x:rect.x,right:rect.right},boxes,viewport:document.documentElement.clientWidth};
+   });
+   const label=theme+" "+width+"px";
+   assert.equal(info.columns,columns,label+" columns");
+   assert.equal(info.boxes.length,6,label+" controls");
+   assert.equal(new Set(info.boxes.map(b=>Math.round(b.y))).size,6/columns,label+" rows");
+   assert(info.rect.x>=-1&&info.rect.right<=info.viewport+1,label+" nav fits viewport");
+   for(const b of info.boxes){
+    assert(Math.abs(b.w-info.boxes[0].w)<1&&Math.abs(b.h-info.boxes[0].h)<1,label+" equal buttons");
+    assert(b.h>=44&&b.x>=info.rect.x-1&&b.right<=info.rect.right+1,label+" touch size and bounds");
+    assert(b.scrollWidth<=b.clientWidth+1,label+" no horizontal button overflow");
+   }
+   console.log("PASS homepage navigation",theme,width,columns+" columns");
+  }
+  await page.setViewportSize({width:390,height:844});
+  await page.locator("#registrationRulesButton").click();
+  await page.locator("#registrationRulesDialog[open]").waitFor();
+  await page.locator("#domainStructure > summary").click();
+  assert.equal(await page.locator("#domainStructure").evaluate(el=>el.open),true);
+  await page.locator("#registrationRulesDialog .reg-rules-close").click();
+  await page.locator("#registrationRulesDialog:not([open])").waitFor({state:"attached"});
+  await page.close();
+ }
+}
