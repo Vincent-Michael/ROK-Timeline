@@ -74,11 +74,11 @@ async function testHomeNavigation(context){
   const controls=nav.locator(":scope > a, :scope > button");
   assert.equal(await controls.count(),6);
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
-  for(const [width,columns] of [[1920,6],[1440,6],[1280,6],[1024,3],[768,3],[700,2],[390,2],[360,2],[320,1]]){
+  for(const [width,columns] of [[1920,6],[1440,6],[1281,6],[1280,6],[1279,3],[1024,3],[768,3],[701,3],[700,2],[390,2],[360,2],[351,2],[350,1],[320,1]]){
    await page.setViewportSize({width,height:900});
    const info=await nav.evaluate(el=>{
     const rect=el.getBoundingClientRect();
-    const boxes=[...el.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,scrollWidth:c.scrollWidth,clientWidth:c.clientWidth};});
+    const boxes=[...el.children].map(c=>{const b=c.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height,right:b.right,scrollWidth:c.scrollWidth,clientWidth:c.clientWidth,name:c.textContent.trim().replace(/\s+/g," ")};});
     return {columns:getComputedStyle(el).gridTemplateColumns.split(" ").length,rect:{x:rect.x,right:rect.right},boxes,viewport:document.documentElement.clientWidth};
    });
    const label=theme+" "+width+"px";
@@ -89,7 +89,7 @@ async function testHomeNavigation(context){
    for(const b of info.boxes){
     assert(Math.abs(b.w-info.boxes[0].w)<1&&Math.abs(b.h-info.boxes[0].h)<1,label+" equal buttons");
     assert(b.h>=44&&b.x>=info.rect.x-1&&b.right<=info.rect.right+1,label+" touch size and bounds");
-    assert(b.scrollWidth<=b.clientWidth+1,label+" no horizontal button overflow");
+    assert(b.scrollWidth<=b.clientWidth+1,label+" no horizontal overflow in "+b.name+" ("+b.scrollWidth+"/"+b.clientWidth+" px)");
    }
    console.log("PASS homepage navigation",theme,width,columns+" columns");
   }
