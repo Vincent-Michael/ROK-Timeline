@@ -72,9 +72,9 @@ async function testHomeNavigation(context){
   await page.goto("http://127.0.0.1:"+server.address().port+"/index.html",{waitUntil:"domcontentloaded"});
   const nav=page.locator("main.home-main>.home-quick-links");
   const controls=nav.locator(":scope > a, :scope > button");
-  assert.equal(await controls.count(),6);
+  assert.equal(await controls.count(),7);
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
-  for(const [width,columns] of [[1920,6],[1440,6],[1281,6],[1280,6],[1279,3],[1024,3],[768,3],[701,3],[700,2],[390,2],[360,2],[351,2],[350,1],[320,1]]){
+  for(const [width,columns] of [[1920,7],[1440,7],[1439,4],[1281,4],[1280,4],[1279,4],[1024,4],[768,4],[701,4],[700,2],[390,2],[360,2],[351,2],[350,1],[320,1]]){
    await page.setViewportSize({width,height:900});
    const info=await nav.evaluate(el=>{
     const rect=el.getBoundingClientRect();
@@ -83,8 +83,8 @@ async function testHomeNavigation(context){
    });
    const label=theme+" "+width+"px";
    assert.equal(info.columns,columns,label+" columns");
-   assert.equal(info.boxes.length,6,label+" controls");
-   assert.equal(new Set(info.boxes.map(b=>Math.round(b.y))).size,6/columns,label+" rows");
+   assert.equal(info.boxes.length,7,label+" controls");
+   assert.equal(new Set(info.boxes.map(b=>Math.round(b.y))).size,Math.ceil(7/columns),label+" rows");
    assert(info.rect.x>=-1&&info.rect.right<=info.viewport+1,label+" nav fits viewport");
    for(const b of info.boxes){
     assert(Math.abs(b.w-info.boxes[0].w)<1&&Math.abs(b.h-info.boxes[0].h)<1,label+" equal buttons");
@@ -100,6 +100,22 @@ async function testHomeNavigation(context){
   assert.equal(await page.locator("#domainStructure").evaluate(el=>el.open),true);
   await page.locator("#registrationRulesDialog .reg-rules-close").click();
   await page.locator("#registrationRulesDialog:not([open])").waitFor({state:"attached"});
+  await page.locator('main.home-main>.home-quick-links a[href="./kvk-rewards.html"]').click();
+  await page.waitForURL("**/kvk-rewards.html");
+  await page.locator("#rokSiteNav").waitFor();
+  assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+  assert.equal(await page.locator("#camp-4 tbody tr").count(),7);
+  assert.equal(await page.locator("#camp-6 tbody tr").count(),7);
+  assert.equal(await page.locator("#individual tbody tr").count(),6);
+  assert.equal(await page.locator("#camp-4 tbody tr").first().locator("td").last().textContent(),"100,000,000,000");
+  assert.equal(await page.locator("#camp-6 tbody tr").first().locator("td").last().textContent(),"150,000,000,000");
+  for(const width of [320,390,1440,1920]){
+   await page.setViewportSize({width,height:900});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards page fits "+width+"px");
+  }
+  await page.locator("#theme").click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"),theme==="dark"?"light":"dark");
+  console.log("PASS KvK Rewards page",theme);
   await page.close();
  }
 }
