@@ -103,6 +103,19 @@ async function testHomeNavigation(context){
   await page.locator('main.home-main>.home-quick-links a[href="./kvk-rewards.html"]').click();
   await page.waitForURL("**/kvk-rewards.html");
   await page.locator("#rokSiteNav").waitFor();
+  const bannerArtwork=await page.locator("header.reference-banner").evaluate(async header=>{
+   const bg=getComputedStyle(header).backgroundImage;
+   const match=bg.match(/url\(["']?(data:image\/webp;base64,[A-Za-z0-9+/=]+)["']?\)/);
+   if(!match)return false;
+   const img=new Image();img.src=match[1];await img.decode();
+   return img.naturalWidth>0&&img.naturalHeight>0;
+  });
+  assert.equal(bannerArtwork,true,"Original shop-style banner artwork must load");
+  const rewardsSource=await fs.readFile(path.join(root,"kvk-rewards.html"),"utf8");
+  const shopSource=await fs.readFile(path.join(root,"kvk-shop.html"),"utf8");
+  const art=source=>source.match(/<style id="reference-banner-art">[\s\S]*?<\/style>/)?.[0];
+  assert.ok(art(shopSource));
+  assert.equal(art(rewardsSource),art(shopSource),"Rewards banner matches shop exactly");
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
   assert.equal(await page.locator("#camp-4 tbody tr").count(),7);
   assert.equal(await page.locator("#camp-6 tbody tr").count(),7);
