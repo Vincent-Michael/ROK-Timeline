@@ -117,6 +117,9 @@ async function testHomeNavigation(context){
   assert.ok(art(shopSource));
   assert.equal(art(rewardsSource),art(shopSource),"Rewards banner matches shop exactly");
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme);
+  assert.equal(await page.locator("#camp-4-title").textContent(),"4 Camp KvK");
+  assert.equal(await page.locator("#camp-6-title").textContent(),"6 Camp KvK");
+  assert.equal(await page.locator(".camp .section-head p").count(),0);
   assert.equal(await page.locator("#camp-4 tbody tr").count(),7);
   assert.equal(await page.locator("#camp-6 tbody tr").count(),7);
   assert.equal(await page.locator("#individual tbody tr").count(),6);
