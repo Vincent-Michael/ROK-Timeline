@@ -128,7 +128,7 @@ async function testHomeNavigation(context){
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards category fits "+width+"px");
   }
-  for(const width of [320,350,390,700,761,900,1050,1051,1280,1440,1599,1600,1920]){
+  for(const width of [320,350,390,700,761,900,1050,1051,1150,1151,1280,1440,1599,1600,1920]){
    await page.setViewportSize({width,height:900});
    const clipping=await page.locator("#lost-kingdom-tier td[data-number]").evaluateAll(cells=>cells.flatMap(cell=>{
     const rect=cell.getBoundingClientRect();
@@ -140,6 +140,19 @@ async function testHomeNavigation(context){
    }));
    assert.deepEqual(clipping,[],theme+" full numbers at "+width+"px");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
+  }
+  for(const width of [320,390,600,900,1150,1151,1440,1920]){
+   await page.setViewportSize({width,height:900});
+   const info=await page.locator("#camp-4 table").evaluate(table=>{
+    const a=table.tBodies[0].rows[0],b=table.tBodies[0].rows[1],td=a.cells[1],label=a.querySelector(".mobile-cell-label"),head=table.tHead;
+    return {size:parseFloat(getComputedStyle(td).fontSize),first:getComputedStyle(a).backgroundColor,second:getComputedStyle(b).backgroundColor,labelDisplay:getComputedStyle(label).display,headWidth:head.getBoundingClientRect().width};
+   });
+   assert(info.size>=13,theme+" readable number size "+width+"px");
+   assert.notEqual(info.first,info.second,theme+" alternating row background "+width+"px");
+   assert.equal(info.labelDisplay!=="none",width<=1150,theme+" responsive labels "+width+"px");
+   if(width>1150)assert(info.headWidth>1,"Desktop table header visible");
+   const [first,second]=await Promise.all([page.locator("#camp-4").boundingBox(),page.locator("#camp-6").boundingBox()]);
+   assert(second.y>=first.y+first.height-1,"Camp tables stacked with full width");
   }
   const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
   assert.equal(await tierArt.count(),9,"Five rank titles and four testimony labels");
