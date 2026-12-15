@@ -3,7 +3,7 @@ const fs=require("node:fs"),path=require("node:path");
 const [dir,sha,version]=process.argv.slice(2);
 if(!dir||!(/^[a-f0-9]{40}$/).test(sha)||!(/^\d+\.\d+\.\d+$/).test(version))throw Error("Invalid release metadata");
 const pages=fs.readdirSync(dir).filter(name=>name.endsWith(".html"));
-const required=["index.html","compare.html","war-of-conquest.html","crystal-bundles.html","kvk-shop.html","march-of-the-legions.html","heroic-anthem.html","tides-of-war.html","mighty-assembly.html","song-of-troy.html","king-of-all-britain.html","siege-of-orleans.html","warriors-unbound.html","storm-of-stratagems.html","keener-blades.html","king-of-the-nile.html","strife-of-the-eight.html"];
+const required=["index.html","compare.html","war-of-conquest.html","crystal-bundles.html","kvk-shop.html","kvk-rewards.html","march-of-the-legions.html","heroic-anthem.html","tides-of-war.html","mighty-assembly.html","song-of-troy.html","king-of-all-britain.html","siege-of-orleans.html","warriors-unbound.html","storm-of-stratagems.html","keener-blades.html","king-of-the-nile.html","strife-of-the-eight.html"];
 const missing=required.filter(name=>!pages.includes(name));
 if(missing.length)throw Error("Missing required planner pages: "+missing.join(", "));
 for(const page of pages){
