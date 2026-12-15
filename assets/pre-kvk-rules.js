@@ -6,6 +6,15 @@ const compareProvider=typeof window.rokCompareTrainingTimelines==="function"?win
 const bar=compareProvider?document.querySelector("#preKvkPanel .heading"):document.getElementById("preEventDates");if(!bar)return;
 const css=document.createElement("style");css.textContent=`
 #preKvkRulesButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
+/* Match the Pre-KvK stage dividers between the two action buttons. */
+#preEventDates > #preKvkPrepButton + #preKvkRulesButton,
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton{position:relative}
+#preEventDates > #preKvkPrepButton + #preKvkRulesButton::before,
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{content:"";position:absolute;top:0;bottom:0;left:-7px;width:0;border-left:1px solid var(--line,#526276);pointer-events:none}
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{left:-6px}
+@media(max-width:850px){#preEventDates > #preKvkPrepButton + #preKvkRulesButton::before{top:-5px;bottom:auto;left:0;right:0;width:auto;border-left:0;border-top:1px solid var(--line,#526276)}}
+@media(max-width:650px){#preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{left:-4px}}
+
 #preKvkRulesDialog{width:min(760px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:0;box-sizing:border-box}
 #preKvkRulesDialog::backdrop{background:#0009}
 #preKvkRulesDialog .pre-rules-head{position:sticky;top:0;background:var(--panel,#192533);z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#526276)}
