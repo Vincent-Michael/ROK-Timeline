@@ -114,27 +114,28 @@ async function testHomeNavigation(context){
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards page fits "+width+"px");
   }
   const categories=page.locator(".rewards-categories a");
-  assert.equal(await categories.count(),3);
-  assert.equal(await page.locator("#lost-kingdom-rank").isVisible(),true);
-  assert.equal(await page.locator("#individual").isVisible(),false);
+  assert.equal(await categories.count(),1);
+  assert.equal(await categories.first().textContent(),"Lost Kingdom Tier");
+  assert.equal(await page.locator("#lost-kingdom-tier").isVisible(),true);
+  assert.equal(await page.locator(".reward-view:visible").count(),1);
   for(const width of [320,390,1440,1920]){
    await page.setViewportSize({width,height:900});
    const [sidebar,content]=await Promise.all([page.locator(".rewards-sidebar").boundingBox(),page.locator(".rewards-content").boundingBox()]);
    if(width>760)assert(sidebar.x+sidebar.width<=content.x,"Sidebar must be left of content");
    else assert(sidebar.y+sidebar.height<=content.y+1,"Mobile categories must be above content");
-   for(const id of ["individual","points","lost-kingdom-rank"]){
-    await page.locator('.rewards-categories a[href="#'+id+'"]').click();
-    assert.equal(await page.locator("#"+id).isVisible(),true);
-    assert.equal(await page.locator(".reward-view:visible").count(),1);
-    assert.equal(await page.locator('.rewards-categories a[aria-current="page"]').getAttribute("href"),"#"+id);
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards category fits "+width+"px");
+   for(const id of ["lost-kingdom-rank","camp-4","camp-6","individual","points"]){
+    assert.equal(await page.locator("#lost-kingdom-tier #"+id).isVisible(),true,id+" visible in combined category");
    }
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards category fits "+width+"px");
   }
-  await page.locator('.rewards-categories a[href="#individual"]').click();
+  await categories.first().click();
+  assert.equal(await categories.first().getAttribute("aria-current"),"page");
+  assert.equal(new URL(page.url()).hash,"#lost-kingdom-tier");
   await page.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await page.locator("#lost-kingdom-tier").isVisible(),true);
+  await page.evaluate(()=>{location.hash="#individual"});
   assert.equal(await page.locator("#individual").isVisible(),true);
-  await page.goBack();
-  assert.equal(await page.locator("#lost-kingdom-rank").isVisible(),true);
+  assert.equal(await categories.first().getAttribute("aria-current"),"page");
   await page.locator("#theme").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme==="dark"?"light":"dark");
   console.log("PASS KvK Rewards page",theme);
