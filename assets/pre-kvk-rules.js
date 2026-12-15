@@ -73,7 +73,7 @@ const css=document.createElement("style");css.textContent=`
 
 @media print{#preKvkRulesButton,#preKvkRulesDialog{display:none!important}}
 `;document.head.append(css);
-const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";if(!compareProvider)bar.append(button);
+const button=document.createElement("button");button.id="preKvkRulesButton";button.type="button";button.className="no-print";button.textContent="Rules & Rewards";bar.append(button);
 
 const prepCss=document.createElement("style");prepCss.textContent=`
 #preKvkPrepButton{white-space:nowrap;flex:none;font-size:12px;padding:7px 10px}
@@ -121,13 +121,21 @@ const prepCss=document.createElement("style");prepCss.textContent=`
 [data-theme="light"] #preKvkPrepDialog .prep-time{color:#805710}
 @media(max-width:650px){#preKvkPrepDialog{width:calc(100% - 12px);padding:10px}#preKvkPrepDialog h2{font-size:18px}#preKvkPrepDialog .prep-dates{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:12px 0}#preKvkPrepDialog .prep-stage{padding:9px;font-size:11px}#preKvkPrepDialog .prep-stage strong{font-size:15px}#preKvkPrepDialog .prep-stage strong span{font-size:12px}#preKvkPrepDialog .prep-dates .prep-stage:last-child{grid-column:1/-1}#preKvkPrepDialog th,#preKvkPrepDialog tbody td{padding:10px 3px}#preKvkPrepDialog thead th{font-size:12px}#preKvkPrepDialog .prep-count{font-size:13px;padding:5px 4px}#preKvkPrepDialog .prep-date{font-size:12px}#preKvkPrepDialog .prep-time{font-size:12px;white-space:normal}#preKvkPrepDialog .prep-duration{font-size:10px;padding:3px 4px;white-space:normal}#preKvkPrepButton{font-size:11px}}
 @media print{#preKvkPrepButton,#preKvkPrepDialog{display:none!important}}
+
+/* Comparison uses the same Rules & Rewards dialog without hiding Training Prep. */
+#preKvkPanel > .heading.prep-heading{grid-template-columns:minmax(0,1fr) minmax(0,236px) minmax(0,236px)}
+#preKvkPanel > .heading.prep-heading > h2{grid-column:1}
+#preKvkPanel > .heading.prep-heading > #preKvkPrepButton{grid-column:2;width:100%}
+#preKvkPanel > .heading.prep-heading > #preKvkRulesButton{grid-column:3;width:100%;min-height:40px;white-space:normal}
+#registrationPanel .heading:has(> #preKvkRulesButton){flex-wrap:wrap}
+@media(max-width:650px){#preKvkPanel > .heading.prep-heading{grid-template-columns:repeat(2,minmax(0,1fr))}#preKvkPanel > .heading.prep-heading > h2{grid-column:1/-1}#preKvkPanel > .heading.prep-heading > #preKvkPrepButton{grid-column:1}#preKvkPanel > .heading.prep-heading > #preKvkRulesButton{grid-column:2;min-height:34px;font-size:11px}}
 `;document.head.append(prepCss);
-const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id="preKvkPrepButton";prepBtn.className="no-print";prepBtn.textContent="Training Prep";if(compareProvider)bar.append(prepBtn);else bar.insertBefore(prepBtn,button);
+const prepBtn=document.createElement("button");prepBtn.type="button";prepBtn.id="preKvkPrepButton";prepBtn.className="no-print";prepBtn.textContent="Training Prep";bar.insertBefore(prepBtn,button);
 const prepDialog=document.createElement("dialog");prepDialog.id="preKvkPrepDialog";prepDialog.className="no-print";prepDialog.setAttribute("aria-labelledby","preKvkPrepTitle");
 prepDialog.innerHTML='<div class="prep-head"><h2 id="preKvkPrepTitle">Pre-KvK Training Preparation</h2><button type="button" class="prep-close">Close</button><div class="prep-actions"><button type="button" id="prepExportPng">Export PNG</button></div></div><div class="prep-dates"><div class="prep-stage">KvK Registration (UTC)<strong id="prepRegistration">—</strong></div><div class="prep-stage">KvK Start (UTC)<strong id="prepKvkStart">—</strong></div><div class="prep-stage">Stage 3 · Troop Training (UTC)<strong id="prepStageStart">—</strong></div></div><div class="prep-controls"><label>Training Speed (%) <input id="prepTrainingSpeed" type="number" min="0" max="10000" step="1" value="100" inputmode="decimal"></label><button type="button" id="prepResetSpeed">Reset</button></div><table aria-label="Training start dates in UTC"><thead><tr><th>Troops</th><th>T5</th><th>T4</th><th>T4 → T5</th></tr></thead><tbody id="prepTrainingRows"></tbody></table>';
 document.body.append(prepDialog);
 function prepSelected(){return compareProvider?compareProvider():null}
-function syncPrepCompare(){if(!compareProvider)return;const item=prepSelected();prepBtn.disabled=!item||![item.reg,item.base,item.start].every(Number.isFinite);const panel=document.getElementById("preKvkPanel"),target=panel?.hidden?document.querySelector("#registrationPanel .heading"):bar;if(target&&prepBtn.parentElement!==target)target.append(prepBtn);bar.classList.toggle("prep-heading",prepBtn.parentElement===bar)}
+function syncPrepCompare(){if(!compareProvider)return;const item=prepSelected();prepBtn.disabled=!item||![item.reg,item.base,item.start].every(Number.isFinite);const panel=document.getElementById("preKvkPanel"),target=panel?.hidden?document.querySelector("#registrationPanel .heading"):bar;if(target){if(prepBtn.parentElement!==target)target.append(prepBtn);if(button.parentElement!==target)target.append(button);}bar.classList.toggle("prep-heading",prepBtn.parentElement===bar)}
 if(compareProvider){const card=prepDialog.querySelector("#prepKvkStart").parentElement;card.firstChild.textContent="KvK Start · Normal (UTC)";}
 const prepSpeed=prepDialog.querySelector("#prepTrainingSpeed"),prepRows=prepDialog.querySelector("#prepTrainingRows"),prepStage=prepDialog.querySelector("#prepStageStart");
 const prepStages=document.getElementById("preEventStages");
@@ -330,7 +338,6 @@ prepSpeed.addEventListener("input",renderPrep);prepSpeed.addEventListener("chang
 if(prepStages)new MutationObserver(()=>{if(prepDialog.open)renderPrep()}).observe(prepStages,{childList:true,subtree:true,attributes:true,attributeFilter:["title"]});
 prepDialog.addEventListener("click",ev=>{if(ev.target===prepDialog){const rect=prepDialog.getBoundingClientRect();if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom)prepDialog.close()}});
 
-if(compareProvider)return;
 const dialog=document.createElement("dialog");dialog.id="preKvkRulesDialog";dialog.className="no-print";dialog.setAttribute("aria-labelledby","preKvkRulesTitle");
 dialog.innerHTML='<div class="pre-rules-head"><h2 id="preKvkRulesTitle">Eve of the Crusade · Rules & Rewards</h2><button type="button" class="pre-rules-close">Close</button></div><div class="pre-rules-body"></div>';
 document.body.append(dialog);const body=dialog.querySelector(".pre-rules-body");
@@ -473,8 +480,9 @@ const rankDefs=[
  ["Universal Speedup","60m","9","BGBlue"]
 ];
 let d;
-if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
+{
  d=section("Rankings & Rewards",["Individual · The top 1,000 governors in the rankings earn rewards."]);
+ if(!marchStory){const source=e("p","Reference: March of the Legions. Ranking rewards and camp buffs may vary by KvK story.");source.className="training-source";d.append(source);}
  const grid=e("div");grid.className="training-milestones rank-milestones";
  for(const [rank,...quantities] of marchRankRewards){
   const card=e("article");card.className="training-milestone rank-milestone";card.dataset.rank=rank;
@@ -514,9 +522,6 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
  d.append(campGrid);
  const campCss=e("style");campCss.textContent="#preKvkRulesDialog .camp-rank-reward{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 0;min-height:56px} #preKvkRulesDialog .camp-buff-icon{display:block;flex:0 0 46px;width:46px;height:52px;object-fit:contain} #preKvkRulesDialog .camp-buff-label{font-size:15px;font-weight:700}";document.head.append(campCss);
  const rankCss=e("style");rankCss.textContent="#preKvkRulesDialog .rank-milestone[data-rank='1'] h4{color:#d9a13d} #preKvkRulesDialog .rank-milestone[data-rank='2'] h4{color:var(--ink)} #preKvkRulesDialog .rank-milestone[data-rank='3'] h4{color:#bd795d}";document.head.append(rankCss);
-}else{
- d=section("Rankings & rewards",["Rankings are cross-kingdom. The game files contain multiple individual, alliance, coalition and kingdom/camp reward variants. Rewards may be sent by in-game mail; exact rank-to-item quantities are not verified for these timeline modes."]);
-d.append(e("p","Legacy kingdom buff texts: All Damage +3% / +2% / +1%; Gathering Speed +5%; Training Speed +3%; Action Point Recovery +5%; Research Speed +2%; Building Speed +2%. These are stored variants, not a confirmed reward assignment for every story."));
 }
 
 const rewardTypography=e("style");rewardTypography.textContent="/* Reward typography only; preserve the original dialog and item layout. */\n#preKvkRulesDialog .reward-info b{font-size:15px;font-weight:700;line-height:1.35}\n#preKvkRulesDialog .reward-qty{font-size:13px;color:var(--ink,#e8eef8);opacity:.9}\n#preKvkRulesDialog .reward-rate{font-size:15px}\n#preKvkRulesDialog .reward-card-title strong{font-size:16px}\n#preKvkRulesDialog .reward-card-subtitle{font-size:13px}\n#preKvkRulesDialog .reward-pool-title{font-size:14px}\n#preKvkRulesDialog .reward-pool-count{font-size:12px}\n#preKvkRulesDialog .training-item-name{font-size:13px;font-weight:650;color:var(--ink,#e8eef8);line-height:1.3}\n#preKvkRulesDialog .training-item-qty{font-size:14px;font-weight:750;white-space:normal;overflow-wrap:anywhere;line-height:1.25}\n@media(max-width:420px){#preKvkRulesDialog .training-item-qty{font-size:13px}#preKvkRulesDialog .training-item-name{font-size:12px}#preKvkRulesDialog .reward-info b{font-size:14px}#preKvkRulesDialog .reward-rate{font-size:13px}}\n";document.head.append(rewardTypography);
