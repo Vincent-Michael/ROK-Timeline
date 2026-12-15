@@ -90,6 +90,8 @@ def main():
     for slug in STORIES:
         render_banner(root, slug)
     print(f"Verified original bytes and 2x lossless WebP exports for {len(STORIES)} timelines.")
+    from prepare_hd_icons import main as prepare_hd_icons
+    prepare_hd_icons(root)
 
 if __name__ == "__main__":
     main()
