@@ -141,6 +141,20 @@ async function testHomeNavigation(context){
    assert.deepEqual(clipping,[],theme+" full numbers at "+width+"px");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
   }
+  const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
+  assert.equal(await tierArt.count(),14,"Five rank titles, four testimony labels and five item references");
+  assert.equal(await page.locator("#individual .tier-title-art").count(),5);
+  assert.equal(await page.locator("#reward-items .tier-item-card").count(),5);
+  const loadedArt=await tierArt.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0}catch{return false}})));
+  assert(loadedArt.every(Boolean),"All KvK Rewards icons must decode");
+  for(const [rank,number] of [["Frontline Warrior",3277],["Hardened Veteran",3278],["Unrivaled General",3279],["Immaculate Vanquisher",3280],["Eternal Conqueror",3281]]){
+    const row=page.locator("#individual tbody tr").filter({hasText:rank});
+    assert.equal(await row.locator("img").getAttribute("src"),"./assets/img_icon_item_"+number+".webp");
+  }
+  for(const width of [320,390,1050,1280,1600,1920]){
+   await page.setViewportSize({width,height:900});
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Reward icons fit "+width+"px");
+  }
   await categories.first().click();
   assert.equal(await categories.first().getAttribute("aria-current"),"page");
   assert.equal(new URL(page.url()).hash,"#lost-kingdom-tier");
