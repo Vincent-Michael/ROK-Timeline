@@ -107,8 +107,8 @@ async function testHomeNavigation(context){
   assert.equal(await page.locator("#camp-4 tbody tr").count(),7);
   assert.equal(await page.locator("#camp-6 tbody tr").count(),7);
   assert.equal(await page.locator("#individual tbody tr").count(),6);
-  assert.equal(await page.locator("#camp-4 tbody tr").first().locator("td").last().textContent(),"100,000,000,000");
-  assert.equal(await page.locator("#camp-6 tbody tr").first().locator("td").last().textContent(),"150,000,000,000");
+  assert.equal(await page.locator("#camp-4 tbody tr").first().locator("td").last().evaluate(td=>[...td.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()),"100,000,000,000");
+  assert.equal(await page.locator("#camp-6 tbody tr").first().locator("td").last().evaluate(td=>[...td.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join("").trim()),"150,000,000,000");
   for(const width of [320,390,1440,1920]){
    await page.setViewportSize({width,height:900});
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards page fits "+width+"px");
@@ -127,6 +127,19 @@ async function testHomeNavigation(context){
     assert.equal(await page.locator("#lost-kingdom-tier #"+id).isVisible(),true,id+" visible in combined category");
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards category fits "+width+"px");
+  }
+  for(const width of [320,350,390,700,761,900,1050,1051,1280,1440,1599,1600,1920]){
+   await page.setViewportSize({width,height:900});
+   const clipping=await page.locator("#lost-kingdom-tier td[data-number]").evaluateAll(cells=>cells.flatMap(cell=>{
+    const rect=cell.getBoundingClientRect();
+    const text=[...cell.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+    if(!text)return ["Missing number"];
+    const range=document.createRange();range.selectNodeContents(text);
+    const lines=[...range.getClientRects()];
+    return lines.length!==1||lines.some(r=>r.left<rect.left-1||r.right>rect.right+1||r.top<rect.top-1||r.bottom>rect.bottom+1)?[text.textContent+" clipped at "+document.documentElement.clientWidth+"px"]:[];
+   }));
+   assert.deepEqual(clipping,[],theme+" full numbers at "+width+"px");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
   }
   await categories.first().click();
   assert.equal(await categories.first().getAttribute("aria-current"),"page");
