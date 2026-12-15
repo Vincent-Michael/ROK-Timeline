@@ -345,7 +345,7 @@ const rewardIconSets={"7031":[["149","BGPurple"],["147","BGPurple"],["151","BGPu
 function sprite(key,role){const i=rewardSprites.indexOf(key);if(i<0)throw Error("Unknown reward sprite "+key);const n=e("span");n.className="reward-sprite "+role;n.style.backgroundPosition=((i%8)*100/7)+"% "+(Math.floor(i/8)*25)+"%";return n}
 function rewardIcon(pic,bg){const n=e("span");n.className="reward-icon";n.setAttribute("aria-hidden","true");n.append(sprite(bg,"rarity"),sprite(pic,"item"));return n}
 function rewardHeading(tag,title,pic,bg){const n=e(tag);n.className="reward-heading";n.append(rewardIcon(pic,bg),e("span",title));return n}
-function rewardList(parent,rows,id){const icons=rewardIconSets[id];if(!icons||icons.length!==rows.length)throw Error("Reward mapping mismatch "+id);const sum=rows.reduce((n,r)=>n+r[r.length-1],0),list=e("div");list.className="reward-list";list.setAttribute("role","list");rows.forEach((r,i)=>{const row=e("div"),info=e("div"),qty=e("span","Quantity: ×"+(r.length===3?r[1]:1)),pct=e("span",rate(r[r.length-1],sum));row.className="reward-row";row.setAttribute("role","listitem");info.className="reward-info";qty.className="reward-qty";pct.className="reward-rate";pct.setAttribute("aria-label","Drop rate "+pct.textContent);info.append(e("b",r[0]),qty);row.append(addIngameRewardLabels(rewardIcon(...icons[i]),"",r.length===3?r[1]:1),info,pct);list.append(row)});parent.append(list)}
+function rewardList(parent,rows,id){const icons=rewardIconSets[id];if(!icons||icons.length!==rows.length)throw Error("Reward mapping mismatch "+id);const sum=rows.reduce((n,r)=>n+r[r.length-1],0),list=e("div");list.className="reward-list";list.setAttribute("role","list");rows.forEach((r,i)=>{const row=e("div"),info=e("div"),qty=e("span","Quantity: ×"+(r.length===3?r[1]:1)),pct=e("span",rate(r[r.length-1],sum));row.className="reward-row";row.setAttribute("role","listitem");info.className="reward-info";qty.className="reward-qty";pct.className="reward-rate";pct.setAttribute("aria-label","Drop rate "+pct.textContent);info.append(e("b",r[0]));row.setAttribute("aria-label",r[0]+" · "+qty.textContent+" · Drop rate "+pct.textContent);row.append(addIngameRewardLabels(rewardIcon(...icons[i]),"",r.length===3?r[1]:1),info,pct);list.append(row)});parent.append(list)}
 
 const a=section("1. Marauders · The Lost Secret",["Defeat Marauders to obtain Worn Leather Satchels. Satchels have a chance to contain Scraps of Parchment.","Exchange seven different scraps for one Kingdom Supply Chest and 7,000 individual crusade points. This also earns "+(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)?"kingdom":"kingdom/camp")+" crusade points. Unused event items expire at the end of the stage.","Parchment trading is 1:1, without cooldown. Identical scraps cannot be exchanged. The localization includes both alliance-only and kingdom-wide trading variants."]);
 function rewardCardHeader(tag,title,subtitle,pic,bg,expandable=false){const n=e(tag),label=e("div"),sub=e("span",subtitle);n.className="reward-card-header";label.className="reward-card-title";sub.className="reward-card-subtitle";label.append(e("strong",title),sub);n.append(rewardIcon(pic,bg),label);if(expandable){const arrow=e("span");arrow.className="reward-chevron";arrow.setAttribute("aria-hidden","true");n.append(arrow)}return n}
@@ -405,7 +405,7 @@ for(const [points,rewards] of trainingMilestones){
  for(const [key,qty] of rewards){
   const [name,value,pic,bg]=trainingItems[key],item=e("div");item.className="training-item";item.setAttribute("role","listitem");item.dataset.item=key;item.dataset.quantity=String(qty);
   item.title=(value?value+" ":"")+name+" ×"+qty;
-  const label=e("span",qty+" x "+name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
+  const label=e("span",name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
   item.append(addIngameRewardLabels(trainingRewardIcon(pic,bg),value,qty),quantity,label);items.append(item);
  }
  card.append(items);milestoneGrid.append(card);
@@ -440,7 +440,7 @@ for(const [points,rewards] of encampmentMilestones){
     let icon;
     if(pic==="29"){icon=e("span");icon.className="reward-icon";icon.setAttribute("aria-hidden","true");const img=e("img");img.className="training-original";img.alt="";img.width=48;img.height=48;img.src=teleportArtwork;icon.append(sprite(bg,"rarity"),img);}
     else icon=trainingRewardIcon(pic,bg);
-    const label=e("span",qty+" x "+name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
+    const label=e("span",name),quantity=e("span",value||"");quantity.hidden=!value;label.className="training-item-name";quantity.className="training-item-qty";
     item.append(addIngameRewardLabels(icon,value,qty),quantity,label);items.append(item);
   }
   card.append(items);encampmentGrid.append(card);
@@ -485,7 +485,7 @@ if(/(?:^|\/)march-of-the-legions\.html$/.test(location.pathname)){
    const [name,value,pic,bg]=rankDefs[i],item=e("div");item.className="training-item";item.setAttribute("role","listitem");
    item.title=(value?value+" ":"")+name+" ×"+qty;
    const icon=trainingRewardIcon(pic,bg);
-   const denomination=e("span",value),label=e("span",qty+" x "+name);denomination.className="training-item-qty";denomination.hidden=!value;label.className="training-item-name";
+   const denomination=e("span",value),label=e("span",name);denomination.className="training-item-qty";denomination.hidden=!value;label.className="training-item-name";
    item.append(addIngameRewardLabels(icon,value,qty),denomination,label);items.append(item);
   });
   card.append(items);grid.append(card);
