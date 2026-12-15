@@ -142,9 +142,9 @@ async function testHomeNavigation(context){
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
   }
   const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
-  assert.equal(await tierArt.count(),14,"Five rank titles, four testimony labels and five item references");
+  assert.equal(await tierArt.count(),9,"Five rank titles and four testimony labels");
   assert.equal(await page.locator("#individual .tier-title-art").count(),5);
-  assert.equal(await page.locator("#reward-items .tier-item-card").count(),5);
+  assert.equal(await page.locator("#reward-items").count(),0);
   const loadedArt=await tierArt.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0}catch{return false}})));
   assert(loadedArt.every(Boolean),"All KvK Rewards icons must decode");
   for(const [rank,number] of [["Frontline Warrior",3277],["Hardened Veteran",3278],["Unrivaled General",3279],["Immaculate Vanquisher",3280],["Eternal Conqueror",3281]]){
