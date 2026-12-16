@@ -231,6 +231,8 @@ async function testHomeNavigation(context){
   }
   const creditsIcons=page.locator('#honor-coalition img[src$="img_icon_item_90.webp"]');
   assert.equal(await creditsIcons.count(),8,"All Alliance Credits icons present");
+  assert.equal(await page.locator('#honor-coalition .slot.blue img[src$="img_icon_item_90.webp"]').count(),8,"Alliance Credits use blue in-game rarity");
+  assert((await creditsIcons.evaluateAll(imgs=>imgs.map(img=>img.closest(".slot").querySelector(".rarity").style.backgroundPosition))).every(pos=>Math.abs(parseFloat(pos)-57.142857142857146)<0.001&&pos.endsWith("50%")),"Alliance Credits use blue rarity artwork");
   assert((await creditsIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Alliance Credits icons decode");
   assert.equal(await page.locator("#honor-individual").isVisible(),false);
   await page.locator('[data-honor-tab="camp"]').click();
