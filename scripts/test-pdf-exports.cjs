@@ -321,6 +321,8 @@ async function testHomeNavigation(context){
       assert.equal(await testimony.count(),1,"One standalone Autarch Testimony");
       assert.equal(await testimony.locator(".rarity").count(),0,"No Testimony rarity background");
       assert.equal(await testimony.locator(".qty").textContent(),"1","Testimony count retained");
+      const countPosition=await testimony.evaluate(el=>{const b=el.getBoundingClientRect(),q=el.querySelector(".qty").getBoundingClientRect();return {right:(b.right-q.right)/b.width,bottom:(b.bottom-q.bottom)/b.height};});
+      assert(Math.abs(countPosition.right-0.22)<0.02&&Math.abs(countPosition.bottom-0.09)<0.02,"Testimony count anchored to the front card, not the transparent canvas edge");
       const testimonyStyle=await testimony.evaluate(el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect(),a=el.querySelector("img").getBoundingClientRect(),q=el.querySelector(".qty").getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height,bg:s.backgroundColor,shadow:s.boxShadow,frame:getComputedStyle(el,"::after").content,qtyFits:q.left>=b.left&&q.right<=b.right+1&&q.top>=b.top&&q.bottom<=b.bottom+1};});
       assert(testimonyStyle.w===passSize&&testimonyStyle.h===passSize&&testimonyStyle.aw===passSize&&testimonyStyle.ah===passSize&&testimonyStyle.bg==="rgba(0, 0, 0, 0)"&&testimonyStyle.shadow==="none"&&testimonyStyle.frame==="none"&&testimonyStyle.qtyFits,"Testimony matches standalone pass artwork with visible count");
      }
