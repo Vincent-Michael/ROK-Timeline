@@ -283,8 +283,8 @@ async function testHomeNavigation(context){
   assert.deepEqual(await page.locator("#honor-camp .camp-rank-variant>span").allTextContents(),["Rank 4","Rank 4–6"]);
   assert.deepEqual(await page.locator("#honor-camp .camp-rank-variant small").allTextContents(),["4 Camp","6 Camp"]);
   assert.deepEqual(await page.locator("#honor-camp .settlement-rank").last().locator(".qty").allTextContents(),["1","1","4","4","4"],"Same bottom-rank rewards in four- and six-camp KvK");
-  assert.equal(await page.locator("#occupation-rewards .settlement-camp-coverage>span").count(),2);
-  assert.equal(await page.locator("#honor-rewards .settlement-camp-coverage>span").count(),2);
+  assert.equal(await page.locator("#occupation-rewards .settlement-camp-coverage").count(),0,"Story labels removed");
+  assert.equal(await page.locator("#honor-rewards .settlement-camp-coverage").count(),0,"Story labels removed");
   for(const width of [320,390,768,1151,1440,1920]){
    await page.setViewportSize({width,height:900});
    for(const tab of ["individual","coalition","camp"]){
