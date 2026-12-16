@@ -170,6 +170,18 @@ async function testHomeNavigation(context){
    const [first,second]=await Promise.all([page.locator("#camp-4").boundingBox(),page.locator("#camp-6").boundingBox()]);
    assert(second.y>=first.y+first.height-1,"Camp tables stacked with full width");
   }
+  const ratingIcons=page.locator("#lost-kingdom-rank .kingdom-rating-art");
+  assert.equal(await ratingIcons.count(),49,"A starting rank plus both camp table desktop and mobile labels");
+  const ratingMap={"A":3,"A+":4,"S":2,"S+":1};
+  const ratingData=await ratingIcons.evaluateAll(imgs=>imgs.map(img=>({rank:img.parentElement.dataset.rating,src:img.getAttribute("src")})));
+  assert(ratingData.every(x=>x.src==="./assets/img_KVKRatingIcon"+ratingMap[x.rank]+".webp"),"Original rating icon mapping");
+  assert((await ratingIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}catch{return false}})))).every(Boolean),"All rating icons decode");
+  for(const width of [390,1440]){
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.locator("#lost-kingdom-rank .kingdom-rating-header:visible").count(),width>1150?6:0);
+   assert.equal(await page.locator("#lost-kingdom-rank .kingdom-rating-mobile:visible").count(),width<=1150?42:0);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rating icons fit viewport");
+  }
   const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
   assert.equal(await tierArt.count(),5,"Five rank title icons remain");
   assert.equal(await page.locator('#lost-kingdom-tier img[src$="img_icon_item_2406.webp"]').count(),0,"No Autarch Testimony icons in tier tables");
