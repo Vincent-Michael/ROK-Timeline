@@ -171,6 +171,8 @@ async function testHomeNavigation(context){
    assert(second.y>=first.y+first.height-1,"Camp tables stacked with full width");
   }
   const ratingIcons=page.locator("#lost-kingdom-rank .kingdom-rating-art");
+  assert.equal(await page.locator(".kingdom-rating-start").textContent(),"","Starting rank uses icon only");
+  assert.equal(await page.locator(".kingdom-rating-start img").getAttribute("alt"),"Rank A","Accessible starting rank");
   assert.equal(await ratingIcons.count(),49,"A starting rank plus both camp table desktop and mobile labels");
   const ratingMap={"A":3,"A+":4,"S":2,"S+":1};
   const ratingData=await ratingIcons.evaluateAll(imgs=>imgs.map(img=>({rank:img.parentElement.dataset.rating,src:img.getAttribute("src")})));
