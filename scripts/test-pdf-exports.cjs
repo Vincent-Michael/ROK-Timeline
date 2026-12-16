@@ -216,7 +216,19 @@ async function testHomeNavigation(context){
   assert((await resourceIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Resource chest icons decode");
   await page.locator('[data-honor-tab="coalition"]').click();
   assert.equal(await page.locator("#honor-coalition").isVisible(),true);
-  assert.equal(await page.locator("#honor-coalition .settlement-rank").count(),8);
+  assert.equal(await page.locator("#honor-coalition .settlement-rank").count(),5,"One header per coalition rank");
+  assert.equal(await page.locator("#honor-coalition .coalition-role").count(),8,"All role groups retained");
+  assert.equal(await page.locator("#honor-coalition .settlement-item").count(),40,"All coalition rewards retained");
+  assert.deepEqual(await page.locator("#honor-coalition .coalition-rank .settlement-ribbon").allTextContents(),["Rank 1","Rank 2","Rank 3","Rank 4–10","Rank 11–20"]);
+  for(const width of [390,1440,1920]){
+   await page.setViewportSize({width,height:900});
+   const first=page.locator("#honor-coalition .coalition-rank").first();
+   assert.deepEqual(await first.locator(".coalition-role-heading").allTextContents(),["R4–R5","R1–R3"]);
+   const [left,right]=await Promise.all([first.locator(".coalition-role").nth(0).boundingBox(),first.locator(".coalition-role").nth(1).boundingBox()]);
+   if(width>=1440){assert(Math.abs(left.y-right.y)<1&&left.x+left.width<=right.x+1,"Coalition roles side by side");}
+   else{assert(left.y+left.height<=right.y+1,"Coalition roles stacked on mobile");}
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Coalition comparison fits viewport");
+  }
   const creditsIcons=page.locator('#honor-coalition img[src$="img_icon_item_90.webp"]');
   assert.equal(await creditsIcons.count(),8,"All Alliance Credits icons present");
   assert((await creditsIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Alliance Credits icons decode");
