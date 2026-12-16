@@ -130,7 +130,7 @@ async function testHomeNavigation(context){
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards page fits "+width+"px");
   }
   const categories=page.locator(".rewards-categories a");
-  assert.equal(await categories.count(),1);
+  assert.equal(await categories.count(),3);
   assert.equal(await categories.first().textContent(),"Lost Kingdom Tier");
   assert.equal(await page.locator("#lost-kingdom-tier").isVisible(),true);
   assert.equal(await page.locator(".reward-view:visible").count(),1);
@@ -194,6 +194,33 @@ async function testHomeNavigation(context){
   assert.equal(await categories.first().getAttribute("aria-current"),"page");
   await page.locator("#theme").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"),theme==="dark"?"light":"dark");
+  await page.locator('.rewards-categories a[href="#occupation-rewards"]').click();
+  assert.equal(await page.locator("#occupation-rewards").isVisible(),true);
+  assert.equal(await page.locator("#occupation-rewards .settlement-rank").count(),7);
+  assert.equal(await page.locator(".reward-view:visible").count(),1);
+  await page.locator('.rewards-categories a[href="#honor-rewards"]').click();
+  assert.equal(await page.locator("#honor-rewards").isVisible(),true);
+  assert.equal(await page.locator("#honor-individual .settlement-rank").count(),9);
+  await page.locator('[data-honor-tab="coalition"]').click();
+  assert.equal(await page.locator("#honor-coalition").isVisible(),true);
+  assert.equal(await page.locator("#honor-coalition .settlement-rank").count(),8);
+  assert.equal(await page.locator("#honor-individual").isVisible(),false);
+  await page.locator('[data-honor-tab="camp"]').click();
+  assert.equal(await page.locator("#honor-camp").isVisible(),true);
+  assert.equal(await page.locator("#honor-camp .settlement-rank").count(),4);
+  for(const width of [320,390,768,1151,1440,1920]){
+   await page.setViewportSize({width,height:900});
+   for(const tab of ["individual","coalition","camp"]){
+    await page.locator('[data-honor-tab="'+tab+'"]').click();
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Honor rewards fit "+tab+" "+width+"px");
+   }
+   await page.locator('.rewards-categories a[href="#occupation-rewards"]').click();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Occupation rewards fit "+width+"px");
+   await page.locator('.rewards-categories a[href="#honor-rewards"]').click();
+  }
+  await page.reload({waitUntil:"domcontentloaded"});
+  assert.equal(await page.locator("#honor-rewards").isVisible(),true);
+  assert.equal(await page.locator("#honor-individual").isVisible(),true);
   console.log("PASS KvK Rewards page",theme);
   await page.close();
  }
