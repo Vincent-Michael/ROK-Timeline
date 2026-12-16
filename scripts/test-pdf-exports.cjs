@@ -247,7 +247,7 @@ async function testHomeNavigation(context){
 
   assert((await formationIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Formation chest icons decode");
   assert((await occupationPasses.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Occupation pass icons decode");
-  assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector(".qty").textContent)),["30","30","25","20","15","10","5"],"Pass recruitments match game data");
+  assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("button").dataset.recruitments)),["30","30","25","20","15","10","5"],"Pass recruitments remain available in tooltip data");
   assert.equal(await page.locator(".reward-view:visible").count(),1);
   await page.locator('.rewards-categories a[href="#honor-rewards"]').click();
   assert.equal(await page.locator("#honor-rewards").isVisible(),true);
@@ -298,19 +298,26 @@ async function testHomeNavigation(context){
   const scoped=reference.replace(/(^|})([^{}]+)\{/g,(m,sep,sel)=>sep+sel.split(",").map(s=>".settlement-view "+s.trim()).join(",")+"{");
   assert(rewardsSource.includes(scoped),"Reuse Pre-KvK slot CSS verbatim");
   assert.equal(await page.locator(".settlement-item.reward").count(),151,"All original rewards retained");
-  assert.equal(await page.locator(".settlement-item.reward .slot .qty").count(),151,"All quantities retained");
+  assert.equal(await page.locator(".settlement-item.reward .slot:not(.pass-slot) .qty").count(),144,"All regular item counts retained");
+  assert.equal(await page.locator(".pass-slot .qty,.pass-slot .rarity").count(),0,"Passes have no count or rarity background");
   for(const category of ["occupation-rewards","honor-rewards"]){
    await page.locator('.rewards-categories a[href="#'+category+'"]').click();
    for(const width of [320,390,760,761,1440]){
     await page.setViewportSize({width,height:900});
     for(const tab of category==="honor-rewards"?["individual","coalition","camp"]:[null]){
      if(tab)await page.locator('[data-honor-tab="'+tab+'"]').click();
-     const icons=await page.locator('#'+category+' .slot:visible').evaluateAll(nodes=>nodes.map(el=>{
+     const icons=await page.locator('#'+category+' .slot:not(.pass-slot):visible').evaluateAll(nodes=>nodes.map(el=>{
       const s=getComputedStyle(el),b=el.getBoundingClientRect(),frame=getComputedStyle(el,"::after"),art=el.querySelector(".art"),q=el.querySelector(".qty"),a=art.getBoundingClientRect(),qr=q.getBoundingClientRect();
       return {w:b.width,h:b.height,radius:s.borderRadius,frame:frame.borderTopWidth,art:!!art,qty:q.textContent,artFits:a.left>=b.left&&a.right<=b.right+1&&a.top>=b.top&&a.bottom<=b.bottom+1,qtyFits:qr.left>=b.left&&qr.right<=b.right+1&&qr.bottom<=b.bottom+1};
      }));
      const size=width<=760?50:56;
      assert(icons.length>0&&icons.every(i=>i.w===size&&i.h===size&&i.radius==="8px"&&i.frame==="3px"&&i.art&&i.qty&&i.artFits&&i.qtyFits),"Pre-KvK slots and counts fit "+category+" "+width+"px");
+     if(category==="occupation-rewards"){
+      const passes=await page.locator(".pass-slot:visible").evaluateAll(nodes=>nodes.map(el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect(),a=el.querySelector("img").getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height,bg:s.backgroundColor,shadow:s.boxShadow,frame:getComputedStyle(el,"::after").content};}));
+      const passSize=width<=760?68:76;
+      assert.equal(passes.length,7);
+      assert(passes.every(p=>p.w===passSize&&p.h===passSize&&p.aw===passSize&&p.ah===passSize&&p.bg==="rgba(0, 0, 0, 0)"&&p.shadow==="none"&&p.frame==="none"),"Pass artwork without frame, count or background");
+     }
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Reward layout fits viewport");
     }
    }
