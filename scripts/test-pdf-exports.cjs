@@ -306,7 +306,7 @@ async function testHomeNavigation(context){
     await page.setViewportSize({width,height:900});
     for(const tab of category==="honor-rewards"?["individual","coalition","camp"]:[null]){
      if(tab)await page.locator('[data-honor-tab="'+tab+'"]').click();
-     const icons=await page.locator('#'+category+' .slot:not(.pass-slot):visible').evaluateAll(nodes=>nodes.map(el=>{
+     const icons=await page.locator('#'+category+' .slot:not(.pass-slot):not(.testimony-slot):visible').evaluateAll(nodes=>nodes.map(el=>{
       const s=getComputedStyle(el),b=el.getBoundingClientRect(),frame=getComputedStyle(el,"::after"),art=el.querySelector(".art"),q=el.querySelector(".qty"),a=art.getBoundingClientRect(),qr=q.getBoundingClientRect();
       return {w:b.width,h:b.height,radius:s.borderRadius,frame:frame.borderTopWidth,art:!!art,qty:q.textContent,artFits:a.left>=b.left&&a.right<=b.right+1&&a.top>=b.top&&a.bottom<=b.bottom+1,qtyFits:qr.left>=b.left&&qr.right<=b.right+1&&qr.bottom<=b.bottom+1};
      }));
@@ -317,6 +317,12 @@ async function testHomeNavigation(context){
       const passSize=width<=760?68:76;
       assert.equal(passes.length,7);
       assert(passes.every(p=>p.w===passSize&&p.h===passSize&&p.aw===passSize&&p.ah===passSize&&p.bg==="rgba(0, 0, 0, 0)"&&p.shadow==="none"&&p.frame==="none"),"Pass artwork without frame, count or background");
+      const testimony=page.locator("#occupation-rewards .testimony-slot");
+      assert.equal(await testimony.count(),1,"One standalone Autarch Testimony");
+      assert.equal(await testimony.locator(".rarity").count(),0,"No Testimony rarity background");
+      assert.equal(await testimony.locator(".qty").textContent(),"1","Testimony count retained");
+      const testimonyStyle=await testimony.evaluate(el=>{const s=getComputedStyle(el),b=el.getBoundingClientRect(),a=el.querySelector("img").getBoundingClientRect(),q=el.querySelector(".qty").getBoundingClientRect();return {w:b.width,h:b.height,aw:a.width,ah:a.height,bg:s.backgroundColor,shadow:s.boxShadow,frame:getComputedStyle(el,"::after").content,qtyFits:q.left>=b.left&&q.right<=b.right+1&&q.top>=b.top&&q.bottom<=b.bottom+1};});
+      assert(testimonyStyle.w===passSize&&testimonyStyle.h===passSize&&testimonyStyle.aw===passSize&&testimonyStyle.ah===passSize&&testimonyStyle.bg==="rgba(0, 0, 0, 0)"&&testimonyStyle.shadow==="none"&&testimonyStyle.frame==="none"&&testimonyStyle.qtyFits,"Testimony matches standalone pass artwork with visible count");
      }
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Reward layout fits viewport");
     }
