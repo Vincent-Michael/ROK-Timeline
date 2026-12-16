@@ -201,11 +201,12 @@ async function testHomeNavigation(context){
   assert.equal(await occupationPasses.count(),7,"All occupation pass icons present");
   const formationIcons=page.locator('#occupation-rewards img[src$="img_icon_item_2526.webp"]');
   assert.equal(await formationIcons.count(),7,"All formation chest icons present");
-  assert.equal(await page.locator('#occupation-rewards .item-icon img[src$="img_icon_item_2526.webp"]').count(),7,"Original formation chest artwork without artificial frames");
+  assert.equal(await page.locator('#occupation-rewards .slot.gold img[src$="img_icon_item_2526.webp"]').count(),3,"Legendary chest slots");
+  assert.equal(await page.locator('#occupation-rewards .slot.purple img[src$="img_icon_item_2526.webp"]').count(),4,"Epic chest slots");
 
   assert((await formationIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Formation chest icons decode");
   assert((await occupationPasses.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Occupation pass icons decode");
-  assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector("strong").textContent)),["×30","×30","×25","×20","×15","×10","×5"],"Pass recruitments match game data");
+  assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector(".qty").textContent)),["30","30","25","20","15","10","5"],"Pass recruitments match game data");
   assert.equal(await page.locator(".reward-view:visible").count(),1);
   await page.locator('.rewards-categories a[href="#honor-rewards"]').click();
   assert.equal(await page.locator("#honor-rewards").isVisible(),true);
@@ -236,17 +237,27 @@ async function testHomeNavigation(context){
   await page.reload({waitUntil:"domcontentloaded"});
   assert.equal(await page.locator("#honor-rewards").isVisible(),true);
   assert.equal(await page.locator("#honor-individual").isVisible(),true);
+  // Match the exact Pre-KvK item-slot styling, including responsive sizing.
+  const source=await fs.readFile(path.join(root,"war-of-conquest.html"),"utf8");
+  const reference=source.match(/\.reward-list\{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap\}[\s\S]*?\.reward-name\{[^}]+\}/)[0];
+  const scoped=reference.replace(/(^|})([^{}]+)\{/g,(m,sep,sel)=>sep+sel.split(",").map(s=>".settlement-view "+s.trim()).join(",")+"{");
+  assert(rewardsSource.includes(scoped),"Reuse Pre-KvK slot CSS verbatim");
+  assert.equal(await page.locator(".settlement-item.reward").count(),151,"All original rewards retained");
+  assert.equal(await page.locator(".settlement-item.reward .slot .qty").count(),151,"All quantities retained");
   for(const category of ["occupation-rewards","honor-rewards"]){
    await page.locator('.rewards-categories a[href="#'+category+'"]').click();
-   for(const width of [320,390,1440]){
+   for(const width of [320,390,760,761,1440]){
     await page.setViewportSize({width,height:900});
-    const icons=await page.locator('#'+category+' .settlement-icon.item-icon:visible').evaluateAll(nodes=>nodes.map(el=>{
-     const s=getComputedStyle(el),b=el.getBoundingClientRect(),img=el.querySelector("img"),a=getComputedStyle(img);
-     return {w:b.width,h:b.height,bg:s.backgroundColor,border:s.borderTopWidth,fit:a.objectFit,filter:a.filter};
-    }));
-    assert(icons.length>0,"Item artwork present "+category);
-    assert(icons.every(i=>i.w===44&&i.h===44&&i.bg==="rgba(0, 0, 0, 0)"&&i.border==="0px"&&i.fit==="contain"&&i.filter==="none"),"Original artwork size and transparent background "+category+" "+width+"px");
-    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Icon layout fits viewport");
+    for(const tab of category==="honor-rewards"?["individual","coalition","camp"]:[null]){
+     if(tab)await page.locator('[data-honor-tab="'+tab+'"]').click();
+     const icons=await page.locator('#'+category+' .slot:visible').evaluateAll(nodes=>nodes.map(el=>{
+      const s=getComputedStyle(el),b=el.getBoundingClientRect(),frame=getComputedStyle(el,"::after"),art=el.querySelector(".art"),q=el.querySelector(".qty"),a=art.getBoundingClientRect(),qr=q.getBoundingClientRect();
+      return {w:b.width,h:b.height,radius:s.borderRadius,frame:frame.borderTopWidth,art:!!art,qty:q.textContent,artFits:a.left>=b.left&&a.right<=b.right+1&&a.top>=b.top&&a.bottom<=b.bottom+1,qtyFits:qr.left>=b.left&&qr.right<=b.right+1&&qr.bottom<=b.bottom+1};
+     }));
+     const size=width<=760?50:56;
+     assert(icons.length>0&&icons.every(i=>i.w===size&&i.h===size&&i.radius==="8px"&&i.frame==="3px"&&i.art&&i.qty&&i.artFits&&i.qtyFits),"Pre-KvK slots and counts fit "+category+" "+width+"px");
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Reward layout fits viewport");
+    }
    }
   }
   console.log("PASS KvK Rewards page",theme);
