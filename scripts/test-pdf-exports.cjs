@@ -199,6 +199,11 @@ async function testHomeNavigation(context){
   assert.equal(await page.locator("#occupation-rewards .settlement-rank").count(),7);
   const occupationPasses=page.locator('#occupation-rewards img[src$="img_icon_item_2468.webp"],#occupation-rewards img[src$="img_icon_item_2469.webp"]');
   assert.equal(await occupationPasses.count(),7,"All occupation pass icons present");
+  const formationIcons=page.locator('#occupation-rewards img[src$="img_icon_item_2526.webp"]');
+  assert.equal(await formationIcons.count(),7,"All formation chest icons present");
+  assert.equal(await page.locator('#occupation-rewards .settlement-icon.gold img[src$="img_icon_item_2526.webp"]').count(),3,"Legendary chest frames");
+  assert.equal(await page.locator('#occupation-rewards .settlement-icon.purple img[src$="img_icon_item_2526.webp"]').count(),4,"Epic chest frames");
+  assert((await formationIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Formation chest icons decode");
   assert((await occupationPasses.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Occupation pass icons decode");
   assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector("strong").textContent)),["×30","×30","×25","×20","×15","×10","×5"],"Pass recruitments match game data");
   assert.equal(await page.locator(".reward-view:visible").count(),1);
@@ -211,6 +216,9 @@ async function testHomeNavigation(context){
   await page.locator('[data-honor-tab="coalition"]').click();
   assert.equal(await page.locator("#honor-coalition").isVisible(),true);
   assert.equal(await page.locator("#honor-coalition .settlement-rank").count(),8);
+  const creditsIcons=page.locator('#honor-coalition img[src$="img_icon_item_90.webp"]');
+  assert.equal(await creditsIcons.count(),8,"All Alliance Credits icons present");
+  assert((await creditsIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Alliance Credits icons decode");
   assert.equal(await page.locator("#honor-individual").isVisible(),false);
   await page.locator('[data-honor-tab="camp"]').click();
   assert.equal(await page.locator("#honor-camp").isVisible(),true);
