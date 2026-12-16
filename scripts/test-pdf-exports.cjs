@@ -201,8 +201,8 @@ async function testHomeNavigation(context){
   assert.equal(await occupationPasses.count(),7,"All occupation pass icons present");
   const formationIcons=page.locator('#occupation-rewards img[src$="img_icon_item_2526.webp"]');
   assert.equal(await formationIcons.count(),7,"All formation chest icons present");
-  assert.equal(await page.locator('#occupation-rewards .settlement-icon.gold img[src$="img_icon_item_2526.webp"]').count(),3,"Legendary chest frames");
-  assert.equal(await page.locator('#occupation-rewards .settlement-icon.purple img[src$="img_icon_item_2526.webp"]').count(),4,"Epic chest frames");
+  assert.equal(await page.locator('#occupation-rewards .item-icon img[src$="img_icon_item_2526.webp"]').count(),7,"Original formation chest artwork without artificial frames");
+
   assert((await formationIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Formation chest icons decode");
   assert((await occupationPasses.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Occupation pass icons decode");
   assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector("strong").textContent)),["×30","×30","×25","×20","×15","×10","×5"],"Pass recruitments match game data");
@@ -236,6 +236,19 @@ async function testHomeNavigation(context){
   await page.reload({waitUntil:"domcontentloaded"});
   assert.equal(await page.locator("#honor-rewards").isVisible(),true);
   assert.equal(await page.locator("#honor-individual").isVisible(),true);
+  for(const category of ["occupation-rewards","honor-rewards"]){
+   await page.locator('.rewards-categories a[href="#'+category+'"]').click();
+   for(const width of [320,390,1440]){
+    await page.setViewportSize({width,height:900});
+    const icons=await page.locator('#'+category+' .settlement-icon.item-icon:visible').evaluateAll(nodes=>nodes.map(el=>{
+     const s=getComputedStyle(el),b=el.getBoundingClientRect(),img=el.querySelector("img"),a=getComputedStyle(img);
+     return {w:b.width,h:b.height,bg:s.backgroundColor,border:s.borderTopWidth,fit:a.objectFit,filter:a.filter};
+    }));
+    assert(icons.length>0,"Item artwork present "+category);
+    assert(icons.every(i=>i.w===44&&i.h===44&&i.bg==="rgba(0, 0, 0, 0)"&&i.border==="0px"&&i.fit==="contain"&&i.filter==="none"),"Original artwork size and transparent background "+category+" "+width+"px");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Icon layout fits viewport");
+   }
+  }
   console.log("PASS KvK Rewards page",theme);
   await page.close();
  }
