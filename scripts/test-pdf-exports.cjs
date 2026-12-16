@@ -171,7 +171,9 @@ async function testHomeNavigation(context){
    assert(second.y>=first.y+first.height-1,"Camp tables stacked with full width");
   }
   const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
-  assert.equal(await tierArt.count(),9,"Five rank titles and four testimony labels");
+  assert.equal(await tierArt.count(),5,"Five rank title icons remain");
+  assert.equal(await page.locator('#lost-kingdom-tier img[src$="img_icon_item_2406.webp"]').count(),0,"No Autarch Testimony icons in tier tables");
+  assert.equal(await page.locator('#occupation-rewards .testimony-slot img[src$="img_icon_item_2406.webp"]').count(),1,"Occupation Reward testimony icon retained");
   assert.equal(await page.locator("#individual .tier-title-art").count(),5);
   assert.equal(await page.locator("#reward-items").count(),0);
   const loadedArt=await tierArt.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0}catch{return false}})));
