@@ -197,10 +197,17 @@ async function testHomeNavigation(context){
   await page.locator('.rewards-categories a[href="#occupation-rewards"]').click();
   assert.equal(await page.locator("#occupation-rewards").isVisible(),true);
   assert.equal(await page.locator("#occupation-rewards .settlement-rank").count(),7);
+  const occupationPasses=page.locator('#occupation-rewards img[src$="img_icon_item_2468.webp"],#occupation-rewards img[src$="img_icon_item_2469.webp"]');
+  assert.equal(await occupationPasses.count(),7,"All occupation pass icons present");
+  assert((await occupationPasses.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Occupation pass icons decode");
+  assert.deepEqual(await occupationPasses.evaluateAll(imgs=>imgs.map(img=>img.closest("li").querySelector("strong").textContent)),["×30","×30","×25","×20","×15","×10","×5"],"Pass recruitments match game data");
   assert.equal(await page.locator(".reward-view:visible").count(),1);
   await page.locator('.rewards-categories a[href="#honor-rewards"]').click();
   assert.equal(await page.locator("#honor-rewards").isVisible(),true);
   assert.equal(await page.locator("#honor-individual .settlement-rank").count(),9);
+  const resourceIcons=page.locator('#honor-individual img[src$="img_icon_item_68.webp"]');
+  assert.equal(await resourceIcons.count(),9,"Level 4 resource chest icons present");
+  assert((await resourceIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}})))).every(Boolean),"Resource chest icons decode");
   await page.locator('[data-honor-tab="coalition"]').click();
   assert.equal(await page.locator("#honor-coalition").isVisible(),true);
   assert.equal(await page.locator("#honor-coalition .settlement-rank").count(),8);
