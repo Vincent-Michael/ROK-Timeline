@@ -199,6 +199,14 @@ async function testHomeNavigation(context){
   await page.locator('.rewards-categories a[href="#occupation-rewards"]').click();
   assert.equal(await page.locator("#occupation-rewards").isVisible(),true);
   assert.equal(await page.locator("#occupation-rewards .settlement-rank").count(),7);
+  const vindicatorRules=page.locator("#occupation-rewards #vindicator-rules");
+  assert.equal(await vindicatorRules.count(),1,"Vindicator rules present");
+  assert.deepEqual(await vindicatorRules.locator("li").allTextContents(),["Vindicator rewards will be sent via mail after the Lost Kingdom has been settled. If you've already received an Autarch reward, you will not receive a Vindicator reward.","The Inscription Shop will be opened for a limited time. If you've earned the required eligibility, you'll be able to purchase inscriptions. Your Inscription Shop eligibility will only be valid for the current Lost Kingdom and will expire at the end of the event.","If you earned a Vindicator reward this Season, in the following Season the Aspirant Tavern will be upgraded into the Vindicator Tavern. Your eligibility will be lost at the end of this event."],"Original Vindicator rules");
+  assert.equal(await vindicatorRules.locator("ol").isVisible(),false,"Rules collapsed initially");
+  await vindicatorRules.locator("summary").click();
+  assert.equal(await vindicatorRules.locator("ol").isVisible(),true,"Rules expand");
+  await vindicatorRules.locator("summary").click();
+  assert.equal(await vindicatorRules.locator("ol").isVisible(),false,"Rules collapse");
   const occupationPasses=page.locator('#occupation-rewards img[src$="img_icon_item_2468.webp"],#occupation-rewards img[src$="img_icon_item_2469.webp"]');
   assert.equal(await occupationPasses.count(),7,"All occupation pass icons present");
   const passButtons=page.locator(".vindicator-trigger"),passTip=page.locator("#vindicator-info");
