@@ -178,9 +178,14 @@ async function testHomeNavigation(context){
   assert.equal(await page.locator("#reward-items").count(),0);
   const loadedArt=await tierArt.evaluateAll(async imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth>0&&img.naturalHeight>0}catch{return false}})));
   assert(loadedArt.every(Boolean),"All KvK Rewards icons must decode");
+  const rankBadges=page.locator("#individual img.tier-rank-art");
+  assert.equal(await rankBadges.count(),6,"Six original individual rank badges");
+  assert.deepEqual(await rankBadges.evaluateAll(imgs=>imgs.map(img=>img.getAttribute("src"))),["./assets/img_KVKRatingRuleNewPage_Lv1.webp","./assets/img_KVKRatingRuleNewPage_Lv2.webp","./assets/img_KVKRatingRuleNewPage_Lv3.webp","./assets/img_KVKRatingRuleNewPage_Lv4.webp","./assets/img_KVKRatingRuleNewPage_Lv5.webp","./assets/img_KVKRatingRuleNewPage_Lv6.webp"]);
+  assert.deepEqual(await rankBadges.evaluateAll(imgs=>imgs.map(img=>img.closest(".tier-rank-label").querySelector("span").textContent)),["Kingdom Elite","Frontline Warrior","Hardened Veteran","Unrivaled General","Immaculate Vanquisher","Eternal Conqueror"],"Rank badge assignment");
+  assert((await rankBadges.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth===48&&img.naturalHeight===81}catch{return false}})))).every(Boolean),"All six rank badges decode");
   for(const [rank,number] of [["Frontline Warrior",3277],["Hardened Veteran",3278],["Unrivaled General",3279],["Immaculate Vanquisher",3280],["Eternal Conqueror",3281]]){
     const row=page.locator("#individual tbody tr").filter({hasText:rank});
-    assert.equal(await row.locator("img").getAttribute("src"),"./assets/img_icon_item_"+number+".webp");
+    assert.equal(await row.locator("img.tier-title-art").getAttribute("src"),"./assets/img_icon_item_"+number+".webp");
   }
   for(const width of [320,390,1050,1280,1600,1920]){
    await page.setViewportSize({width,height:900});
