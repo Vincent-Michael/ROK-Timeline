@@ -198,6 +198,11 @@ header.kvk-banner-header.site-home{background:linear-gradient(115deg,#172e4b,#28
 :root:not([data-theme=light]) .march-tools[open]>summary,:root:not([data-theme=light]) .march-tools>summary:hover{background:#3566b9;border-color:#5484d6;color:#fff}
 @media print{.march-tools{display:none!important}}
 
+.detail-accessory .artifact-heading{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}
+.detail-accessory .artifact-heading img{width:72px;height:72px;flex:none;object-fit:contain}
+.detail-accessory .artifact-heading strong{font-size:16px;line-height:1.3}
+.detail-accessory .artifact-effect{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;overflow-wrap:anywhere}
+.detail-accessory .artifact-effect p{margin:4px 0 0;line-height:1.5}
 </style><script>(function(){try{document.documentElement.dataset.theme=localStorage.getItem('s22-calendar-theme')==='light'?'light':'dark'}catch{document.documentElement.dataset.theme='dark'}})();</script><style id="pre-event-date-style">
 #settingsPanel .settings-primary-actions,#settingsPanel .settings-actions{flex-wrap:wrap;align-items:center}
 #settingsPanel .pre-event-dates{flex:1 1 540px;min-width:0;max-width:100%;display:flex;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
@@ -301,9 +306,23 @@ function appendAccessoryUnlock(wrap,order){
   const unlock=chapterUnlocks(order).find(u=>u.id==='accessory');
   if(!unlock)return;
   const box=el('div','','detail-box detail-priority detail-accessory');
-  box.append(el('div','Unlock for all governors · At chapter end','detail-label detail-priority-label'),
-    el('div',unlock.name,'detail-unlock-name'),
-    el('p',formatSourceText(unlock.source.en),'detailbody detail-target-text'));
+  const heading=el('div','','artifact-heading');
+  const icon=el('img');
+  icon.src='./assets/img_iconS22Equip.webp';
+  icon.alt='';
+  heading.append(icon,el('strong',unlock.name));
+  box.append(heading);
+  // Lost Kingdom Chronicles and equipment D_403 (English).
+  for(const [label,body] of [
+    ['Unlock for all governors · At chapter end',formatSourceText(unlock.source.en)],
+    ['Prime Cleopatra VII','When equipped by Prime Cleopatra VII while she is serving as secondary commander, any unit-specific skill effects will affect all unit types.'],
+    ['Prime Julius Caesar','When equipped by Prime Julius Caesar while he is serving as secondary commander, all his troop units will convert into types corresponding to the talents of the primary commander.'],
+    ['Where it works','Only takes effect in the Lost Kingdom, Sunset Canyon, and Lost Canyon event.']
+  ]){
+    const section=el('div','','artifact-effect');
+    section.append(el('div',label,'detail-label detail-priority-label'),el('p',body,'detailbody'));
+    box.append(section);
+  }
   wrap.append(box);
 }
 function appendChapterUnlocks(wrap,e){const chapter=state.chapters.find(r=>r.Order===e.chronicle);if(!chapter)return;const box=el('div','','detail-box detail-priority detail-unlocks');box.append(el('div','Unlocks after this chapter','detail-label detail-priority-label'));const unlocks=chapterUnlocks(chapter.Order);const next=state.chapters.find(r=>r.Order===chapter.Order+1);if(next){const nextRow=el('div','','detail-unlock-row detail-next-row');nextRow.append(el('div','Ch. '+next.Order+' · '+next.EnglishTitle,'detail-unlock-name detail-next-name'),el('div',fmt(next.start)+' · Next chapter starts','detail-timing'));const target=chapterTarget(next);if(target){const targetBlock=el('div','','detail-next-target');targetBlock.append(el('div','Next chapter target','detail-label detail-priority-label'),el('p',target,'detailbody detail-target-text'));nextRow.append(targetBlock)}box.append(nextRow)}for(const u of unlocks){const row=el('div','','detail-unlock-row');const name=el('span',u.name,'detail-unlock-name');row.append(name,el('div',chapterUnlockTiming(u,chapter),'detail-timing'));box.append(row)}if(!unlocks.length)box.append(el('div','No additional chapter-linked unlocks.','detail-timing'));wrap.append(box);appendChapterRecurring(wrap,chapter)}
@@ -347,7 +366,7 @@ function openIngameMarkers(){
  const wrap=document.createElement('div');wrap.className='detail-card';appendIngameMarker(wrap,events,true);$('modalTitle').textContent='Ingame Marker';$('modalBody').replaceChildren(wrap);$('copyPart').hidden=$('downloadDiscord').hidden=true;$('modal').showModal();
 }
 
-function showDetail(e){$('modalTitle').textContent=e.name;const wrap=el('div','','detail-card');const meta=el('div','','detail-meta');meta.append(el('div',e.cat==='chapter'?'Start UTC':'UTC date & time','detail-label'),el('div',Number.isFinite(e.ms)?eventDateTime(e):'Time unknown','detail-value'));wrap.append(meta);if(e.cat==='chapter'&&Number.isFinite(e.end_ms)){const end=el('div','','detail-meta');end.append(el('div','End UTC','detail-label'),el('div',fmt(e.end_ms),'detail-value'));wrap.append(end)}if(e.cat==='chapter'){const target=chapterTarget(getChronicle(e.chronicle));if(target){const targetBox=el('div','','detail-box detail-priority detail-current-target');targetBox.append(el('div','Chapter target','detail-label detail-priority-label'),el('p',target,'detailbody detail-target-text'));wrap.append(targetBox)}appendChapterRewards(wrap,getChronicle(e.chronicle));appendAccessoryUnlock(wrap,e.chronicle);appendChapterUnlocks(wrap,e)}const src=eventDescription(e);if(src){const box=el('div','','detail-box'+(e.cat==='chapter'?' detail-chapter-description':''));box.append(el('div','Event description','detail-label'),el('p',src,'detailbody'));wrap.append(box)}appendIngameMarker(wrap,[e]);$('modalBody').replaceChildren(wrap);$('copyPart').hidden=$('downloadDiscord').hidden=true;$('modal').showModal()}
+function showDetail(e){$('modalTitle').textContent=e.name;const wrap=el('div','','detail-card');const meta=el('div','','detail-meta');meta.append(el('div',e.cat==='chapter'?'Start UTC':'UTC date & time','detail-label'),el('div',Number.isFinite(e.ms)?eventDateTime(e):'Time unknown','detail-value'));wrap.append(meta);if(e.cat==='chapter'&&Number.isFinite(e.end_ms)){const end=el('div','','detail-meta');end.append(el('div','End UTC','detail-label'),el('div',fmt(e.end_ms),'detail-value'));wrap.append(end)}if(e.cat==='chapter'){const target=chapterTarget(getChronicle(e.chronicle));if(target){const targetBox=el('div','','detail-box detail-priority detail-current-target');targetBox.append(el('div','Chapter target','detail-label detail-priority-label'),el('p',target,'detailbody detail-target-text'));wrap.append(targetBox)}appendChapterRewards(wrap,getChronicle(e.chronicle));appendAccessoryUnlock(wrap,e.chronicle);appendChapterUnlocks(wrap,e)}if(e.id==='accessory')appendAccessoryUnlock(wrap,e.chronicle);const src=e.id==='accessory'?null:eventDescription(e);if(src){const box=el('div','','detail-box'+(e.cat==='chapter'?' detail-chapter-description':''));box.append(el('div','Event description','detail-label'),el('p',src,'detailbody'));wrap.append(box)}appendIngameMarker(wrap,[e]);$('modalBody').replaceChildren(wrap);$('copyPart').hidden=$('downloadDiscord').hidden=true;$('modal').showModal()}
 function syncCategorySelect(){const select=$('category');let multi=select.querySelector('option[value="multi"]');if(!multi){multi=el('option','Multiple categories');multi.value='multi';multi.disabled=true;select.append(multi)}multi.hidden=selectedCategories.size<2;select.value=selectedCategories.size>1?'multi':selectedCategories.size===1?[...selectedCategories][0]:'all'}
 function legend(){const g=$('legend');if(!$('chapterMarks').checked)selectedCategories.delete('chapter');syncCategorySelect();g.replaceChildren();function make(k,v){const b=el('button',v,'legend-filter '+(k==='all'?'legend-all':k));b.type='button';b.dataset.cat=k;let active=k==='all'?selectedCategories.size===0:selectedCategories.has(k);b.setAttribute('aria-pressed',String(active));b.classList.toggle('legend-selected',active);b.classList.toggle('legend-muted',selectedCategories.size>0&&!active&&k!=='all');b.title=k==='all'?'Clear category filters':'Click to toggle '+v;b.onclick=()=>{if(k==='all')selectedCategories.clear();else if(selectedCategories.has(k))selectedCategories.delete(k);else selectedCategories.add(k);syncCategorySelect();render();[...g.querySelectorAll('button')].find(x=>x.dataset.cat===k)?.focus({preventScroll:true})};return b}g.append(make('all','All'));for(const [k,v] of Object.entries(categories))if(k!=='runtime'&&(k!=='chapter'||$('chapterMarks').checked))g.append(make(k,v))}function metric(label,value,end,labelStatus='Passed'){let b=el('div','','metric');b.append(el('div',label,'muted'),el('b',value));markChapterEnd(b,b,end,labelStatus);return b}function syncStoryHeader(){const early=$('mode').value==='Early Access · 220002';$('storySubtitle').textContent=early?'Early Access':'Normal'}
 function preEventRanges(baseMs){if(!Number.isFinite(baseMs))return [];return ["Marauders","Marauder Encampments","Troop Training"].map((name,i)=>({name,start:baseMs+i*2*86400000,end:baseMs+(i+1)*2*86400000}))}
