@@ -12,7 +12,28 @@ const css=document.createElement("style");css.textContent=`
 #preEventDates > #preKvkPrepButton + #preKvkRulesButton::before,
 #preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{content:"";position:absolute;top:0;bottom:0;left:-7px;width:0;border-left:1px solid var(--line,#526276);pointer-events:none}
 #preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{left:-6px}
-@media(max-width:850px){#preEventDates > #preKvkPrepButton + #preKvkRulesButton::before{top:-5px;bottom:auto;left:0;right:0;width:auto;border-left:0;border-top:1px solid var(--line,#526276)}}
+@media screen and (max-width:850px){
+  #settingsPanel #preEventDates{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+  #preEventDates > .pre-event-title,
+  #preEventDates > .pre-event-stages{grid-column:1/-1}
+  #preEventDates > #preKvkPrepButton,
+  #preEventDates > #preKvkRulesButton{
+    align-self:stretch;
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    padding:8px 4px;
+    font-size:12px;
+    line-height:1.3;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  #preEventDates > #preKvkPrepButton + #preKvkRulesButton::before{content:none}
+}
 @media(max-width:650px){#preKvkPanel > .heading.prep-heading > #preKvkPrepButton + #preKvkRulesButton::before{left:-4px}}
 
 #preKvkRulesDialog{width:min(760px,calc(100% - 24px));max-height:85dvh;overflow:auto;background:var(--panel,#192533);color:var(--ink,#e8eef8);border:1px solid var(--line,#526276);border-radius:12px;padding:0;box-sizing:border-box}
