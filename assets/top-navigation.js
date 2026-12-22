@@ -636,7 +636,9 @@ style.textContent=String.raw`
  #output .calendar-scroll[data-hide-past-days=true] .week[data-past-week=true],
  #output .calendar-scroll[data-hide-past-days=true] .day[data-past-day=true],
  #output .calendar-scroll[data-hide-past-days=true][data-no-remaining-days=true]{display:none!important}
- /* Preserve Mon–Sun alignment for the partially completed first visible week. */
+}
+@media screen and (min-width:761px){
+ /* Only the desktop grid has fixed weekday columns. */
  #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(1){grid-column:1}
  #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(2){grid-column:2}
  #output .calendar-scroll[data-hide-past-days=true] .week>.day:nth-child(3){grid-column:3}
