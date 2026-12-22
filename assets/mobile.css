@@ -322,13 +322,6 @@
    Legions also has a separate leading chapter number. */
 @media screen and (max-width:760px) {
   .panel:has([data-view="chapters"].active) {
-    & > .filters {
-      display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 10px;
-      align-items:center;
-    }
-    & > .filters #category { width:100%; min-height:44px; }
-    & > .filters #count { grid-column:2; grid-row:1; white-space:nowrap; }
-    & > .filters #search { grid-column:1/-1; width:100%; min-height:44px; box-sizing:border-box; }
     & #output .tablewrap { overflow:visible; }
     & #output .tablewrap table {
       display:block; width:100%; min-width:0; max-width:100%;
@@ -378,11 +371,18 @@
 }
 
 @media screen and (max-width:760px) {
-  .panel:has(.active:is([data-view="key"],[data-view="cycles"],[data-view="ruins"],[data-view="altar"],[data-view="altars"],[data-view="all"])) {
+  .panel:has([data-view="chapters"].active) {
+    & #output td > button.event { width:100%; min-height:44px; margin:0; text-align:left; font-size:15px; white-space:normal; }
+    & #output td > .chapter-ended-label { position:static; transform:none; margin-top:4px; }
+    & #output tr[data-chapter-end] > td:has(>.chapter-ended-label) { padding-right:0; }
+  }
+  .panel:has(.active:is([data-view="chapters"],[data-view="key"],[data-view="cycles"],[data-view="ruins"],[data-view="altar"],[data-view="altars"],[data-view="all"])) {
     & > .filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
     & #category { flex:1 1 60%; min-height:44px; }
     & #count { margin-left:auto; }
     & #search { order:1; flex:1 0 100%; width:100%; min-height:44px; box-sizing:border-box; }
+  }
+  .panel:has(.active:is([data-view="key"],[data-view="cycles"],[data-view="ruins"],[data-view="altar"],[data-view="altars"],[data-view="all"])) {
     & #output .tablewrap table { display:block; min-width:0; width:100%; }
     & #output thead { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
     & #output tbody { display:grid; gap:7px; }
@@ -539,3 +539,19 @@
 /* Slightly stronger gold inventory rims, with existing icon dimensions retained. */
 #modal .chapter-reward-art{border-width:4px}
 @media screen and (max-width:760px){#modal .chapter-reward-art{border-width:3px}}
+
+.marker-picker > span { display:none; }
+@media screen and (max-width:760px), screen and (max-height:500px) and (hover:none) {
+  #output .tablewrap tbody tr:has(button.event) { cursor:pointer; touch-action:manipulation; }
+  #output .tablewrap tbody tr:has(button.event):active { border-color:var(--gold,#bd9c5e); }
+  #modal .ingame-marker-box input[readonly] { padding-inline:5px; font-size:clamp(12px,3.8vw,16px); }
+  #modal .marker-picker { position:relative; min-width:0; width:100%; }
+  #modal .marker-picker > span {
+    display:block; min-height:44px; padding:10px 32px 10px 10px;
+    background:var(--soft,var(--bg)); color:var(--ink); border:1px solid var(--line);
+    border-radius:6px; font-size:14px; line-height:1.45; overflow-wrap:anywhere;
+  }
+  #modal .marker-picker > span::after { content:"▾"; position:absolute; right:12px; top:50%; transform:translateY(-50%); }
+  #modal .marker-picker > select { position:absolute; inset:0; z-index:1; opacity:0; height:100%; margin:0; cursor:pointer; }
+  #modal .marker-picker:focus-within > span { outline:2px solid var(--blue); }
+}

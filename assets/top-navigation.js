@@ -326,6 +326,19 @@ if(home){
 }
 })();
 
+/* Mobile table cards use the existing calendar detail actions. */
+(()=>{
+  const output=document.getElementById('output');
+  if(!output || !document.getElementById('weeknav'))return;
+  const mobile=matchMedia('(max-width:760px), (max-height:500px) and (hover:none)');
+  output.addEventListener('click',event=>{
+    if(!mobile.matches || event.defaultPrevented || event.target.closest('button,a,input,select,textarea,summary,[role="button"]'))return;
+    const row=event.target.closest('.tablewrap tbody tr');
+    if(!row || !window.getSelection()?.isCollapsed)return;
+    row.querySelector('button.event')?.click();
+  });
+})();
+
 /* Keep the opening time and copy action together in mobile event details. */
 (() => {
   const dialog = document.querySelector('#modal');
@@ -336,6 +349,18 @@ if(home){
 
   function update() {
     if (!dialog.open) return;
+    const select=body.querySelector('.ingame-marker-box select');
+    if(select && !select.closest('.marker-picker')){
+      const picker=document.createElement('div');
+      picker.className='marker-picker';
+      const label=document.createElement('span');
+      label.setAttribute('aria-hidden','true');
+      function syncLabel(){label.textContent=select.selectedOptions[0]?.textContent || '';}
+      select.before(picker);
+      picker.append(select,label);
+      select.addEventListener('change',syncLabel);
+      syncLabel();
+    }
     const marker = body.querySelector('.detail-card > .ingame-marker-box');
     if (!marker || !marker.parentElement.querySelector('.detail-meta')) return;
     const card = marker.parentElement;
