@@ -92,6 +92,28 @@ html:has(#bundleDetailsDialog[open]){overflow:hidden}
  main .overview .name{font-size:18px}
  #bundleDialogContent th,#bundleDialogContent td{padding:10px}
 }
+@media screen and (min-width:761px) and (max-width:960px){
+ #bundleDetailsDialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px)}
+ .bundle-dialog-head{padding:10px 16px}
+ .bundle-dialog-head h2{font-size:20px}
+ #bundleDialogContent{padding:12px 14px}
+ #bundleDialogContent .bundle-mountain-warfare table{font-size:13px;font-variant-numeric:tabular-nums}
+ #bundleDialogContent .bundle-mountain-warfare :is(th,td){padding:9px 5px}
+ #bundleDialogContent .bundle-mountain-warfare th[scope="row"]{white-space:normal;line-height:1.3}
+}
+@media screen and (max-width:760px){
+ .bundle-dialog-head h2{min-width:0;overflow-wrap:break-word}
+ #bundleDialogContent .bundle-scientific-pioneer td:not(:first-child){white-space:nowrap}
+ #bundleDialogContent .bundle-scientific-pioneer th:first-child{width:42%}
+ #bundleDialogContent .bundle-scientific-pioneer th:nth-child(2){width:24%}
+ #bundleDialogContent .bundle-scientific-pioneer th:nth-child(3){width:34%}
+ #bundleDialogContent .bundle-crystal-quest .bundle-crystal-label,
+ #bundleDialogContent .bundle-scientific-pioneer .bundle-crystal-label{flex-wrap:nowrap;align-items:center}
+}
+@media screen and (max-width:380px){
+ #bundleDialogContent .bundle-crystal-quest .bundle-crystal-label,
+ #bundleDialogContent .bundle-scientific-pioneer .bundle-crystal-label{flex-direction:column}
+}
 @media(prefers-reduced-motion:reduce){main .overview>a{transition:none}}
 @media print{#bundleDetailsDialog,.bundle-layer-help{display:none!important}main>.bundle-layout{display:block!important}}
 </style><style id="crystal-bundle-banner-icon">header.reference-banner .crystal-bundle-banner-title{display:flex;align-items:center;gap:12px}header.reference-banner .crystal-bundle-banner-icon{display:block;width:34px;height:34px;flex:0 0 34px;color:#f3d398;filter:drop-shadow(0 2px 4px #0006)}@media(max-width:760px){header.reference-banner .crystal-bundle-banner-icon{width:26px;height:26px;flex-basis:26px}}</style></head><body><header class="reference-banner"><div class="inside"><div><a href="./index.html">← Select KvK</a><img class="reference-brand" src="./assets/rok-timeline-brand.webp" width="1440" height="480" alt="RoK Timeline Planer" decoding="async" onerror="this.hidden=true"><h1 class="crystal-bundle-banner-title"><svg class="crystal-bundle-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M12 5.5v13m3.3-9.5c0-1.2-1.4-2-3.3-2-1.8 0-3.2.9-3.2 2.4 0 3.2 6.4 1.8 6.4 5 0 1.5-1.4 2.6-3.2 2.6s-3.5-.9-3.5-2.2"/></svg><span>Crystal Bundles</span></h1><span class="version build-version no-print" id="siteVersion" data-site-version="1.3.328" title="Build: development">RoK Timeline Planer v1.3.328 · Build: development</span></div><div class="header-actions"><button type="button" id="theme">☀ Light mode</button></div></div></header>
