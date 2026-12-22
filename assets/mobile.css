@@ -204,11 +204,14 @@
   #modal .detail-target-text{font-size:14px;line-height:1.45;font-weight:650;overflow-wrap:anywhere}
   #modal .detailbody,#modal .detail-summary,#modal .detail-chapter-description,#modal .detail-event-description{font-size:13px;line-height:1.45;overflow-wrap:anywhere}
   #modal .detail-timing,#modal .detail-chronicle,#modal .detail-unlocks .detail-timing{font-size:11px;line-height:1.4;overflow-wrap:anywhere}
-  #modal .chapter-reward-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  #modal .chapter-reward-grid{grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:7px}
   #modal .chapter-reward-tile{min-width:0;padding:6px;gap:6px;border-radius:6px;align-items:center}
-  #modal .chapter-reward-art{width:42px;height:42px;flex:0 0 42px;border-width:2px;border-radius:8px}
+  #modal .chapter-reward-art{width:56px;height:56px;flex:0 0 56px;border-width:2px;border-radius:8px;box-sizing:border-box}
   #modal .chapter-reward-art::after{border-radius:6px}
-  #modal .chapter-reward-overlay{font-size:10px}
+  #modal .chapter-reward-icon{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
+  #modal .chapter-reward-art.has-value .chapter-reward-icon{top:13px;height:calc(100% - 14px);object-fit:contain}
+  #modal .chapter-reward-overlay{height:13px;font-size:10px;line-height:13px;font-weight:800;color:#fff;background:#0008;text-shadow:0 1px 2px #000;white-space:nowrap}
+  #modal .chapter-reward-background{border-radius:6px}
   #modal .chapter-reward-info{min-width:0;gap:2px}
   #modal .chapter-reward-name{font-size:11px;line-height:1.3;overflow-wrap:anywhere}
   #modal .chapter-reward-count{font-size:16px;line-height:1.2}
@@ -222,9 +225,7 @@
 @media screen and (max-width:350px){
   #modal > #modalBody{padding:8px}
   #modal .detail-value{font-size:12px}
-  #modal .chapter-reward-art{width:35px;height:35px;flex-basis:35px}
   #modal .chapter-reward-tile{gap:4px;padding:5px}
-  #modal .chapter-reward-name{font-size:10px}
 }
 
 /* Universal mobile modal containment. Keep native top-layer dialogs within the
@@ -538,7 +539,7 @@
 
 /* Slightly stronger gold inventory rims, with existing icon dimensions retained. */
 #modal .chapter-reward-art{border-width:4px}
-@media screen and (max-width:760px){#modal .chapter-reward-art{border-width:3px}}
+@media screen and (max-width:760px){#modal .chapter-reward-art{border-width:2px}}
 
 .marker-picker > span { display:none; }
 @media screen and (max-width:760px), screen and (max-height:500px) and (hover:none) {
