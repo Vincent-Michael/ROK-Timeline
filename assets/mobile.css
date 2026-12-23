@@ -209,7 +209,7 @@
   #modal .chapter-reward-art{width:56px;height:56px;flex:0 0 56px;border-width:2px;border-radius:8px;box-sizing:border-box}
   #modal .chapter-reward-art::after{border-radius:6px}
   #modal .chapter-reward-icon{inset:1px;width:calc(100% - 2px);height:calc(100% - 2px)}
-  #modal .chapter-reward-art.has-value .chapter-reward-icon{top:13px;height:calc(100% - 14px);object-fit:contain}
+  #modal .chapter-reward-art.has-value .chapter-reward-icon{inset:7px;width:calc(100% - 14px);height:calc(100% - 14px);object-fit:contain;object-position:center}
   #modal .chapter-reward-overlay{height:13px;font-size:10px;line-height:13px;font-weight:800;color:#fff;background:#0008;text-shadow:0 1px 2px #000;white-space:nowrap}
   #modal .chapter-reward-background{border-radius:6px}
   #modal .chapter-reward-info{min-width:0;gap:2px}
