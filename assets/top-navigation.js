@@ -796,3 +796,39 @@ identifyFullPdf();
  if(document.getElementById("rokSharedIngameItemStyle"))return;
  const style=document.createElement("style");style.id="rokSharedIngameItemStyle";style.textContent="\n/* Compare uses section.slot for timeline and export cards. Exclude these from reward framing. \n   The original rarity art, currency glyphs, buffs and event artwork retain their identities. */\n:root{--rok-item-frame-top:#ffe77a;--rok-item-frame-left:#ffd34c;--rok-item-frame-right:#bd790c;--rok-item-frame-bottom:#a66a08;--rok-item-frame-base:#e6a51a;--rok-item-radius:8px;--rok-item-shadow:0 1px 5px #0004}\n.slot:not(section),.pg-chest-slot[data-item-bg],#preKvkRulesDialog .reward-icon:not(.missing-original){box-sizing:border-box;border-radius:var(--rok-item-radius);box-shadow:var(--rok-item-shadow);isolation:isolate;overflow:hidden}\n.slot:not(section)::after,.pg-chest-slot[data-item-bg]::after,#preKvkRulesDialog .reward-icon:not(.missing-original)::after{content:\"\";position:absolute;inset:0;box-sizing:border-box;border:2px solid var(--rok-item-frame-base);border-top-color:var(--rok-item-frame-top);border-left-color:var(--rok-item-frame-left);border-right-color:var(--rok-item-frame-right);border-bottom-color:var(--rok-item-frame-bottom);border-radius:var(--rok-item-radius);box-shadow:none;pointer-events:none;z-index:5}\n.pg-chest-slot[data-item-bg]{border:0;background:var(--soft,#202d40);border-radius:var(--rok-item-radius)}\n.pg-chest-slot[data-item-bg] .pg-chest-value,.slot:not(section) .value,#preKvkRulesDialog .rok-item-value{position:absolute;z-index:3;top:3px;left:0;right:0;width:100%;padding:2px 0;background:#0005;color:#fff;text-align:center;font-size:10px;font-weight:800;line-height:1;text-shadow:0 1px 2px #000,1px 0 #000,-1px 0 #000;white-space:nowrap;box-sizing:border-box;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;font-variant-numeric:tabular-nums}\n.pg-chest-slot[data-item-bg] .pg-chest-qty,.slot:not(section) .qty,#preKvkRulesDialog .rok-item-qty{position:absolute;z-index:3;right:4px;bottom:4px;color:#fff;font-size:13px;font-weight:800;line-height:1;text-shadow:0 1px 2px #000,1px 0 #000,-1px 0 #000;white-space:nowrap;font-variant-numeric:tabular-nums}\n#preKvkRulesDialog .reward-icon:not(.missing-original){width:56px;height:56px;flex:0 0 56px}\n#preKvkRulesDialog .training-item .reward-icon:not(.missing-original){flex:none}\n#preKvkRulesDialog .reward-sprite.item,#preKvkRulesDialog .training-item .training-original{inset:4px}\n#preKvkRulesDialog .training-item .training-original{width:calc(100% - 8px);height:calc(100% - 8px)}\n#preKvkRulesDialog .reward-pool>summary .reward-icon:not(.missing-original){width:34px;height:34px;flex:0 0 34px;border-radius:6px}\n#preKvkRulesDialog .reward-pool>summary .reward-icon:not(.missing-original)::after,.pg-chest-slot.pg-chest-mini[data-item-bg]::after{border-radius:6px}\n#preKvkRulesDialog .training-items{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}\n#preKvkRulesDialog .encampment-items{grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}\n#preKvkRulesDialog .training-item-name{color:var(--ink,#e8eef8);font-size:11px;line-height:1.25;font-weight:650}\n.item-art[data-item-bg],.shop-detail-art[data-item-bg],.cart-line .cart-art[data-item-bg]{box-sizing:border-box;border:2px solid var(--rok-item-frame-base);border-top-color:var(--rok-item-frame-top);border-left-color:var(--rok-item-frame-left);border-right-color:var(--rok-item-frame-right);border-bottom-color:var(--rok-item-frame-bottom);border-radius:var(--rok-item-radius);box-shadow:var(--rok-item-shadow);padding:2px;background-image:url(\"./assets/past-glory-chest-sprites.png\");background-size:500% 400%;background-position:var(--item-bg-position);background-origin:padding-box;background-clip:padding-box;background-repeat:no-repeat;object-fit:contain}\n.shop-detail-art[data-item-bg]{padding:4px}\n.cart-line .cart-art[data-item-bg]{border-radius:6px;padding:1px}\n#combat .offer .item-art[data-item-bg],.offer .item-art[data-item-bg]{width:56px;height:56px;flex-basis:56px}\n.bundle-crystal-label .crystal-icon,.bundle-panel .crystal-icon,.overview .amount .crystal-icon,.tier-crystals .crystal-icon{background-image:url(\"./assets/img_icon_item_2043.webp\");background-position:center;background-size:contain;background-repeat:no-repeat}\n@media(max-width:760px){\n#preKvkRulesDialog .reward-icon:not(.missing-original){width:50px;height:50px;flex-basis:50px}\n#preKvkRulesDialog .training-item .reward-icon:not(.missing-original){flex:none}\n#preKvkRulesDialog .training-items,#preKvkRulesDialog .encampment-items{grid-template-columns:repeat(auto-fit,minmax(56px,1fr))}\n#combat .offer .item-art[data-item-bg],.offer .item-art[data-item-bg]{width:50px;height:50px;flex-basis:50px}\n.pg-chest-slot[data-item-bg] .pg-chest-value,.slot:not(section) .value,#preKvkRulesDialog .rok-item-value{font-size:9px}\n.pg-chest-slot[data-item-bg] .pg-chest-qty,.slot:not(section) .qty,#preKvkRulesDialog .rok-item-qty{font-size:12px}\n}\n@media(max-width:420px){#preKvkRulesDialog .reward-pool>summary .reward-icon:not(.missing-original){width:30px;height:30px;flex-basis:30px}}\n";document.head.append(style);
 })();
+
+ // Keep the home page credit consistent when a timeline changes its variant.
+(()=>{
+ const main=document.querySelector("main");
+ if(!main||main.querySelector(".rok-site-credit"))return;
+ const footer=main.querySelector(":scope > footer")||document.createElement("footer");
+ const credit=document.createElement("div");
+ credit.className="rok-site-credit";
+ credit.innerHTML="<strong>RoK Timeline Planer</strong> · Made by <strong>Vinc69cmAløT#1689</strong>";
+ const style=document.createElement("style");
+ style.textContent=`
+ main>footer.rok-site-footer{margin:35px 0;padding:0;text-align:center;overflow-wrap:anywhere}
+ .rok-site-credit{color:#f3d398;font-size:16px;line-height:1.6;font-weight:600}
+ .rok-site-credit strong{font-weight:750}
+ :root[data-theme=light] .rok-site-credit{color:#79521b}
+ .rok-footer-note{font-size:12px;line-height:1.5;color:var(--muted);font-weight:400;margin-bottom:8px}
+ `;
+ document.head.append(style);
+ footer.classList.add("rok-site-footer");
+ function render(){
+  if(footer.contains(credit))return;
+  const details=footer.textContent.split("·").map(part=>part.trim())
+    .filter(part=>part&&part!=="RoK Timeline Planer"&&part!=="Made by Vinc69cmAløT#1689");
+  footer.replaceChildren();
+  if(details.length){
+   const note=document.createElement("div");
+   note.className="rok-footer-note";
+   note.textContent=details.join(" · ");
+   footer.append(note);
+  }
+  footer.append(credit);
+ }
+ render();
+ main.append(footer);
+ if(footer.id==="schemaFooter")new MutationObserver(render).observe(footer,{childList:true});
+})();
