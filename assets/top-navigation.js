@@ -252,6 +252,21 @@ brandLogo.width=1440;brandLogo.height=480;brandLogo.decoding="async";
 brandLogo.addEventListener("error",()=>{brand.replaceChildren(document.createTextNode("RoK Timeline Planer"))},{once:true});
 brandLogo.src="./assets/rok-timeline-brand.webp";
 brand.append(brandLogo);
+const toolStyle=document.createElement("style");
+toolStyle.textContent=`
+#rokSiteNav .rok-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#rokSiteNav .rok-tool-grid .rok-nav-popup-item{display:flex;justify-content:center;align-items:center;text-align:center;gap:5px;margin:0;padding:6px;min-height:60px;font-size:13px;font-weight:750;line-height:1.25;color:white;background:#3566b9;border-radius:8px;overflow-wrap:normal}
+#rokSiteNav .rok-tool-grid .rok-nav-popup-item:first-child{background:#86632c;border-color:#c4a060}
+#rokSiteNav .rok-tool-grid .rok-nav-popup-item[aria-current=page]{box-shadow:inset 0 0 0 2px #f3d398}
+#rokSiteNav .rok-tool-grid .rok-nav-popup-item:hover{filter:brightness(1.13)}
+#rokSiteNav .rok-tool-art{display:flex;flex:none}
+#rokSiteNav .rok-tool-art svg{width:17px;height:17px}
+#rokSiteNav .rok-tool-art img{width:24px;height:24px;object-fit:contain}
+#rokSiteNav .rok-tool-grid a:nth-child(2) svg{color:#f3d398}
+@media(min-width:851px){#rokSiteNav .rok-nav-popup:has(.rok-tool-grid){width:min(410px,calc(100vw - 24px))}}
+@media(max-width:350px){#rokSiteNav .rok-tool-grid{grid-template-columns:1fr}#rokSiteNav .rok-tool-grid .rok-nav-popup-item{min-height:44px}}
+`;
+document.head.append(toolStyle);
 const items=make("div","rok-nav-items"),popup=make("div","rok-nav-popup");popup.id="rokNavPopup";popup.hidden=true;
 inner.append(items);nav.append(inner,popup);document.body.prepend(nav);
 let active=null,openKind=null;
@@ -275,20 +290,56 @@ function preItems(){
    link("Compare & Training Preparation","./compare.html");
  }
 }
+// Match the eight homepage shortcuts, including their original artwork.
+const shortcutArt=[
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m12 2 8 6-2 10-6 4-6-4L4 8zM4 8l8 3 8-3m-8 3v11m-6-4 6-7 6 7\"/></svg>",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M12 5.5v13m3.3-9.5c0-1.2-1.4-2-3.3-2-1.8 0-3.2.9-3.2 2.4 0 3.2 6.4 1.8 6.4 5 0 1.5-1.4 2.6-3.2 2.6s-3.5-.9-3.5-2.2\"/></svg>",
+"<img class=\"war-nav-art\" src=\"./assets/img_iconKVKHUD3.webp?v=1.3.259\" alt=\"\" width=\"56\" height=\"56\">",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3h2l2.5 12h12l2-8H6\"/><circle cx=\"9\" cy=\"20\" r=\"1.4\"/><circle cx=\"18\" cy=\"20\" r=\"1.4\"/></svg>",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 3h8v6a4 4 0 0 1-8 0zM8 5H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 3h8m-6-3h4\"/></svg>",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v6m0-10v1\"/></svg>",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3 3v18h18M7 17v-6m5 6V7m5 10V4\"/><path d=\"M6 7h3m2-4h3\"/></svg>",
+"<svg class=\"home-tool-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M8 7h8M8 11h8M8 15h5\"/></svg>"
+];
+function plannerTools(){
+ const grid=make("div","rok-tool-grid");
+ popup.append(grid);
+ function shortcut(node,label,marker="→"){
+  const artwork=make("span","rok-tool-art");
+  artwork.setAttribute("aria-hidden","true");
+  artwork.innerHTML=shortcutArt[grid.childElementCount];
+  const mark=make("span","",marker);
+  mark.setAttribute("aria-hidden","true");
+  node.replaceChildren(artwork,make("span","",label),mark);
+  grid.append(node);
+ }
+ const simulator=make("button","rok-nav-popup-item");
+ simulator.type="button";
+ shortcut(simulator,"Crystal Tech Simulator","▾");
+ simulator.onclick=()=>{
+  grid.hidden=true;
+  const back=make("button","rok-nav-popup-item","← Crystal Tech Simulator");
+  back.type="button";popup.append(back);
+  link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
+  link("Crystal Technology 3.0 – Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
+  back.onclick=()=>{popup.replaceChildren(grid);grid.hidden=false;simulator.focus()};
+  back.focus();
+ };
+ for(const [label,path,selected] of [
+  ["Crystal Bundles","crystal-bundles",bundles],
+  ["War of Conquest","war-of-conquest",war],
+  ["KvK Shop","kvk-shop",shop],
+  ["KvK Rewards","kvk-rewards",rewards],
+  ["KvK Info","kvk-info",info],
+  ["Compare Timelines","compare",compare]
+ ])shortcut(link(label,"./"+path+".html",selected),label,selected?"✓":"→");
+ const rules=home?action("",()=>clickControl(["registrationRulesButton"])):link("","./index.html?navAction=registrationRulesButton");
+ shortcut(rules,"Registration Rules","▾");
+}
 function menu(kind){
  if(kind==="timelines"){for(const camps of CAMP_ORDER){heading(camps+" Camp","rok-nav-camp-heading");for(const [url,t,count] of stories)if(count===camps)link(t,"./"+url,file===url)}}
  if(kind==="pre"){heading("Pre-KvK");preItems()}
- if(kind==="crystal"){
-   heading("KvK Info");
-   link("KvK Info · Flag Costs","./kvk-info.html",info);
-   link("Crystal Bundles","./crystal-bundles.html",bundles);
-   link("War of Conquest","./war-of-conquest.html",war);
-   link("KvK Shop","./kvk-shop.html",shop);
-   link("KvK Rewards","./kvk-rewards.html",rewards);
-   link("Crystal Technology - Current","https://vincent-michael.github.io/rok_crystal/",false,true);
-   link("Crystal Technology 3.0 - Awaken","https://vincent-michael.github.io/rok_crystal3/",false,true);
-
- }
+ if(kind==="crystal")plannerTools();
 }
 function toggle(b,kind){
  if(active===b){close(true);return}close();active=b;openKind=kind;b.setAttribute("aria-expanded","true");menu(kind);popup.hidden=false;
@@ -322,6 +373,11 @@ document.addEventListener("click",e=>{if(active&&e.target.closest?.("dialog"))cl
 new MutationObserver(()=>{if(active&&document.querySelector("dialog[open]"))close()}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["open"]});
 if(home){
  const url=new URL(location.href),id=url.searchParams.get("navAction");
+ if(id==="registrationRulesButton"){
+  url.searchParams.delete("navAction");
+  history.replaceState(history.state,"",url);
+  clickControl([id]);
+ }
  if(id==="crystalKaruakButton"){location.replace("./war-of-conquest.html#kau-karuak");return}
  if(id==="crystalBundlesButton"){location.replace("./crystal-bundles.html");return}
 }
