@@ -97,14 +97,19 @@ async function testHomeNavigation(context){
   await nav.locator('a[href="./kvk-info.html"]').click();
   await page.waitForURL("**/kvk-info.html");
   await page.locator("#flags").click();
-  await page.locator("#flag-costs[open]").waitFor();
+  await page.locator("#flag-costs").waitFor();
+  assert.equal(await page.locator("#flag-costs thead .resource").count(),6);
   assert.equal(await page.locator("#flag-costs tbody tr").count(),40);
+  await page.locator('.reward-category[href="#flag-calculator"]').click();
+  await page.locator("#flag-calculator").waitFor();
+  assert.equal(await page.locator("#totals .resource").count(),6);
   assert.equal(await page.locator("#totals b").first().textContent(),"2,200,000");
   await page.locator("#all").click();
   assert.equal(await page.locator("#totals b").first().textContent(),"76,750,000");
-  await page.keyboard.press("Escape");
-  assert.equal(await page.locator("#flag-costs").isVisible(),false);
-  await page.goBack({waitUntil:"domcontentloaded"});
+  await page.locator("#flags").click();
+  assert.equal(await page.locator("#flag-costs").isVisible(),true);
+  assert.equal(await page.locator("#flag-calculator").isVisible(),false);
+  await page.goto("http://127.0.0.1:"+server.address().port+"/index.html",{waitUntil:"domcontentloaded"});
   await page.locator("#registrationRulesButton").click();
   await page.locator("#registrationRulesDialog[open]").waitFor();
   await page.locator("#domainStructure > summary").click();
@@ -150,7 +155,7 @@ async function testHomeNavigation(context){
    const [sidebar,content]=await Promise.all([page.locator(".rewards-sidebar").boundingBox(),page.locator(".rewards-content").boundingBox()]);
    if(width>760)assert(sidebar.x+sidebar.width<=content.x,"Sidebar must be left of content");
    else assert(sidebar.y+sidebar.height<=content.y+1,"Mobile categories must be above content");
-   for(const id of ["lost-kingdom-rank","camp-4","camp-6","individual","points"]){
+   for(const id of ["lost-kingdom-rank","camp-4","individual","points"]){
     assert.equal(await page.locator("#lost-kingdom-tier #"+id).isVisible(),true,id+" visible in combined category");
    }
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rewards category fits "+width+"px");
@@ -178,8 +183,14 @@ async function testHomeNavigation(context){
    assert.notEqual(info.first,info.second,theme+" alternating row background "+width+"px");
    assert.equal(info.labelDisplay!=="none",width<=1150,theme+" responsive labels "+width+"px");
    if(width>1150)assert(info.headWidth>1,"Desktop table header visible");
-   const [first,second]=await Promise.all([page.locator("#camp-4").boundingBox(),page.locator("#camp-6").boundingBox()]);
-   assert(second.y>=first.y+first.height-1,"Camp tables stacked with full width");
+   for(const selected of ["camp-6","camp-4"]){
+    await page.locator('.camp-switch button[aria-controls="'+selected+'"]').click();
+    for(const id of ["camp-4","camp-6"]){
+     assert.equal(await page.locator("#"+id).isVisible(),id===selected,"Camp switch shows only "+selected);
+    }
+    const box=await page.locator("#"+selected).boundingBox();
+    assert(box.x>=-1&&box.x+box.width<=width+1,"Selected camp fits viewport");
+   }
   }
   const ratingIcons=page.locator("#lost-kingdom-rank .kingdom-rating-art");
   assert.equal(await page.locator(".kingdom-rating-start").textContent(),"","Starting rank uses icon only");

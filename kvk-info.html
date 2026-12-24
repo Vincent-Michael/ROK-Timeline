@@ -15,62 +15,72 @@ header.reference-banner .header-actions>a,header.reference-banner .header-action
 @media(max-width:700px){header.reference-banner{min-height:0;padding:18px 20px}header.reference-banner .inside{align-items:flex-start;gap:12px}header.reference-banner .inside>div:first-child{flex-basis:100%}header.reference-banner .header-actions{width:100%}}
 @media print{header.reference-banner{min-height:0;display:block;padding:8px 12px;background:#213b70}header.reference-banner .header-actions{display:none!important}}
 </style><style>
-main{max-width:1080px;padding:32px 16px}
-.flag{width:46px;color:var(--gold);flex:none}
-.launch,dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:16px}
-.launch{display:flex;width:100%;text-align:left;align-items:center;gap:18px;padding:24px;margin-top:12px;border-top:3px solid var(--gold)}
-.launch:hover{border-color:var(--gold);background:var(--soft)}
-.launch strong{display:block;font-size:22px}
-.launch small{font-weight:500;font-size:14px;color:var(--muted)}
-.arrow{margin-left:auto;color:var(--gold);font-size:26px}
-dialog{padding:0;width:min(940px,96vw);max-width:96vw;max-height:94dvh;overflow:hidden}
-dialog[open]{display:flex;flex-direction:column}
-dialog::backdrop{background:#040b17cc}
-html:has(dialog[open]){overflow:hidden}
-.bar,.range{display:flex;align-items:center;gap:12px}
-.bar{justify-content:space-between;padding:14px 20px;background:var(--soft);border-bottom:1px solid var(--line)}
-#close{font-size:24px;padding:2px;width:44px}
-.content{padding:18px 20px;overflow:auto;overscroll-behavior:contain}
-.range{flex-wrap:wrap;margin:14px 0}
+.panel{padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:0 0 18px;min-width:0;scroll-margin-top:80px}
+.rewards-layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:16px;align-items:start}.rewards-layout>*{min-width:0}.rewards-sidebar{position:sticky;top:76px;margin:0;padding:18px}.rewards-sidebar h3{margin:0 0 12px;font-size:15px}.rewards-categories{display:grid;gap:8px}.reward-category{display:flex;align-items:center;gap:9px;min-height:44px;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-weight:650;text-decoration:none}.reward-category:hover{background:var(--soft)}.reward-category[aria-current="page"]{background:var(--soft);border-color:var(--gold);color:var(--gold)}.reward-category svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rewards-content{min-width:0}
+.range{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0}
 input{width:80px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:10px;font:inherit;font-size:16px;margin-left:5px}
 #totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 20px}
 #totals div{background:var(--soft);padding:10px 14px;border-radius:8px;color:var(--muted);font-size:13px}
 #totals b{display:block;font-size:18px;color:var(--ink)}
 #totals div:first-child b,td:nth-child(2){color:var(--gold);font-weight:750}
 h3{margin:0;font-size:16px}
-.scroll{overflow:auto;max-height:40dvh;margin:10px 0;border:1px solid var(--line);border-radius:9px}
+.scroll{overflow:auto;max-height:65dvh;margin:10px 0;border:1px solid var(--line);border-radius:9px}
 table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
 td,th{padding:9px 12px;background:var(--panel);border-bottom:1px solid var(--line)}
 tr:nth-child(even) td,tr:nth-child(even) th{background:var(--soft)}
 th:first-child{text-align:left;position:sticky;left:0;box-shadow:1px 0 var(--line)}
 thead th{position:sticky;top:0;background:var(--head);color:#fff;z-index:1}
 thead th:first-child{z-index:2}
-@media(max-width:620px){.bar,.content,.launch{padding:12px}.launch{gap:10px}.flag{width:34px}#totals{grid-template-columns:1fr 1fr}#totals div{padding:7px 10px}#totals b{font-size:16px}.range{gap:8px}input{width:68px;padding:8px}td,th{padding:8px;font-size:13px}}
+
+.resource{display:block;width:36px;height:36px;flex:none;margin:0 auto 4px;background:var(--art) center/contain no-repeat}
+.resource.item{background-image:url("./assets/pre-kvk-reward-icons.webp");background-size:800% 500%;background-position:var(--x) 25%}
+thead th:not(:first-child){text-align:center}
+tbody td{text-align:center}
+#totals .resource{float:left;margin:2px 10px 0 0}
+#totals div{display:flow-root}
+.swipe{display:none}
+@media(max-width:930px){.swipe{display:block;font-size:12px}}
+.note{font-size:13px;margin:12px 0 0}
+@media(max-width:1050px){#totals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ main{padding:12px}.rewards-layout{grid-template-columns:1fr;gap:12px}.panel{padding:12px;margin:0}
+ .rewards-sidebar{position:static}.rewards-sidebar h3{margin-bottom:8px}
+ .rewards-categories{grid-template-columns:1fr 1fr;gap:7px}.reward-category{padding:8px;font-size:13px;gap:6px}
+ .reward-category svg{width:17px;height:17px;flex-basis:17px}
+}
+@media(max-width:620px){
+ #totals div{padding:8px;font-size:12px}#totals b{font-size:15px}
+ #totals .resource{float:none;margin:0 0 4px}
+ .range{gap:8px}input{width:68px;padding:8px}
+ td,th{padding:8px;font-size:13px}.resource{width:30px;height:30px}
+}
+@media print{.rewards-sidebar{display:none}.rewards-layout{display:block}.scroll{max-height:none;overflow:visible}}
 </style>
-<script defer src="./assets/top-navigation.js?v=1.3.384"></script></head>
+<script defer src="./assets/top-navigation.js?v=1.3.385"></script></head>
 <body>
-<header class="reference-banner"><div class="inside"><div><a href="./index.html">← Home</a><img class="reference-brand" src="./assets/rok-timeline-brand.webp" width="1440" height="480" alt="RoK Timeline Planer" decoding="async" onerror="this.hidden=true"><h1 class="rewards-banner-title"><svg class="rewards-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>KvK Info</span></h1><span class="version build-version no-print" id="siteVersion" data-site-version="1.3.384" title="Build: development">RoK Timeline Planer v1.3.384 · Build: development</span></div><div class="header-actions"><button type="button" id="theme">☀ Light mode</button></div></div></header>
-<main>
-<h2>Lost Kingdom</h2>
-<button class="launch" id="flags" aria-haspopup="dialog" aria-controls="flag-costs">
-<svg class="flag" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M9 44V6M4 44h11"/><path fill="currentColor" fill-opacity=".16" d="M9 8c12-10 18 7 34 0l-6 10 6 8c-16 7-22-10-34 0Z"/></svg>
-<span><strong>Flag Costs</strong><small>Check the cost of each alliance flag or calculate totals for flags 1–500.</small></span><span class="arrow" aria-hidden="true">→</span>
-</button>
-<dialog id="flag-costs" aria-labelledby="title">
-<div class="bar"><h2 id="title">Flag Costs</h2><button id="close" aria-label="Close flag costs" autofocus>×</button></div>
-<div class="content">
-<p>Lost Kingdom base costs before discounts. Both flag numbers are included.</p>
+<header class="reference-banner"><div class="inside"><div><a href="./index.html">← Home</a><img class="reference-brand" src="./assets/rok-timeline-brand.webp" width="1440" height="480" alt="RoK Timeline Planer" decoding="async" onerror="this.hidden=true"><h1 class="rewards-banner-title"><svg class="rewards-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>KvK Info</span></h1><span class="version build-version no-print" id="siteVersion" data-site-version="1.3.385" title="Build: development">RoK Timeline Planer v1.3.385 · Build: development</span></div><div class="header-actions"><button type="button" id="theme">☀ Light mode</button></div></div></header>
+<main><div class="rewards-layout">
+<aside class="panel rewards-sidebar no-print"><h3>KvK Info</h3>
+<nav class="rewards-categories" aria-label="Lost Kingdom tools">
+<a class="reward-category" id="flags" href="#flag-costs" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3m0 1c6-5 9 4 16 0l-3 5 3 4c-7 4-10-5-16 0"/></svg><span>Flag Costs</span></a>
+<a class="reward-category" href="#flag-calculator"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8v3H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1"/></svg><span>Flag Calculator</span></a>
+</nav></aside>
+<div class="rewards-content">
+<section class="panel" id="flag-costs"><h2>Flag Costs</h2><p>Lost Kingdom base costs per flag, before discounts.</p>
+<p class="muted swipe">Scroll sideways to see all resources →</p>
+<div class="scroll" tabindex="0" role="region" aria-label="All flag costs">
+<table aria-label="Base cost per flag"><thead><tr><th scope="col">Flags</th></tr></thead><tbody></tbody></table>
+</div>
+</section>
+<section class="panel" id="flag-calculator" hidden><h2>Flag Calculator</h2><p>Choose the first and last flag to total their base costs, including both endpoints.</p>
 <div class="range"><label>From<input type="number" id="from" min="1" max="500" required value="1"></label>
 <label>To<input type="number" id="to" min="1" max="500" required value="100"></label>
 <button id="all">All 500</button></div>
 <h3 id="count" aria-live="polite"></h3><div id="totals"></div>
-<h3>Cost per flag</h3>
-<p class="muted">Food and wood each cost the amount shown in their shared column.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="All flag costs">
-<table aria-label="Base cost per flag"><thead><tr><th>Flags</th><th>Crystals</th><th>Credits</th><th>Food / Wood</th><th>Stone</th><th>Gold</th></tr></thead><tbody></tbody></table>
-</div>
-<p class="muted">Source: Lost Kingdom building data (mapbuilding_LostLand). March of the Legions may use different rates. The reported first 40 crystal-free flags and 675,000 crystals for 100 flags are unverified and excluded from these totals.</p>
-</div></dialog></main>
+</section>
+<p class="muted note">Source: Lost Kingdom building data (mapbuilding_LostLand). March of the Legions may use different rates. The reported first 40 crystal-free flags and 675,000 crystals for 100 flags are unverified and excluded from both tools.</p>
+</div></div></main>
 <script>
 (()=>{
 const $=id=>document.getElementById(id);
@@ -130,11 +140,30 @@ const tiers=[
 ];
 const fmt=n=>n.toLocaleString("en-US");
 const labels=["Alliance Credits","Food","Wood","Stone","Gold","Alliance Crystals"];
+// The four resource items share the same 8 × 5 sprite sheet as Pre-KvK rewards.
+function icon(i){
+ const el=document.createElement("span");
+ el.className="resource";
+ el.setAttribute("aria-hidden","true");
+ if(i===0||i===5)el.style.setProperty("--art",'url("./assets/img_icon_item_'+(i===0?90:2043)+'.webp")');
+ else{
+  el.classList.add("item");
+  const column=[null,6,5,4,1][i];
+  el.style.setProperty("--x",column*100/7+"%");
+ }
+ return el;
+}
+for(const i of [5,0,1,2,3,4]){
+ const th=document.createElement("th");
+ th.scope="col";th.title=labels[i];
+ th.append(icon(i),labels[i].replace("Alliance ",""));
+ document.querySelector("thead tr").append(th);
+}
 let start=1;
 for(const [end,credits,food,wood,stone,gold,crystals] of tiers){
  const row=document.querySelector("tbody").insertRow();
  row.innerHTML='<th scope="row">'+start+'–'+end+'</th>';
- for(const n of [crystals,credits,food,stone,gold])row.insertCell().textContent=fmt(n);
+ for(const n of [crystals,credits,food,wood,stone,gold])row.insertCell().textContent=fmt(n);
  start=end+1;
 }
 function calculate(){
@@ -154,19 +183,27 @@ function calculate(){
  for(const i of [5,0,1,2,3,4]){
  const tile=document.createElement("div");
  tile.innerHTML=labels[i]+"<b>"+fmt(sum[i])+"</b>";
- $("totals").append(tile);
+ tile.prepend(icon(i));$("totals").append(tile);
  }
 }
 $("from").oninput=$("to").oninput=calculate;
 $("all").onclick=()=>{$("from").value=1;$("to").value=500;calculate()};
 calculate();
-const dialog=$("flag-costs");
-function openFlags(){if(!dialog.open)dialog.showModal()}
-$("flags").onclick=openFlags;
-$("close").onclick=()=>dialog.close();
-dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}};
-dialog.onclose=()=>{if(location.hash==="#flag-costs")history.replaceState(null,"",location.pathname+location.search);$("flags").focus({preventScroll:true})};
-function deepLink(){if(location.hash==="#flag-costs")openFlags()}
-window.addEventListener("hashchange",deepLink);deepLink();
+const links=[...document.querySelectorAll(".reward-category")];
+function show(){
+ const current=links.find(a=>a.hash===location.hash)||links[0];
+ for(const link of links){
+  $(link.hash.slice(1)).hidden=link!==current;
+  if(link===current)link.setAttribute("aria-current","page");
+  else link.removeAttribute("aria-current");
+ }
+}
+for(const link of links)link.onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ if(location.hash!==link.hash)history.pushState(null,"",link.hash);
+ show();
+};
+window.addEventListener("hashchange",show);show();
 })();
 </script></body></html>
