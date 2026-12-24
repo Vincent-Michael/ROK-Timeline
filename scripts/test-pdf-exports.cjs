@@ -162,16 +162,20 @@ async function testHomeNavigation(context){
   }
   for(const width of [320,350,390,700,761,900,1050,1051,1150,1151,1280,1440,1599,1600,1920]){
    await page.setViewportSize({width,height:900});
-   const clipping=await page.locator("#lost-kingdom-tier td[data-number]").evaluateAll(cells=>cells.flatMap(cell=>{
-    const rect=cell.getBoundingClientRect();
-    const text=[...cell.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
-    if(!text)return ["Missing number"];
-    const range=document.createRange();range.selectNodeContents(text);
-    const lines=[...range.getClientRects()];
-    return lines.length!==1||lines.some(r=>r.left<rect.left-1||r.right>rect.right+1||r.top<rect.top-1||r.bottom>rect.bottom+1)?[text.textContent+" clipped at "+document.documentElement.clientWidth+"px"]:[];
-   }));
-   assert.deepEqual(clipping,[],theme+" full numbers at "+width+"px");
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
+   for(const selected of ["camp-6","camp-4"]){
+    await page.locator('.camp-switch button[aria-controls="'+selected+'"]').evaluate(button=>button.click());
+    assert.equal(await page.locator("#"+selected).isVisible(),true);
+    const clipping=await page.locator("#lost-kingdom-tier td[data-number]:visible").evaluateAll(cells=>cells.flatMap(cell=>{
+     const rect=cell.getBoundingClientRect();
+     const text=[...cell.childNodes].find(n=>n.nodeType===Node.TEXT_NODE&&n.textContent.trim());
+     if(!text)return ["Missing number"];
+     const range=document.createRange();range.selectNodeContents(text);
+     const lines=[...range.getClientRects()];
+     return lines.length!==1||lines.some(r=>r.left<rect.left-1||r.right>rect.right+1||r.top<rect.top-1||r.bottom>rect.bottom+1)?[text.textContent+" clipped at "+document.documentElement.clientWidth+"px"]:[];
+    }));
+    assert.deepEqual(clipping,[],theme+" "+selected+" full numbers at "+width+"px");
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"No page overflow at "+width+"px");
+   }
   }
   for(const width of [320,390,600,900,1150,1151,1440,1920]){
    await page.setViewportSize({width,height:900});
