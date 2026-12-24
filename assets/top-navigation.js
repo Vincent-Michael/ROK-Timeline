@@ -170,8 +170,8 @@ const stories=[
 const CAMP_ORDER=[4,6,2,8];
 const file=location.pathname.split("/").pop()||"index.html";
 const story=stories.find(s=>s[0]===file),home=file==="index.html",compare=file==="compare.html";
-const bundles=file==="crystal-bundles.html",war=file==="war-of-conquest.html",shop=file==="kvk-shop.html",rewards=file==="kvk-rewards.html";
-if(!home&&!compare&&!story&&!bundles&&!war&&!shop&&!rewards)return;
+const bundles=file==="crystal-bundles.html",war=file==="war-of-conquest.html",shop=file==="kvk-shop.html",rewards=file==="kvk-rewards.html",info=file==="kvk-info.html";
+if(!home&&!compare&&!story&&!bundles&&!war&&!shop&&!rewards&&!info)return;
 const get=id=>document.getElementById(id);
 const make=(tag,cls,label)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(label)n.textContent=label;return n};
 const iconPaths={
@@ -279,7 +279,8 @@ function menu(kind){
  if(kind==="timelines"){for(const camps of CAMP_ORDER){heading(camps+" Camp","rok-nav-camp-heading");for(const [url,t,count] of stories)if(count===camps)link(t,"./"+url,file===url)}}
  if(kind==="pre"){heading("Pre-KvK");preItems()}
  if(kind==="crystal"){
-   heading("Crystal Technology");
+   heading("KvK Info");
+   link("KvK Info · Flag Costs","./kvk-info.html",info);
    link("Crystal Bundles","./crystal-bundles.html",bundles);
    link("War of Conquest","./war-of-conquest.html",war);
    link("KvK Shop","./kvk-shop.html",shop);
@@ -307,7 +308,7 @@ item("home","Home","./index.html",home);
 item("timelines","Timelines",null,!!story);
 item("compare","Compare","./compare.html",compare);
 
-item("crystal","KvK Info",null,bundles||war||shop||rewards);
+item("crystal","KvK Info",null,bundles||war||shop||rewards||info);
 
 document.addEventListener("pointerdown",e=>{if(active&&!nav.contains(e.target))close()});
 document.addEventListener("keydown",e=>{
