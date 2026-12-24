@@ -104,8 +104,13 @@ async function testHomeNavigation(context){
   await page.locator("#flag-calculator").waitFor();
   assert.equal(await page.locator("#totals .resource").count(),6);
   assert.equal(await page.locator("#totals b").first().textContent(),"2,200,000");
-  await page.locator("#all").click();
+  await page.locator("#to").fill("500");
   assert.equal(await page.locator("#totals b").first().textContent(),"76,750,000");
+  await page.locator("#from").fill("250");
+  await page.getByRole("button",{name:"Reset",exact:true}).click();
+  assert.equal(await page.locator("#from").inputValue(),"1");
+  assert.equal(await page.locator("#to").inputValue(),"100");
+  assert.equal(await page.locator("#totals b").first().textContent(),"2,200,000");
   await page.locator("#flags").click();
   assert.equal(await page.locator("#flag-costs").isVisible(),true);
   assert.equal(await page.locator("#flag-calculator").isVisible(),false);

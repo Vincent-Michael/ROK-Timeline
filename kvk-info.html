@@ -56,9 +56,9 @@ tbody td{text-align:center}
 }
 @media print{.rewards-sidebar{display:none}.rewards-layout{display:block}.scroll{max-height:none;overflow:visible}}
 </style>
-<script defer src="./assets/top-navigation.js?v=1.3.386"></script></head>
+<script defer src="./assets/top-navigation.js?v=1.3.387"></script></head>
 <body>
-<header class="reference-banner"><div class="inside"><div><a href="./index.html">← Home</a><img class="reference-brand" src="./assets/rok-timeline-brand.webp" width="1440" height="480" alt="RoK Timeline Planer" decoding="async" onerror="this.hidden=true"><h1 class="rewards-banner-title"><svg class="rewards-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>KvK Info</span></h1><span class="version build-version no-print" id="siteVersion" data-site-version="1.3.386" title="Build: development">RoK Timeline Planer v1.3.386 · Build: development</span></div><div class="header-actions"><button type="button" id="theme">☀ Light mode</button></div></div></header>
+<header class="reference-banner"><div class="inside"><div><a href="./index.html">← Home</a><img class="reference-brand" src="./assets/rok-timeline-brand.webp" width="1440" height="480" alt="RoK Timeline Planer" decoding="async" onerror="this.hidden=true"><h1 class="rewards-banner-title"><svg class="rewards-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><span>KvK Info</span></h1><span class="version build-version no-print" id="siteVersion" data-site-version="1.3.387" title="Build: development">RoK Timeline Planer v1.3.387 · Build: development</span></div><div class="header-actions"><button type="button" id="theme">☀ Light mode</button></div></div></header>
 <main><div class="rewards-layout">
 <aside class="panel rewards-sidebar no-print"><h3>KvK Info</h3>
 <nav class="rewards-categories" aria-label="Lost Kingdom tools">
@@ -75,7 +75,7 @@ tbody td{text-align:center}
 <section class="panel" id="flag-calculator" hidden><h2>Flag Calculator</h2><p>Choose the first and last flag to total their base costs, including both endpoints.</p>
 <div class="range"><label>From<input type="number" id="from" min="1" max="500" required value="1"></label>
 <label>To<input type="number" id="to" min="1" max="500" required value="100"></label>
-<button id="all">All 500</button></div>
+<button type="button" id="resetFlags">Reset</button></div>
 <h3 id="count" aria-live="polite"></h3><div id="totals"></div>
 </section>
 </div></div></main>
@@ -185,7 +185,10 @@ function calculate(){
  }
 }
 $("from").oninput=$("to").oninput=calculate;
-$("all").onclick=()=>{$("from").value=1;$("to").value=500;calculate()};
+$("resetFlags").onclick=()=>{
+ for(const id of ["from","to"]) $(id).value=$(id).defaultValue;
+ calculate();
+};
 calculate();
 const links=[...document.querySelectorAll(".reward-category")];
 function show(){
