@@ -98,6 +98,16 @@ async function testHomeNavigation(context){
   await page.waitForURL("**/kvk-info.html");
   await page.locator("#flags").click();
   await page.locator("#flag-costs").waitFor();
+  async function checkFlagPNG(selector,name,height){
+   const [download]=await Promise.all([page.waitForEvent("download",{timeout:10000}),page.locator(selector).click()]);
+   assert.equal(download.suggestedFilename(),name);
+   const png=await fs.readFile(await download.path());
+   assert.equal(png.subarray(0,8).toString("hex"),"89504e470d0a1a0a");
+   assert.equal(png.readUInt32BE(16),1800);
+   assert.equal(png.readUInt32BE(20),height);
+   await download.delete();
+  }
+  await checkFlagPNG("#tablePNG","RoK_Flag_Costs_Table_1-500.png",3042);
   assert.equal(await page.locator("#flag-costs thead .resource").count(),6);
   assert.equal(await page.locator("#flag-costs tbody tr").count(),40);
   await page.locator('.reward-category[href="#flag-calculator"]').click();
@@ -107,6 +117,9 @@ async function testHomeNavigation(context){
   await page.locator("#to").fill("500");
   assert.equal(await page.locator("#totals b").first().textContent(),"76,750,000");
   await page.locator("#from").fill("250");
+  await checkFlagPNG("#totalPNG","RoK_Flag_Costs_250-500.png",1008);
+  await page.locator("#to").fill("200");
+  assert(await page.locator("#totalPNG").isDisabled());
   await page.getByRole("button",{name:"Reset",exact:true}).click();
   assert.equal(await page.locator("#from").inputValue(),"1");
   assert.equal(await page.locator("#to").inputValue(),"100");
