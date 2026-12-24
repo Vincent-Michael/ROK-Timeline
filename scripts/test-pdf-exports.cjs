@@ -206,9 +206,12 @@ async function testHomeNavigation(context){
   assert((await ratingIcons.evaluateAll(imgs=>Promise.all(imgs.map(async img=>{try{await img.decode();return img.naturalWidth===64&&img.naturalHeight===64}catch{return false}})))).every(Boolean),"All rating icons decode");
   for(const width of [390,1440]){
    await page.setViewportSize({width,height:900});
-   assert.equal(await page.locator("#lost-kingdom-rank .kingdom-rating-header:visible").count(),width>1150?6:0);
-   assert.equal(await page.locator("#lost-kingdom-rank .kingdom-rating-mobile:visible").count(),width<=1150?42:0);
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rating icons fit viewport");
+   for(const selected of ["camp-6","camp-4"]){
+    await page.locator('.camp-switch button[aria-controls="'+selected+'"]').evaluate(button=>button.click());
+    assert.equal(await page.locator("#"+selected+" .kingdom-rating-header:visible").count(),width>1150?3:0);
+    assert.equal(await page.locator("#"+selected+" .kingdom-rating-mobile:visible").count(),width<=1150?21:0);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),"Rating icons fit viewport");
+   }
   }
   const tierArt=page.locator("#lost-kingdom-tier img.tier-item-art");
   assert.equal(await tierArt.count(),5,"Five rank title icons remain");
