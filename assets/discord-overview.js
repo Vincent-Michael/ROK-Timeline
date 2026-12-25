@@ -169,7 +169,7 @@
     const dialog = document.createElement("dialog");
     dialog.className = "discord-overview-dialog";
     dialog.setAttribute("aria-labelledby", "discordOverviewTitle");
-    dialog.innerHTML = '<h2 id="discordOverviewTitle">Discord Summary</h2><p>Copy-ready overview using the dates currently selected on this timeline.</p><div class="discord-overview-mode"><label for="discordOverviewMode">Format</label><select id="discordOverviewMode"><option value="standard">Standard Summary</option><option value="live">Live Summary · Date + Countdown</option></select></div><p data-live-hint hidden>Discord displays dates in each reader’s local time zone and updates relative countdowns automatically. Changed in-game dates require a new copy.</p><div class="discord-overview-mode" data-parts hidden><label for="discordOverviewPart">Message</label><select id="discordOverviewPart"></select></div><textarea readonly aria-label="Discord message"></textarea><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-copy>Copy for Discord</button></div>';
+    dialog.innerHTML = '<h2 id="discordOverviewTitle">Discord Summary</h2><p>Copy-ready overview using the dates currently selected on this timeline.</p><div class="discord-overview-mode"><label for="discordOverviewMode">Format</label><select id="discordOverviewMode"><option value="standard">Standard Summary</option><option value="live">Live Summary · Date + Countdown</option></select></div><p data-live-hint hidden>Each entry shows your local Discord time, the UTC date and time, and an automatic countdown. Changed in-game dates require a new copy.</p><div class="discord-overview-mode" data-parts hidden><label for="discordOverviewPart">Message</label><select id="discordOverviewPart"></select></div><textarea readonly aria-label="Discord message"></textarea><div class="discord-overview-actions"><button type="button" data-close>Close</button><button type="button" class="primary" data-copy>Copy for Discord</button></div>';
     document.body.append(dialog);
 
     const textarea = dialog.querySelector("textarea");
@@ -220,7 +220,9 @@
     const timestamp = ms => {
       if (!Number.isFinite(ms)) return "Not scheduled";
       const seconds = Math.floor(ms / 1000);
-      return "<t:" + seconds + ":f> · <t:" + seconds + ":R>";
+      const iso = new Date(ms).toISOString();
+      const utc = iso.slice(0, 10) + " " + iso.slice(11, iso.slice(17, 19) === "00" ? 16 : 19);
+      return "<t:" + seconds + ":f> · " + utc + " UTC · <t:" + seconds + ":R>";
     };
     const iconFor = name => {
       if (/king.?s?\s*land/i.test(name)) return "👑";
