@@ -107,7 +107,8 @@ td{white-space:pre-line}.weeknav strong{min-width:180px}.event small{font-varian
 .chapter-reward-icon{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);aspect-ratio:1 / 1;z-index:1;object-fit:contain;filter:drop-shadow(0 1px 1px #0005)}
 .chapter-reward-overlay{position:absolute;z-index:2;top:0;bottom:auto;left:0;right:0;height:15px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(180deg,#ffffffe8,#ffffffa8 80%,#ffffff18);color:#171717;font-size:12px;font-weight:650;line-height:1;text-shadow:0 1px 1px #fff9;font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
 /* Presentation-only shared timeline links. */
-:root[data-view-only="true"] #settingsPanel{display:none!important}
+:root[data-view-only="true"] #settingsPanel > :not(:has(#preEventDates)),:root[data-view-only="true"] #settingsPanel :is(.settings-actions,.settings-primary-actions) > :not(#preEventDates){display:none!important}
+:root[data-view-only="true"] #settingsPanel :is(.settings-actions,.settings-primary-actions){margin:0}
 .share-options{display:grid;gap:12px}
 .share-options label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:5px}
 .share-options select,.share-options textarea{width:100%;max-width:100%}
