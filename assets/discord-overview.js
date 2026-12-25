@@ -286,7 +286,8 @@
       milestones.sort((a,b)=>a.ms-b.ms);
       const groups=[
         ["🏰 Pass Openings",m=>/pass/i.test(m.name)&&!/king.?s?\s*land/i.test(m.name)],
-        ["⚜️ Holy Sites",m=>/ruins|altar|spring of ra|font of ra/i.test(m.name)],
+        ["🏛️ Ruins & Altars",m=>/ruins|altar/i.test(m.name)],
+        ["💧 Spring & Font of Ra",m=>/spring of ra|font of ra/i.test(m.name)],
         ["📖 Special Milestones",m=>!(/pass|ruins|altar|spring of ra|font of ra|ziggurat|king.?s?\s*land/i.test(m.name))],
         ["🏆 Final Milestones",m=>/ziggurat|king.?s?\s*land/i.test(m.name)]
       ];
