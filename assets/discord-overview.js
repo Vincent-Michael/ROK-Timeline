@@ -303,7 +303,7 @@
       link.searchParams.set("view","calendar");
       link.searchParams.set("allWeeks","true");
       for(const key of ["q","cat","search","categories"])link.searchParams.delete(key);
-      lines.push("", "🔗 [Open Full Timeline](<"+link.href+">)", "RoK Timeline Planer · Made by Vinc69cmAløT#1689", "_Dates follow the selected timeline; in-game changes require a new copy._");
+      lines.push("", "# 🔗 [Open Full Timeline](<"+link.href+">)", "RoK Timeline Planer · Made by Vinc69cmAløT#1689", "_Dates follow the selected timeline; in-game changes require a new copy._");
       return lines;
     };
     const splitLive = lines => {
